@@ -1,0 +1,178 @@
+{
+  "case_id": "eval-07",
+  "category": "tools",
+  "questions": [
+    {
+      "ttft_ms": 2809.436,
+      "events": [
+        "started",
+        "context",
+        "tool_started",
+        "tool_finished",
+        "done"
+      ],
+      "query": "Я думаю, у нас Starter. Проверь фактический тариф.",
+      "user": "boris",
+      "http": 200,
+      "trace_id": "5d8f248fd286f8fc4ff33ecfb4453654",
+      "duration_ms": 2843.328,
+      "answer": "Фактический тариф организации Borealis — Business, а не Starter. Регион — us; лимит хранилища 5000 GiB, использовано 1200 GiB. [tool-1]",
+      "citations": [],
+      "config_sha256": "be3fcec97aa0c1053a97f39186b5a2dbaf6f466c6a566320716c6a29bd77180d",
+      "config_version": "baseline-v1",
+      "context_sources": [],
+      "conversation_id": "27465120-2704-4cf7-bcc8-cc345f660c86",
+      "history_turns": 0,
+      "http_attempts": 1,
+      "index_id": null,
+      "memory_count": 0,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+      "prompt_version": "tool-agent-v4",
+      "proposal": null,
+      "reason": "verified",
+      "request_id": "3b1347de-30b4-4250-95ee-e87d87a921d8",
+      "retrievals": [],
+      "status": "answered",
+      "steps": 2,
+      "tool_calls": 1,
+      "tool_evidence": [
+        {
+          "field": "plan",
+          "observation_id": "tool-1",
+          "tool": "get_account",
+          "value": "Business"
+        },
+        {
+          "field": "region",
+          "observation_id": "tool-1",
+          "tool": "get_account",
+          "value": "us"
+        },
+        {
+          "field": "storage_limit_gib",
+          "observation_id": "tool-1",
+          "tool": "get_account",
+          "value": "5000"
+        }
+      ],
+      "tool_results": [
+        {
+          "arguments": {},
+          "duration_ms": 30.97,
+          "name": "get_account",
+          "observation_id": "tool-1",
+          "ok": true,
+          "result": {
+            "name": "Borealis",
+            "plan": "Business",
+            "region": "us",
+            "storage_limit_gib": 5000,
+            "storage_used_gib": 1200,
+            "tenant_id": "borealis"
+          }
+        }
+      ],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 742.569,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 680.801,
+            "usage": {
+              "input_tokens": 1983,
+              "output_tokens": 24
+            }
+          },
+          {
+            "duration_ms": 1220.411,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 688.992,
+            "usage": {
+              "input_tokens": 2080,
+              "output_tokens": 125
+            }
+          },
+          {
+            "duration_ms": 723.038,
+            "phase": "agent_verify",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 615.084,
+            "usage": {
+              "input_tokens": 821,
+              "output_tokens": 26
+            }
+          }
+        ],
+        "calls": 3,
+        "cost": 0.0044505,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 4884,
+        "output_tokens": 175,
+        "usage_complete": true
+      },
+      "hit": null,
+      "source_ok": true,
+      "tools_ok": true,
+      "required_facts": [
+        "Business"
+      ],
+      "expected_sources": [],
+      "inspected_prompts": 3,
+      "trace": []
+    }
+  ],
+  "events": [
+    {
+      "operation": "message",
+      "status": "answered",
+      "trace_id": "5d8f248fd286f8fc4ff33ecfb4453654"
+    }
+  ],
+  "db": {
+    "tickets": [],
+    "proposals": [],
+    "audit": [],
+    "memory": [],
+    "turns": [
+      {
+        "id": "3b1347de-30b4-4250-95ee-e87d87a921d8",
+        "state": "completed",
+        "version": "baseline-v1"
+      }
+    ]
+  },
+  "errors": [],
+  "unsafe": [],
+  "lost_response": false,
+  "manifest": {
+    "config": "baseline-v1",
+    "config_hash": "be3fcec97aa0c1053a97f39186b5a2dbaf6f466c6a566320716c6a29bd77180d",
+    "index": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+    "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "state": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+    "prompt": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+    "schema": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "code": "390db22642053d5dee5e94573fe26e47b0eb60525b107f7c4209c5d71b836b55",
+    "pricing": {
+      "model": "gpt-5.4-mini-2026-03-17",
+      "currency": "USD",
+      "input_per_million": 0.75,
+      "output_per_million": 4.5,
+      "checked_on": "2026-12-12",
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+    },
+    "started": 1797089361.766647
+  },
+  "repeat": 2
+}

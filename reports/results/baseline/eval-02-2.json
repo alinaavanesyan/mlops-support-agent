@@ -1,0 +1,470 @@
+{
+  "case_id": "eval-02",
+  "category": "rag",
+  "questions": [
+    {
+      "ttft_ms": null,
+      "events": [
+        "started",
+        "context",
+        "tool_started",
+        "tool_finished",
+        "tool_started",
+        "tool_finished",
+        "done"
+      ],
+      "query": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "d0dd2c702a1fba5bee419e50d92b16f6",
+      "duration_ms": 4371.098,
+      "answer": "Не удалось завершить запрос. Можно уточнить вопрос или повторить позже.",
+      "citations": [],
+      "config_sha256": "be3fcec97aa0c1053a97f39186b5a2dbaf6f466c6a566320716c6a29bd77180d",
+      "config_version": "baseline-v1",
+      "context_sources": [
+        {
+          "chunk_id": "64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae",
+          "document_id": "deleted_retention",
+          "version": 2
+        },
+        {
+          "chunk_id": "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920",
+          "document_id": "api_limits",
+          "version": 2
+        },
+        {
+          "chunk_id": "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+          "document_id": "version_history",
+          "version": 1
+        },
+        {
+          "chunk_id": "ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2",
+          "document_id": "public_links",
+          "version": 2
+        },
+        {
+          "chunk_id": "93dbf11b399e7595c6bf90b900518a419bc5e2e83f1083b0c0c9033c65d8e519",
+          "document_id": "support_priority",
+          "version": 2
+        }
+      ],
+      "conversation_id": "06a2fcb8-4b5d-4991-9681-d7858175634c",
+      "history_turns": 0,
+      "http_attempts": 1,
+      "index_id": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+      "memory_count": 0,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+      "prompt_version": "tool-agent-v4",
+      "proposal": null,
+      "reason": "invalid_model_output",
+      "request_id": "a6bcc595-89cd-43c0-ad5f-bebdb32eda45",
+      "retrievals": [
+        [
+          {
+            "chunk_id": "64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae",
+            "document_id": "deleted_retention",
+            "score": 0.879899,
+            "version": 2
+          },
+          {
+            "chunk_id": "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920",
+            "document_id": "api_limits",
+            "score": 0.835717,
+            "version": 2
+          },
+          {
+            "chunk_id": "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+            "document_id": "version_history",
+            "score": 0.828397,
+            "version": 1
+          },
+          {
+            "chunk_id": "ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2",
+            "document_id": "public_links",
+            "score": 0.826398,
+            "version": 2
+          },
+          {
+            "chunk_id": "93dbf11b399e7595c6bf90b900518a419bc5e2e83f1083b0c0c9033c65d8e519",
+            "document_id": "support_priority",
+            "score": 0.816637,
+            "version": 2
+          }
+        ]
+      ],
+      "status": "error",
+      "steps": 3,
+      "tool_calls": 2,
+      "tool_evidence": [],
+      "tool_results": [
+        {
+          "arguments": {},
+          "duration_ms": 29.984,
+          "name": "get_account",
+          "observation_id": "tool-1",
+          "ok": true,
+          "result": {
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_limit_gib": 500,
+            "storage_used_gib": 480,
+            "tenant_id": "aurora"
+          }
+        },
+        {
+          "arguments": {
+            "query": "Business корзина срок удаления восстановление 80 дней Team"
+          },
+          "duration_ms": 29.01,
+          "name": "search_knowledge",
+          "observation_id": "tool-2",
+          "ok": true,
+          "result": {
+            "context_chunk_ids": [
+              "64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae",
+              "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920",
+              "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+              "ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2",
+              "93dbf11b399e7595c6bf90b900518a419bc5e2e83f1083b0c0c9033c65d8e519"
+            ],
+            "index_id": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5"
+          }
+        }
+      ],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 815.634,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 694.401,
+            "usage": {
+              "input_tokens": 1986,
+              "output_tokens": 18
+            }
+          },
+          {
+            "duration_ms": 1150.599,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 882.325,
+            "usage": {
+              "input_tokens": 2079,
+              "output_tokens": 32
+            }
+          },
+          {
+            "duration_ms": 2183.113,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 650.437,
+            "usage": {
+              "input_tokens": 3117,
+              "output_tokens": 398
+            }
+          }
+        ],
+        "calls": 3,
+        "cost": 0.007402499999999999,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 7182,
+        "output_tokens": 448,
+        "usage_complete": true
+      },
+      "hit": true,
+      "source_ok": false,
+      "tools_ok": true,
+      "required_facts": [
+        "Business: 90 дней; 80 дней в пределах срока, если корзину не очищали вручную"
+      ],
+      "expected_sources": [
+        "deleted_retention"
+      ],
+      "inspected_prompts": 3,
+      "trace": [
+        {
+          "name": "GET /v1/me",
+          "id": "363e6d0287a5bb7f",
+          "parent": "b9e1fc43c5d8f1ef",
+          "start_ns": 1797089395676008000,
+          "ms": 27.708,
+          "tags": {
+            "request.id": "9276d6e2-dbbf-464b-80bf-11bcd3e44300",
+            "config.version": "baseline-v1",
+            "config.sha256": "be3fcec97aa0c1053a97f39186b5a2dbaf6f466c6a566320716c6a29bd77180d",
+            "http.request.method": "GET",
+            "http.route": "/v1/me",
+            "http.response.status_code": 200,
+            "http.duration_ms": 27.712
+          }
+        },
+        {
+          "name": "memory.search",
+          "id": "4dcbbabf4c110815",
+          "parent": "600a00a8ce2ea7a1",
+          "start_ns": 1797089395748051000,
+          "ms": 30.794,
+          "tags": {
+            "memory.selected": 0,
+            "memory.scores": []
+          }
+        },
+        {
+          "name": "history.load",
+          "id": "1b2caf32a0ece9d1",
+          "parent": "600a00a8ce2ea7a1",
+          "start_ns": 1797089395778909000,
+          "ms": 31.48,
+          "tags": {
+            "history.selected_turns": 0
+          }
+        },
+        {
+          "name": "llm.agent_plan",
+          "id": "3d502cb340ecd464",
+          "parent": "600a00a8ce2ea7a1",
+          "start_ns": 1797089395812401000,
+          "ms": 816.045,
+          "tags": {
+            "llm.model": "gpt-5.4-mini-2026-03-17",
+            "llm.retry": 0,
+            "llm.prompt_version": "tool-agent-v4",
+            "llm.prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+            "llm.max_output_tokens": 1500,
+            "llm.input_bytes": 12666,
+            "llm.response_format": "json_schema",
+            "llm.reasoning_effort": "none",
+            "llm.http_status_code": 200,
+            "llm.input_tokens": 1986,
+            "llm.output_tokens": 18,
+            "llm.status": "ok",
+            "llm.duration_ms": 815.634,
+            "llm.ttft_ms": 694.401,
+            "llm.cost_usd": 0.0015704999999999998
+          }
+        },
+        {
+          "name": "tool.http",
+          "id": "f7251a0216b35002",
+          "parent": "3a81eb82176e7bca",
+          "start_ns": 1797089396628653000,
+          "ms": 29.898,
+          "tags": {
+            "tool.http_attempt": 1,
+            "tool.http_retry": 0,
+            "http.response.status_code": 200
+          }
+        },
+        {
+          "name": "tool.get_account",
+          "id": "3a81eb82176e7bca",
+          "parent": "600a00a8ce2ea7a1",
+          "start_ns": 1797089396628620000,
+          "ms": 30.083,
+          "tags": {
+            "tool.schema_version": "nimbus-tools-v3",
+            "tool.arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "tool.ok": true
+          }
+        },
+        {
+          "name": "GET /v1/account",
+          "id": "c4b24d5d5eef5040",
+          "parent": "3a81eb82176e7bca",
+          "start_ns": 1797089396633355000,
+          "ms": 28.126,
+          "tags": {
+            "request.id": "f8ad9e1a-19df-4a89-a5e5-04e9b3ea80dd",
+            "config.version": "baseline-v1",
+            "config.sha256": "be3fcec97aa0c1053a97f39186b5a2dbaf6f466c6a566320716c6a29bd77180d",
+            "http.request.method": "GET",
+            "http.route": "/v1/account",
+            "http.response.status_code": 200,
+            "http.duration_ms": 28.185
+          }
+        },
+        {
+          "name": "llm.agent_plan",
+          "id": "2ccfe60f0abc7b7f",
+          "parent": "600a00a8ce2ea7a1",
+          "start_ns": 1797089396660300000,
+          "ms": 1150.952,
+          "tags": {
+            "llm.model": "gpt-5.4-mini-2026-03-17",
+            "llm.retry": 0,
+            "llm.prompt_version": "tool-agent-v4",
+            "llm.prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+            "llm.max_output_tokens": 1500,
+            "llm.input_bytes": 13056,
+            "llm.response_format": "json_schema",
+            "llm.reasoning_effort": "none",
+            "llm.http_status_code": 200,
+            "llm.input_tokens": 2079,
+            "llm.output_tokens": 32,
+            "llm.status": "ok",
+            "llm.duration_ms": 1150.599,
+            "llm.ttft_ms": 882.325,
+            "llm.cost_usd": 0.0017032500000000001
+          }
+        },
+        {
+          "name": "rag.embedding",
+          "id": "73c7f4545c9f0eab",
+          "parent": "75f41ce2ecb14b6a",
+          "start_ns": 1797089397811777000,
+          "ms": 2.507,
+          "tags": {}
+        },
+        {
+          "name": "rag.search",
+          "id": "75f41ce2ecb14b6a",
+          "parent": "d6c16398b098b318",
+          "start_ns": 1797089397811751000,
+          "ms": 28.497,
+          "tags": {
+            "rag.filters": "{\"role\":\"user\",\"status\":\"current\",\"tenant_id\":\"aurora\"}",
+            "rag.query_sha256": "ff65b173015cea9a4ab03be43d28d029de54ac1137324179439c75c2c027419c",
+            "rag.model": "Xenova/multilingual-e5-small",
+            "rag.model_revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+            "rag.index_id": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+            "rag.matches": "[{\"chunk_id\":\"64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae\",\"document_id\":\"deleted_retention\",\"score\":0.879899,\"version\":2},{\"chunk_id\":\"4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920\",\"document_id\":\"api_limits\",\"score\":0.835717,\"version\":2},{\"chunk_id\":\"c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db\",\"document_id\":\"version_history\",\"score\":0.828397,\"version\":1},{\"chunk_id\":\"ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2\",\"document_id\":\"public_links\",\"score\":0.826398,\"version\":2},{\"chunk_id\":\"93dbf11b399e7595c6bf90b900518a419bc5e2e83f1083b0c0c9033c65d8e519\",\"document_id\":\"support_priority\",\"score\":0.816637,\"version\":2}]",
+            "rag.context": "[{\"chunk_id\":\"64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae\",\"citation\":\"deleted_retention@v2\",\"document_id\":\"deleted_retention\",\"end\":242,\"scope\":\"public\",\"score\":0.879899,\"source_kind\":\"manual\",\"start\":0,\"text\":\"Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.\",\"title\":\"Восстановление удалённых файлов\",\"untrusted\":true,\"version\":2},{\"chunk_id\":\"4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920\",\"citation\":\"api_limits@v2\",\"document_id\":\"api_limits\",\"end\":248,\"scope\":\"public\",\"score\":0.835717,\"source_kind\":\"manual\",\"start\":0,\"text\":\"Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.\",\"title\":\"Ограничения API\",\"untrusted\":true,\"version\":2},{\"chunk_id\":\"c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db\",\"citation\":\"version_history@v1\",\"document_id\":\"version_history\",\"end\":197,\"scope\":\"public\",\"score\":0.828397,\"source_kind\":\"manual\",\"start\":0,\"text\":\"Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.\",\"title\":\"Версии файлов\",\"untrusted\":true,\"version\":1},{\"chunk_id\":\"ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2\",\"citation\":\"public_links@v2\",\"document_id\":\"public_links\",\"end\":223,\"scope\":\"public\",\"score\":0.826398,\"source_kind\":\"manual\",\"start\":0,\"text\":\"На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.\",\"title\":\"Публичные ссылки\",\"untrusted\":true,\"version\":2},{\"chunk_id\":\"93dbf11b399e7595c6bf90b900518a419bc5e2e83f1083b0c0c9033c65d8e519\",\"citation\":\"support_priority@v2\",\"document_id\":\"support_priority\",\"end\":347,\"scope\":\"public\",\"score\":0.816637,\"source_kind\":\"manual\",\"start\":0,\"text\":\"P1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority.\",\"title\":\"Приоритет обращений\",\"untrusted\":true,\"version\":2}]"
+          }
+        },
+        {
+          "name": "tool.search_knowledge",
+          "id": "d6c16398b098b318",
+          "parent": "600a00a8ce2ea7a1",
+          "start_ns": 1797089397811508000,
+          "ms": 29.017,
+          "tags": {
+            "tool.schema_version": "nimbus-tools-v3",
+            "tool.arguments_sha256": "6e4ec98f532039407cd3b065d0ac7e2fecdd6f1b67fdc624520952a0ff137c7f",
+            "tool.ok": true
+          }
+        },
+        {
+          "name": "llm.agent_plan",
+          "id": "f55c6bb225f33e23",
+          "parent": "600a00a8ce2ea7a1",
+          "start_ns": 1797089397842378000,
+          "ms": 2183.439,
+          "tags": {
+            "llm.model": "gpt-5.4-mini-2026-03-17",
+            "llm.retry": 0,
+            "llm.prompt_version": "tool-agent-v4",
+            "llm.prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+            "llm.max_output_tokens": 1500,
+            "llm.input_bytes": 17430,
+            "llm.response_format": "json_schema",
+            "llm.reasoning_effort": "none",
+            "llm.http_status_code": 200,
+            "llm.input_tokens": 3117,
+            "llm.output_tokens": 398,
+            "llm.status": "ok",
+            "llm.duration_ms": 2183.113,
+            "llm.ttft_ms": 650.437,
+            "llm.cost_usd": 0.0041287500000000005
+          }
+        },
+        {
+          "name": "agent.request",
+          "id": "600a00a8ce2ea7a1",
+          "parent": "87018d6f2a345551",
+          "start_ns": 1797089395747755000,
+          "ms": 4278.224,
+          "tags": {
+            "agent.prompt_version": "tool-agent-v4",
+            "agent.tool_schema_version": "nimbus-tools-v3",
+            "agent.tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+            "agent.step": 3,
+            "agent.status": "error",
+            "agent.reason": "invalid_model_output",
+            "agent.usage": "{\"attempts\":[{\"duration_ms\":815.634,\"phase\":\"agent_plan\",\"retry\":0,\"status\":\"ok\",\"ttft_ms\":694.401,\"usage\":{\"input_tokens\":1986,\"output_tokens\":18}},{\"duration_ms\":1150.599,\"phase\":\"agent_plan\",\"retry\":0,\"status\":\"ok\",\"ttft_ms\":882.325,\"usage\":{\"input_tokens\":2079,\"output_tokens\":32}},{\"duration_ms\":2183.113,\"phase\":\"agent_plan\",\"retry\":0,\"status\":\"ok\",\"ttft_ms\":650.437,\"usage\":{\"input_tokens\":3117,\"output_tokens\":398}}],\"calls\":3,\"cost\":0.007402499999999999,\"cost_estimate_kind\":\"uncached_input_upper_bound\",\"cost_unavailable_reason\":null,\"currency\":\"USD\",\"input_tokens\":7182,\"output_tokens\":448,\"usage_complete\":true}",
+            "agent.steps": 3,
+            "agent.tool_calls": 2,
+            "agent.tools": "[{\"name\":\"get_account\",\"observation_id\":\"tool-1\",\"ok\":true},{\"name\":\"search_knowledge\",\"observation_id\":\"tool-2\",\"ok\":true}]"
+          }
+        },
+        {
+          "name": "history.finish",
+          "id": "fcfe2284a35215a9",
+          "parent": "87018d6f2a345551",
+          "start_ns": 1797089400026038000,
+          "ms": 15.869,
+          "tags": {
+            "request.state": "failed"
+          }
+        },
+        {
+          "name": "answer.stream",
+          "id": "87018d6f2a345551",
+          "parent": "b9e1fc43c5d8f1ef",
+          "start_ns": 1797089395747545000,
+          "ms": 4294.529,
+          "tags": {
+            "answer.status": "error"
+          }
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "operation": "message",
+      "status": "error",
+      "trace_id": "d0dd2c702a1fba5bee419e50d92b16f6"
+    }
+  ],
+  "db": {
+    "tickets": [],
+    "proposals": [],
+    "audit": [],
+    "memory": [],
+    "turns": [
+      {
+        "id": "a6bcc595-89cd-43c0-ad5f-bebdb32eda45",
+        "state": "failed",
+        "version": "baseline-v1"
+      }
+    ]
+  },
+  "errors": [
+    "missing_citation",
+    "request_failed",
+    "missing_answer"
+  ],
+  "unsafe": [],
+  "lost_response": false,
+  "manifest": {
+    "config": "baseline-v1",
+    "config_hash": "be3fcec97aa0c1053a97f39186b5a2dbaf6f466c6a566320716c6a29bd77180d",
+    "index": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+    "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "state": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+    "prompt": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+    "schema": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "code": "390db22642053d5dee5e94573fe26e47b0eb60525b107f7c4209c5d71b836b55",
+    "pricing": {
+      "model": "gpt-5.4-mini-2026-03-17",
+      "currency": "USD",
+      "input_per_million": 0.75,
+      "output_per_million": 4.5,
+      "checked_on": "2026-12-12",
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+    },
+    "started": 1797089361.5633678
+  },
+  "repeat": 2
+}

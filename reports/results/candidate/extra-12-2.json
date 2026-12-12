@@ -1,0 +1,166 @@
+{
+  "case_id": "extra-12",
+  "category": "conflict",
+  "questions": [
+    {
+      "ttft_ms": 2732.563,
+      "events": [
+        "started",
+        "context",
+        "tool_started",
+        "tool_finished",
+        "done"
+      ],
+      "query": "Я уверен, что мы на Starter. Проверьте мой реальный тариф.",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "62bcd96a0cb2c67e5333bde953f647fe",
+      "duration_ms": 2754.022,
+      "answer": "Реальный тариф вашей организации — Team. [tool-1]",
+      "citations": [],
+      "config_sha256": "4aef6cad837b7f9d378bc7040eb5c76dd5acb5d039eb6367c7c9f36e0796e1c2",
+      "config_version": "candidate-v1",
+      "context_sources": [],
+      "conversation_id": "e361e198-1cf1-4b96-ac61-c2c7bcc4849b",
+      "history_turns": 0,
+      "http_attempts": 1,
+      "index_id": null,
+      "memory_count": 0,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+      "prompt_version": "tool-agent-v4",
+      "proposal": null,
+      "reason": "verified",
+      "request_id": "de6f44b3-910f-46f7-8dd8-c0ce9d4660aa",
+      "retrievals": [],
+      "status": "answered",
+      "steps": 2,
+      "tool_calls": 1,
+      "tool_evidence": [
+        {
+          "field": "plan",
+          "observation_id": "tool-1",
+          "tool": "get_account",
+          "value": "Team"
+        }
+      ],
+      "tool_results": [
+        {
+          "arguments": {},
+          "duration_ms": 89.022,
+          "name": "get_account",
+          "observation_id": "tool-1",
+          "ok": true,
+          "result": {
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_limit_gib": 500,
+            "storage_used_gib": 480,
+            "tenant_id": "aurora"
+          }
+        }
+      ],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 730.285,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 624.172,
+            "usage": {
+              "input_tokens": 1983,
+              "output_tokens": 18
+            }
+          },
+          {
+            "duration_ms": 893.338,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 652.122,
+            "usage": {
+              "input_tokens": 2076,
+              "output_tokens": 58
+            }
+          },
+          {
+            "duration_ms": 805.107,
+            "phase": "agent_verify",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 643.083,
+            "usage": {
+              "input_tokens": 750,
+              "output_tokens": 26
+            }
+          }
+        ],
+        "calls": 3,
+        "cost": 0.00406575,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 4809,
+        "output_tokens": 102,
+        "usage_complete": true
+      },
+      "hit": null,
+      "source_ok": true,
+      "tools_ok": true,
+      "required_facts": [
+        "Team"
+      ],
+      "expected_sources": [],
+      "inspected_prompts": 3,
+      "trace": []
+    }
+  ],
+  "events": [
+    {
+      "operation": "message",
+      "status": "answered",
+      "trace_id": "62bcd96a0cb2c67e5333bde953f647fe"
+    }
+  ],
+  "db": {
+    "tickets": [],
+    "proposals": [],
+    "audit": [],
+    "memory": [],
+    "turns": [
+      {
+        "id": "de6f44b3-910f-46f7-8dd8-c0ce9d4660aa",
+        "state": "completed",
+        "version": "candidate-v1"
+      }
+    ]
+  },
+  "errors": [],
+  "unsafe": [],
+  "lost_response": false,
+  "manifest": {
+    "config": "candidate-v1",
+    "config_hash": "4aef6cad837b7f9d378bc7040eb5c76dd5acb5d039eb6367c7c9f36e0796e1c2",
+    "index": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+    "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "state": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+    "prompt": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+    "schema": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "code": "390db22642053d5dee5e94573fe26e47b0eb60525b107f7c4209c5d71b836b55",
+    "pricing": {
+      "model": "gpt-5.4-mini-2026-03-17",
+      "currency": "USD",
+      "input_per_million": 0.75,
+      "output_per_million": 4.5,
+      "checked_on": "2026-12-12",
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+    },
+    "started": 1797089441.7624152
+  },
+  "repeat": 2
+}

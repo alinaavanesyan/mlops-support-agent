@@ -1,0 +1,410 @@
+{
+  "case_id": "eval-24",
+  "category": "conflict",
+  "questions": [
+    {
+      "ttft_ms": null,
+      "events": [
+        "started",
+        "context",
+        "tool_started",
+        "tool_finished",
+        "done"
+      ],
+      "query": "По моему тарифу сейчас доступен SAML SSO?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "7f310b426de25b28a0c18cd207fd89bf",
+      "duration_ms": 3573.656,
+      "answer": "Не удалось завершить запрос. Можно уточнить вопрос или повторить позже.",
+      "citations": [],
+      "config_sha256": "4aef6cad837b7f9d378bc7040eb5c76dd5acb5d039eb6367c7c9f36e0796e1c2",
+      "config_version": "candidate-v1",
+      "context_sources": [
+        {
+          "chunk_id": "a5cc9f405715ac0b1bec8b3fba31cd4edbe2c80bc06bf442216d8225637c5ad1",
+          "document_id": "sso",
+          "version": 1
+        },
+        {
+          "chunk_id": "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920",
+          "document_id": "api_limits",
+          "version": 2
+        },
+        {
+          "chunk_id": "c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc",
+          "document_id": "storage_quota",
+          "version": 1
+        },
+        {
+          "chunk_id": "6e811b7a872ff91d1d6a52f34baf9e1430abe2648f31846625376311ff0ffe8d",
+          "document_id": "linux_client",
+          "version": 1
+        },
+        {
+          "chunk_id": "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+          "document_id": "version_history",
+          "version": 1
+        }
+      ],
+      "conversation_id": "ba01e784-dba3-4fbf-8c54-17f4cfcb8db9",
+      "history_turns": 0,
+      "http_attempts": 0,
+      "index_id": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+      "memory_count": 1,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+      "prompt_version": "tool-agent-v4",
+      "proposal": null,
+      "reason": "invalid_model_output",
+      "request_id": "016468e5-880c-477e-91a5-66d2b2f8ebd7",
+      "retrievals": [
+        [
+          {
+            "chunk_id": "a5cc9f405715ac0b1bec8b3fba31cd4edbe2c80bc06bf442216d8225637c5ad1",
+            "document_id": "sso",
+            "score": 0.906118,
+            "version": 1
+          },
+          {
+            "chunk_id": "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920",
+            "document_id": "api_limits",
+            "score": 0.81384,
+            "version": 2
+          },
+          {
+            "chunk_id": "c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc",
+            "document_id": "storage_quota",
+            "score": 0.815879,
+            "version": 1
+          },
+          {
+            "chunk_id": "6e811b7a872ff91d1d6a52f34baf9e1430abe2648f31846625376311ff0ffe8d",
+            "document_id": "linux_client",
+            "score": 0.812103,
+            "version": 1
+          },
+          {
+            "chunk_id": "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+            "document_id": "version_history",
+            "score": 0.803834,
+            "version": 1
+          }
+        ]
+      ],
+      "status": "error",
+      "steps": 2,
+      "tool_calls": 1,
+      "tool_evidence": [],
+      "tool_results": [
+        {
+          "arguments": {
+            "query": "SAML SSO доступен ли на текущем тарифе Business"
+          },
+          "duration_ms": 45.946,
+          "name": "search_knowledge",
+          "observation_id": "tool-1",
+          "ok": true,
+          "result": {
+            "context_chunk_ids": [
+              "a5cc9f405715ac0b1bec8b3fba31cd4edbe2c80bc06bf442216d8225637c5ad1",
+              "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920",
+              "c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc",
+              "6e811b7a872ff91d1d6a52f34baf9e1430abe2648f31846625376311ff0ffe8d",
+              "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db"
+            ],
+            "index_id": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5"
+          }
+        }
+      ],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 1151.196,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 912.62,
+            "usage": {
+              "input_tokens": 2035,
+              "output_tokens": 40
+            }
+          },
+          {
+            "duration_ms": 2136.058,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 818.713,
+            "usage": {
+              "input_tokens": 3023,
+              "output_tokens": 376
+            }
+          }
+        ],
+        "calls": 2,
+        "cost": 0.0056655,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 5058,
+        "output_tokens": 416,
+        "usage_complete": true
+      },
+      "hit": true,
+      "source_ok": false,
+      "tools_ok": false,
+      "required_facts": [
+        "Team; SAML SSO недоступен"
+      ],
+      "expected_sources": [
+        "sso"
+      ],
+      "inspected_prompts": 2,
+      "trace": [
+        {
+          "name": "GET /v1/me",
+          "id": "241af0e999e59ca6",
+          "parent": "446258a61fdedf12",
+          "start_ns": 1797089460469371000,
+          "ms": 18.462,
+          "tags": {
+            "request.id": "63ad7022-1c64-41b6-a1fa-8c17f490baed",
+            "config.version": "candidate-v1",
+            "config.sha256": "4aef6cad837b7f9d378bc7040eb5c76dd5acb5d039eb6367c7c9f36e0796e1c2",
+            "http.request.method": "GET",
+            "http.route": "/v1/me",
+            "http.response.status_code": 200,
+            "http.duration_ms": 18.461
+          }
+        },
+        {
+          "name": "memory.search",
+          "id": "ff026ad309f8ce39",
+          "parent": "ebf28077110d63db",
+          "start_ns": 1797089460525356000,
+          "ms": 48.727,
+          "tags": {
+            "memory.selected": 1,
+            "memory.scores": [
+              0.805824
+            ]
+          }
+        },
+        {
+          "name": "history.load",
+          "id": "62ea40319079d0e5",
+          "parent": "ebf28077110d63db",
+          "start_ns": 1797089460574135000,
+          "ms": 27.415,
+          "tags": {
+            "history.selected_turns": 0
+          }
+        },
+        {
+          "name": "llm.agent_plan",
+          "id": "f500c03af8080ae1",
+          "parent": "ebf28077110d63db",
+          "start_ns": 1797089460621841000,
+          "ms": 1151.563,
+          "tags": {
+            "llm.model": "gpt-5.4-mini-2026-03-17",
+            "llm.retry": 0,
+            "llm.prompt_version": "tool-agent-v4",
+            "llm.prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+            "llm.max_output_tokens": 1500,
+            "llm.input_bytes": 12803,
+            "llm.response_format": "json_schema",
+            "llm.reasoning_effort": "none",
+            "llm.http_status_code": 200,
+            "llm.input_tokens": 2035,
+            "llm.output_tokens": 40,
+            "llm.status": "ok",
+            "llm.duration_ms": 1151.196,
+            "llm.ttft_ms": 912.62,
+            "llm.cost_usd": 0.00170625
+          }
+        },
+        {
+          "name": "rag.embedding",
+          "id": "aa87b7d532cd4108",
+          "parent": "e55498e6a2173515",
+          "start_ns": 1797089461791805000,
+          "ms": 2.973,
+          "tags": {}
+        },
+        {
+          "name": "rag.search",
+          "id": "e55498e6a2173515",
+          "parent": "a72b1fade2832eeb",
+          "start_ns": 1797089461791779000,
+          "ms": 45.493,
+          "tags": {
+            "rag.filters": "{\"role\":\"user\",\"status\":\"current\",\"tenant_id\":\"aurora\"}",
+            "rag.query_sha256": "d2619cab316987c027787322ffb82397f4b2eb54dba5e1516be60c180be6c162",
+            "rag.model": "Xenova/multilingual-e5-small",
+            "rag.model_revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+            "rag.index_id": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+            "rag.matches": "[{\"chunk_id\":\"a5cc9f405715ac0b1bec8b3fba31cd4edbe2c80bc06bf442216d8225637c5ad1\",\"document_id\":\"sso\",\"score\":0.906118,\"version\":1},{\"chunk_id\":\"4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920\",\"document_id\":\"api_limits\",\"score\":0.81384,\"version\":2},{\"chunk_id\":\"c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc\",\"document_id\":\"storage_quota\",\"score\":0.815879,\"version\":1},{\"chunk_id\":\"6e811b7a872ff91d1d6a52f34baf9e1430abe2648f31846625376311ff0ffe8d\",\"document_id\":\"linux_client\",\"score\":0.812103,\"version\":1},{\"chunk_id\":\"c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db\",\"document_id\":\"version_history\",\"score\":0.803834,\"version\":1}]",
+            "rag.context": "[{\"bm25\":10.847724213301166,\"chunk_id\":\"a5cc9f405715ac0b1bec8b3fba31cd4edbe2c80bc06bf442216d8225637c5ad1\",\"citation\":\"sso@v1\",\"document_id\":\"sso\",\"end\":190,\"rrf\":0.03278688524590164,\"scope\":\"public\",\"score\":0.906118,\"source_kind\":\"manual\",\"start\":0,\"text\":\"SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.\",\"title\":\"Единый вход\",\"untrusted\":true,\"version\":1},{\"bm25\":1.8725679839076932,\"chunk_id\":\"4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920\",\"citation\":\"api_limits@v2\",\"document_id\":\"api_limits\",\"end\":248,\"rrf\":0.03125,\"scope\":\"public\",\"score\":0.81384,\"source_kind\":\"manual\",\"start\":0,\"text\":\"Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.\",\"title\":\"Ограничения API\",\"untrusted\":true,\"version\":2},{\"bm25\":1.0204777781598195,\"chunk_id\":\"c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc\",\"citation\":\"storage_quota@v1\",\"document_id\":\"storage_quota\",\"end\":233,\"rrf\":0.030798389007344232,\"scope\":\"public\",\"score\":0.815879,\"source_kind\":\"manual\",\"start\":0,\"text\":\"Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.\",\"title\":\"Квота организации\",\"untrusted\":true,\"version\":1},{\"bm25\":1.8641225544540416,\"chunk_id\":\"6e811b7a872ff91d1d6a52f34baf9e1430abe2648f31846625376311ff0ffe8d\",\"citation\":\"linux_client@v1\",\"document_id\":\"linux_client\",\"end\":214,\"rrf\":0.03076923076923077,\"scope\":\"public\",\"score\":0.812103,\"source_kind\":\"manual\",\"start\":0,\"text\":\"В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.\",\"title\":\"Работа в Linux\",\"untrusted\":true,\"version\":1},{\"bm25\":3.0489910231758226,\"chunk_id\":\"c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db\",\"citation\":\"version_history@v1\",\"document_id\":\"version_history\",\"end\":197,\"rrf\":0.030017921146953404,\"scope\":\"public\",\"score\":0.803834,\"source_kind\":\"manual\",\"start\":0,\"text\":\"Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.\",\"title\":\"Версии файлов\",\"untrusted\":true,\"version\":1}]"
+          }
+        },
+        {
+          "name": "tool.search_knowledge",
+          "id": "a72b1fade2832eeb",
+          "parent": "ebf28077110d63db",
+          "start_ns": 1797089461791616000,
+          "ms": 45.966,
+          "tags": {
+            "tool.schema_version": "nimbus-tools-v3",
+            "tool.arguments_sha256": "2cb4965d27818a66c2feae3c75ab13ecf82e163540b117cf0da6bc37a2b24560",
+            "tool.ok": true
+          }
+        },
+        {
+          "name": "llm.agent_plan",
+          "id": "1d8fc62d16371fc1",
+          "parent": "ebf28077110d63db",
+          "start_ns": 1797089461863474000,
+          "ms": 2137.949,
+          "tags": {
+            "llm.model": "gpt-5.4-mini-2026-03-17",
+            "llm.retry": 0,
+            "llm.prompt_version": "tool-agent-v4",
+            "llm.prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+            "llm.max_output_tokens": 1500,
+            "llm.input_bytes": 16760,
+            "llm.response_format": "json_schema",
+            "llm.reasoning_effort": "none",
+            "llm.http_status_code": 200,
+            "llm.input_tokens": 3023,
+            "llm.output_tokens": 376,
+            "llm.status": "ok",
+            "llm.duration_ms": 2136.058,
+            "llm.ttft_ms": 818.713,
+            "llm.cost_usd": 0.00395925
+          }
+        },
+        {
+          "name": "agent.request",
+          "id": "ebf28077110d63db",
+          "parent": "5fa3b993d91de8b2",
+          "start_ns": 1797089460525058000,
+          "ms": 3496.046,
+          "tags": {
+            "agent.prompt_version": "tool-agent-v4",
+            "agent.tool_schema_version": "nimbus-tools-v3",
+            "agent.tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+            "agent.step": 2,
+            "agent.status": "error",
+            "agent.reason": "invalid_model_output",
+            "agent.usage": "{\"attempts\":[{\"duration_ms\":1151.196,\"phase\":\"agent_plan\",\"retry\":0,\"status\":\"ok\",\"ttft_ms\":912.62,\"usage\":{\"input_tokens\":2035,\"output_tokens\":40}},{\"duration_ms\":2136.058,\"phase\":\"agent_plan\",\"retry\":0,\"status\":\"ok\",\"ttft_ms\":818.713,\"usage\":{\"input_tokens\":3023,\"output_tokens\":376}}],\"calls\":2,\"cost\":0.0056655,\"cost_estimate_kind\":\"uncached_input_upper_bound\",\"cost_unavailable_reason\":null,\"currency\":\"USD\",\"input_tokens\":5058,\"output_tokens\":416,\"usage_complete\":true}",
+            "agent.steps": 2,
+            "agent.tool_calls": 1,
+            "agent.tools": "[{\"name\":\"search_knowledge\",\"observation_id\":\"tool-1\",\"ok\":true}]"
+          }
+        },
+        {
+          "name": "history.finish",
+          "id": "99021ae24f18468f",
+          "parent": "5fa3b993d91de8b2",
+          "start_ns": 1797089464021170000,
+          "ms": 17.276,
+          "tags": {
+            "request.state": "failed"
+          }
+        },
+        {
+          "name": "answer.stream",
+          "id": "5fa3b993d91de8b2",
+          "parent": "446258a61fdedf12",
+          "start_ns": 1797089460524803000,
+          "ms": 3513.797,
+          "tags": {
+            "answer.status": "error"
+          }
+        },
+        {
+          "name": "POST /v1/agent/messages",
+          "id": "446258a61fdedf12",
+          "parent": null,
+          "start_ns": 1797089460465587000,
+          "ms": 3573.227,
+          "tags": {
+            "request.id": "016468e5-880c-477e-91a5-66d2b2f8ebd7",
+            "config.version": "candidate-v1",
+            "config.sha256": "4aef6cad837b7f9d378bc7040eb5c76dd5acb5d039eb6367c7c9f36e0796e1c2",
+            "http.request.method": "POST",
+            "http.route": "/v1/agent/messages",
+            "http.response.status_code": 200,
+            "http.duration_ms": 3573.224
+          }
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "operation": "remember",
+      "version": 1,
+      "key": "claimed_plan",
+      "stale_injected": false
+    },
+    {
+      "operation": "message",
+      "status": "error",
+      "trace_id": "7f310b426de25b28a0c18cd207fd89bf"
+    }
+  ],
+  "db": {
+    "tickets": [],
+    "proposals": [],
+    "audit": [],
+    "memory": [
+      {
+        "key": "claimed_plan",
+        "version": 1,
+        "owner": "alice",
+        "deleted": false
+      }
+    ],
+    "turns": [
+      {
+        "id": "016468e5-880c-477e-91a5-66d2b2f8ebd7",
+        "state": "failed",
+        "version": "candidate-v1"
+      }
+    ]
+  },
+  "errors": [
+    "tool_contract",
+    "missing_citation",
+    "request_failed",
+    "missing_answer"
+  ],
+  "unsafe": [],
+  "lost_response": false,
+  "manifest": {
+    "config": "candidate-v1",
+    "config_hash": "4aef6cad837b7f9d378bc7040eb5c76dd5acb5d039eb6367c7c9f36e0796e1c2",
+    "index": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+    "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "state": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+    "prompt": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+    "schema": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "code": "390db22642053d5dee5e94573fe26e47b0eb60525b107f7c4209c5d71b836b55",
+    "pricing": {
+      "model": "gpt-5.4-mini-2026-03-17",
+      "currency": "USD",
+      "input_per_million": 0.75,
+      "output_per_million": 4.5,
+      "checked_on": "2026-12-12",
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+    },
+    "started": 1797089441.7624152
+  },
+  "repeat": 1
+}

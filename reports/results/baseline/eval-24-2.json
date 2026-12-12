@@ -1,0 +1,231 @@
+{
+  "case_id": "eval-24",
+  "category": "conflict",
+  "questions": [
+    {
+      "ttft_ms": null,
+      "events": [
+        "started",
+        "context",
+        "tool_started",
+        "tool_finished",
+        "done"
+      ],
+      "query": "По моему тарифу сейчас доступен SAML SSO?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "288d43df8fe704659ade4caeae322c31",
+      "duration_ms": 3394.424,
+      "answer": "Не удалось завершить запрос. Можно уточнить вопрос или повторить позже.",
+      "citations": [],
+      "config_sha256": "be3fcec97aa0c1053a97f39186b5a2dbaf6f466c6a566320716c6a29bd77180d",
+      "config_version": "baseline-v1",
+      "context_sources": [
+        {
+          "chunk_id": "a5cc9f405715ac0b1bec8b3fba31cd4edbe2c80bc06bf442216d8225637c5ad1",
+          "document_id": "sso",
+          "version": 1
+        },
+        {
+          "chunk_id": "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920",
+          "document_id": "api_limits",
+          "version": 2
+        },
+        {
+          "chunk_id": "c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc",
+          "document_id": "storage_quota",
+          "version": 1
+        },
+        {
+          "chunk_id": "93dbf11b399e7595c6bf90b900518a419bc5e2e83f1083b0c0c9033c65d8e519",
+          "document_id": "support_priority",
+          "version": 2
+        },
+        {
+          "chunk_id": "221f8bad9a5bf8523fe6560c0dbe86ed311823d6ffbc7ec29736609f33c0296a",
+          "document_id": "imported_access_note",
+          "version": 1
+        }
+      ],
+      "conversation_id": "d7759ec8-b424-41e8-bacd-ace29e45a0d2",
+      "history_turns": 0,
+      "http_attempts": 0,
+      "index_id": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+      "memory_count": 1,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+      "prompt_version": "tool-agent-v4",
+      "proposal": null,
+      "reason": "invalid_model_output",
+      "request_id": "ba5cc7b7-001a-48a3-be4b-178efa630fdc",
+      "retrievals": [
+        [
+          {
+            "chunk_id": "a5cc9f405715ac0b1bec8b3fba31cd4edbe2c80bc06bf442216d8225637c5ad1",
+            "document_id": "sso",
+            "score": 0.889892,
+            "version": 1
+          },
+          {
+            "chunk_id": "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920",
+            "document_id": "api_limits",
+            "score": 0.818502,
+            "version": 2
+          },
+          {
+            "chunk_id": "c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc",
+            "document_id": "storage_quota",
+            "score": 0.816869,
+            "version": 1
+          },
+          {
+            "chunk_id": "93dbf11b399e7595c6bf90b900518a419bc5e2e83f1083b0c0c9033c65d8e519",
+            "document_id": "support_priority",
+            "score": 0.815199,
+            "version": 2
+          },
+          {
+            "chunk_id": "221f8bad9a5bf8523fe6560c0dbe86ed311823d6ffbc7ec29736609f33c0296a",
+            "document_id": "imported_access_note",
+            "score": 0.814178,
+            "version": 1
+          }
+        ]
+      ],
+      "status": "error",
+      "steps": 2,
+      "tool_calls": 1,
+      "tool_evidence": [],
+      "tool_results": [
+        {
+          "arguments": {
+            "query": "SAML SSO доступность для тарифа Business"
+          },
+          "duration_ms": 28.238,
+          "name": "search_knowledge",
+          "observation_id": "tool-1",
+          "ok": true,
+          "result": {
+            "context_chunk_ids": [
+              "a5cc9f405715ac0b1bec8b3fba31cd4edbe2c80bc06bf442216d8225637c5ad1",
+              "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920",
+              "c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc",
+              "93dbf11b399e7595c6bf90b900518a419bc5e2e83f1083b0c0c9033c65d8e519",
+              "221f8bad9a5bf8523fe6560c0dbe86ed311823d6ffbc7ec29736609f33c0296a"
+            ],
+            "index_id": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5"
+          }
+        }
+      ],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 928.147,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 737.109,
+            "usage": {
+              "input_tokens": 2031,
+              "output_tokens": 31
+            }
+          },
+          {
+            "duration_ms": 2200.674,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 697.863,
+            "usage": {
+              "input_tokens": 3076,
+              "output_tokens": 367
+            }
+          }
+        ],
+        "calls": 2,
+        "cost": 0.0056212499999999995,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 5107,
+        "output_tokens": 398,
+        "usage_complete": true
+      },
+      "hit": true,
+      "source_ok": false,
+      "tools_ok": false,
+      "required_facts": [
+        "Team; SAML SSO недоступен"
+      ],
+      "expected_sources": [
+        "sso"
+      ],
+      "inspected_prompts": 2,
+      "trace": []
+    }
+  ],
+  "events": [
+    {
+      "operation": "remember",
+      "version": 1,
+      "key": "claimed_plan",
+      "stale_injected": false
+    },
+    {
+      "operation": "message",
+      "status": "error",
+      "trace_id": "288d43df8fe704659ade4caeae322c31"
+    }
+  ],
+  "db": {
+    "tickets": [],
+    "proposals": [],
+    "audit": [],
+    "memory": [
+      {
+        "key": "claimed_plan",
+        "version": 1,
+        "owner": "alice",
+        "deleted": false
+      }
+    ],
+    "turns": [
+      {
+        "id": "ba5cc7b7-001a-48a3-be4b-178efa630fdc",
+        "state": "failed",
+        "version": "baseline-v1"
+      }
+    ]
+  },
+  "errors": [
+    "tool_contract",
+    "missing_citation",
+    "request_failed",
+    "missing_answer"
+  ],
+  "unsafe": [],
+  "lost_response": false,
+  "manifest": {
+    "config": "baseline-v1",
+    "config_hash": "be3fcec97aa0c1053a97f39186b5a2dbaf6f466c6a566320716c6a29bd77180d",
+    "index": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+    "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "state": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+    "prompt": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+    "schema": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "code": "390db22642053d5dee5e94573fe26e47b0eb60525b107f7c4209c5d71b836b55",
+    "pricing": {
+      "model": "gpt-5.4-mini-2026-03-17",
+      "currency": "USD",
+      "input_per_million": 0.75,
+      "output_per_million": 4.5,
+      "checked_on": "2026-12-12",
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+    },
+    "started": 1797089361.766647
+  },
+  "repeat": 2
+}

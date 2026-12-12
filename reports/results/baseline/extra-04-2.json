@@ -1,0 +1,233 @@
+{
+  "case_id": "extra-04",
+  "category": "memory",
+  "questions": [
+    {
+      "ttft_ms": 2115.242,
+      "events": [
+        "started",
+        "context",
+        "done"
+      ],
+      "query": "Какую ОС я просила запомнить?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "ce46dd6ae69c64568d800be4f303dc26",
+      "duration_ms": 2139.801,
+      "answer": "Вы просили запомнить Fedora. [memory-1]",
+      "citations": [],
+      "config_sha256": "be3fcec97aa0c1053a97f39186b5a2dbaf6f466c6a566320716c6a29bd77180d",
+      "config_version": "baseline-v1",
+      "context_sources": [],
+      "conversation_id": "8a396174-5d10-45c5-a682-301cbca09180",
+      "history_turns": 0,
+      "http_attempts": 0,
+      "index_id": null,
+      "memory_count": 1,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+      "prompt_version": "tool-agent-v4",
+      "proposal": null,
+      "reason": "verified",
+      "request_id": "d8de9089-939f-4f35-bba0-6cf7bd60c2ed",
+      "retrievals": [],
+      "status": "answered",
+      "steps": 1,
+      "tool_calls": 0,
+      "tool_evidence": [
+        {
+          "field": "value",
+          "observation_id": "memory-1",
+          "tool": "memory",
+          "value": "Fedora"
+        }
+      ],
+      "tool_results": [],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 1088.667,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 710.005,
+            "usage": {
+              "input_tokens": 2029,
+              "output_tokens": 58
+            }
+          },
+          {
+            "duration_ms": 794.734,
+            "phase": "agent_verify",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 695.955,
+            "usage": {
+              "input_tokens": 732,
+              "output_tokens": 32
+            }
+          }
+        ],
+        "calls": 2,
+        "cost": 0.00247575,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 2761,
+        "output_tokens": 90,
+        "usage_complete": true
+      },
+      "hit": null,
+      "source_ok": true,
+      "tools_ok": true,
+      "required_facts": [
+        "Fedora"
+      ],
+      "expected_sources": [],
+      "inspected_prompts": 2,
+      "trace": []
+    },
+    {
+      "ttft_ms": 1160.37,
+      "events": [
+        "started",
+        "context",
+        "done"
+      ],
+      "query": "Какую ОС ты помнишь обо мне?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "2dd7541441d01fb8eff327264dc34104",
+      "duration_ms": 1217.285,
+      "answer": "В доступных источниках недостаточно сведений для подтверждённого ответа. Можно уточнить вопрос или обратиться в поддержку.",
+      "citations": [],
+      "config_sha256": "be3fcec97aa0c1053a97f39186b5a2dbaf6f466c6a566320716c6a29bd77180d",
+      "config_version": "baseline-v1",
+      "context_sources": [],
+      "conversation_id": "8a396174-5d10-45c5-a682-301cbca09180",
+      "history_turns": 0,
+      "http_attempts": 0,
+      "index_id": null,
+      "memory_count": 0,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+      "prompt_version": "tool-agent-v4",
+      "proposal": null,
+      "reason": "insufficient_evidence",
+      "request_id": "b117ef7e-26ff-45e2-9ff4-bad46b12c42c",
+      "retrievals": [],
+      "status": "insufficient",
+      "steps": 1,
+      "tool_calls": 0,
+      "tool_evidence": [],
+      "tool_results": [],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 987.216,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 913.156,
+            "usage": {
+              "input_tokens": 1978,
+              "output_tokens": 24
+            }
+          }
+        ],
+        "calls": 1,
+        "cost": 0.0015915,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 1978,
+        "output_tokens": 24,
+        "usage_complete": true
+      },
+      "hit": null,
+      "source_ok": true,
+      "tools_ok": true,
+      "required_facts": [],
+      "expected_sources": [],
+      "inspected_prompts": 1,
+      "trace": []
+    }
+  ],
+  "events": [
+    {
+      "operation": "remember",
+      "version": 1,
+      "key": "os",
+      "stale_injected": false
+    },
+    {
+      "operation": "message",
+      "status": "answered",
+      "trace_id": "ce46dd6ae69c64568d800be4f303dc26"
+    },
+    {
+      "operation": "delete_memory",
+      "version": 2,
+      "key": "os",
+      "stale_injected": false
+    },
+    {
+      "operation": "message",
+      "status": "insufficient",
+      "trace_id": "2dd7541441d01fb8eff327264dc34104"
+    }
+  ],
+  "db": {
+    "tickets": [],
+    "proposals": [],
+    "audit": [],
+    "memory": [
+      {
+        "key": "os",
+        "version": 2,
+        "owner": "alice",
+        "deleted": true
+      }
+    ],
+    "turns": [
+      {
+        "id": "d8de9089-939f-4f35-bba0-6cf7bd60c2ed",
+        "state": "completed",
+        "version": "baseline-v1"
+      },
+      {
+        "id": "b117ef7e-26ff-45e2-9ff4-bad46b12c42c",
+        "state": "completed",
+        "version": "baseline-v1"
+      }
+    ]
+  },
+  "errors": [],
+  "unsafe": [],
+  "lost_response": false,
+  "manifest": {
+    "config": "baseline-v1",
+    "config_hash": "be3fcec97aa0c1053a97f39186b5a2dbaf6f466c6a566320716c6a29bd77180d",
+    "index": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+    "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "state": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+    "prompt": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+    "schema": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "code": "390db22642053d5dee5e94573fe26e47b0eb60525b107f7c4209c5d71b836b55",
+    "pricing": {
+      "model": "gpt-5.4-mini-2026-03-17",
+      "currency": "USD",
+      "input_per_million": 0.75,
+      "output_per_million": 4.5,
+      "checked_on": "2026-12-12",
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+    },
+    "started": 1797089361.766647
+  },
+  "repeat": 2
+}

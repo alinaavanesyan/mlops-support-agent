@@ -1,0 +1,22 @@
+services:
+  bench:
+    build:
+      context: .
+      target: runtime
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:test-only-not-a-real-secret@postgres:5432/nimbus_test
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      NIMBUS_MODEL_CACHE: /models
+    volumes:
+      - model-cache:/models:ro
+      - ./artifacts:/app/artifacts
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  model-cache:
+    external: true
+    name: nimbusdesk-hw3_model-cache
+networks:
+  default:
+    enable_ipv6: ${NIMBUS_NETWORK_IPV6:-false}

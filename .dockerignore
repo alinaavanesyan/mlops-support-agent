@@ -1,0 +1,13 @@
+.git
+.env
+.venv
+.tools
+artifacts
+reports
+compose.override.yaml
+__pycache__
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.ruff_cache
+*.egg-info

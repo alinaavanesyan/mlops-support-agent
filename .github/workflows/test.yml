@@ -1,0 +1,15 @@
+name: Contracts and PostgreSQL
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/validate_data.py
+      - run: pip install --require-hashes -r requirements-dev.lock
+      - run: ruff check . && ruff format --check .
+      - run: make test

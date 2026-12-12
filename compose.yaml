@@ -1,0 +1,153 @@
+name: nimbusdesk-hw3
+
+x-domain-env: &domain-env
+  DATABASE_URL: postgresql+psycopg://nimbus_domain:${NIMBUS_DB_PASSWORD:?Run make env}@postgres:5432/nimbus_domain
+  NIMBUS_AUTH_TOKENS: ${NIMBUS_AUTH_TOKENS:?Run make env}
+  CONFIG_PATH: ${CONFIG_PATH:-configs/baseline.toml}
+
+x-agent-env: &agent-env
+  DATABASE_URL: postgresql+psycopg://nimbus_agent:${AGENT_DB_PASSWORD:?Run make env}@postgres:5432/nimbus_agent
+  CONFIG_PATH: ${CONFIG_PATH:-configs/baseline.toml}
+  NIMBUS_MODEL_CACHE: /models
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.0-pg17
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run make env}
+      NIMBUS_DB_PASSWORD: ${NIMBUS_DB_PASSWORD:?Run make env}
+      AGENT_DB_PASSWORD: ${AGENT_DB_PASSWORD:?Run make env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/init-db.sh:/docker-entrypoint-initdb.d/10-nimbus.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  jaeger:
+    image: jaegertracing/jaeger:2.12.0
+    command: [--config, /etc/jaeger/config.yaml]
+    volumes:
+      - ./docker/jaeger.yaml:/etc/jaeger/config.yaml:ro
+      - traces-data:/tmp/jaeger
+    ports:
+      - "127.0.0.1:${JAEGER_PORT:-16686}:16686"
+    depends_on:
+      traces-init:
+        condition: service_completed_successfully
+
+  traces-init:
+    build:
+      context: .
+      target: runtime
+    user: "0:0"
+    command: [python, -c, "import os; os.chown('/data', 10001, 10001); os.chown('/models', 10001, 10001)"]
+    volumes:
+      - traces-data:/data
+      - model-cache:/models
+
+  rag-migrate:
+    build:
+      context: .
+      target: runtime
+    environment: *agent-env
+    command: [alembic, -c, alembic-rag.ini, upgrade, head]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  rag-seed:
+    build:
+      context: .
+      target: runtime
+    environment: *agent-env
+    command: [python, -m, nimbusdesk.rag.index, --download-model]
+    volumes:
+      - model-cache:/models
+    depends_on:
+      rag-migrate:
+        condition: service_completed_successfully
+      traces-init:
+        condition: service_completed_successfully
+
+  migrate:
+    build:
+      context: .
+      target: runtime
+    environment: *domain-env
+    command: [alembic, upgrade, head]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  seed:
+    build:
+      context: .
+      target: runtime
+    environment: *domain-env
+    command: [python, -m, nimbusdesk.domain.seed]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  nimbusdesk:
+    build:
+      context: .
+      target: runtime
+    environment:
+      <<: *domain-env
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+    command: [uvicorn, "nimbusdesk.domain.api:create_app", --factory, --host, 0.0.0.0, --port, "8001", --no-access-log]
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+      jaeger:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${NIMBUS_PORT:-8001}:8001"
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8001/health/ready', timeout=3)"]
+      interval: 10s
+      timeout: 10s
+      start_period: 30s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      target: runtime
+    environment:
+      <<: *agent-env
+      NIMBUS_URL: http://nimbusdesk:8001
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_CA_BUNDLE: ${LLM_CA_BUNDLE:-}
+      TRACES_URL: http://jaeger:16686
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+    depends_on:
+      nimbusdesk:
+        condition: service_healthy
+      rag-seed:
+        condition: service_completed_successfully
+    volumes:
+      - model-cache:/models:ro
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready', timeout=10)"]
+      interval: 10s
+      timeout: 15s
+      start_period: 30s
+      retries: 20
+
+networks:
+  default:
+    enable_ipv6: ${NIMBUS_NETWORK_IPV6:-false}
+
+volumes:
+  postgres-data:
+  traces-data:
+  model-cache:

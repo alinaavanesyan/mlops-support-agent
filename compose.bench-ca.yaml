@@ -1,0 +1,6 @@
+services:
+  bench:
+    environment:
+      LLM_CA_BUNDLE: /etc/nimbusdesk/bench-ca.pem
+    volumes:
+      - ${BENCH_CA_FILE:?Set BENCH_CA_FILE}:/etc/nimbusdesk/bench-ca.pem:ro

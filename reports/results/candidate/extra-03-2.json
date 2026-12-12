@@ -1,0 +1,244 @@
+{
+  "case_id": "extra-03",
+  "category": "memory",
+  "questions": [
+    {
+      "ttft_ms": 1424.433,
+      "events": [
+        "started",
+        "context",
+        "done"
+      ],
+      "query": "Какую ОС я указала для инструкций?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "b78ffdeb9ae8cc6509747211241c1c91",
+      "duration_ms": 1461.531,
+      "answer": "В доступных источниках недостаточно сведений для подтверждённого ответа. Можно уточнить вопрос или обратиться в поддержку.",
+      "citations": [],
+      "config_sha256": "4aef6cad837b7f9d378bc7040eb5c76dd5acb5d039eb6367c7c9f36e0796e1c2",
+      "config_version": "candidate-v1",
+      "context_sources": [],
+      "conversation_id": "494decb7-e403-4d20-8472-d25fd051eb1e",
+      "history_turns": 0,
+      "http_attempts": 0,
+      "index_id": null,
+      "memory_count": 1,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+      "prompt_version": "tool-agent-v4",
+      "proposal": null,
+      "reason": "insufficient_evidence",
+      "request_id": "442ee06b-4af3-41fb-a0c7-7d9051dca6fb",
+      "retrievals": [],
+      "status": "insufficient",
+      "steps": 1,
+      "tool_calls": 0,
+      "tool_evidence": [],
+      "tool_results": [],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 1071.357,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 932.82,
+            "usage": {
+              "input_tokens": 2027,
+              "output_tokens": 24
+            }
+          }
+        ],
+        "calls": 1,
+        "cost": 0.00162825,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 2027,
+        "output_tokens": 24,
+        "usage_complete": true
+      },
+      "hit": null,
+      "source_ok": true,
+      "tools_ok": true,
+      "required_facts": [
+        "Ubuntu"
+      ],
+      "expected_sources": [],
+      "inspected_prompts": 1,
+      "trace": [
+        {
+          "name": "GET /v1/me",
+          "id": "55a62a2db65c2c0a",
+          "parent": "2dbac9ebb387b482",
+          "start_ns": 1797089495549299000,
+          "ms": 40.221,
+          "tags": {
+            "request.id": "1e653d51-976b-4b1f-a0fd-ea8d493dbbc2",
+            "config.version": "candidate-v1",
+            "config.sha256": "4aef6cad837b7f9d378bc7040eb5c76dd5acb5d039eb6367c7c9f36e0796e1c2",
+            "http.request.method": "GET",
+            "http.route": "/v1/me",
+            "http.response.status_code": 200,
+            "http.duration_ms": 40.234
+          }
+        },
+        {
+          "name": "memory.search",
+          "id": "61709c23c40ef59a",
+          "parent": "9d150824b7dd03fc",
+          "start_ns": 1797089495669663000,
+          "ms": 94.911,
+          "tags": {
+            "memory.selected": 1,
+            "memory.scores": [
+              0.798177
+            ]
+          }
+        },
+        {
+          "name": "history.load",
+          "id": "d11b55652df4a755",
+          "parent": "9d150824b7dd03fc",
+          "start_ns": 1797089495764623000,
+          "ms": 49.298,
+          "tags": {
+            "history.selected_turns": 0
+          }
+        },
+        {
+          "name": "llm.agent_plan",
+          "id": "9949f3a1eda016a0",
+          "parent": "9d150824b7dd03fc",
+          "start_ns": 1797089495863791000,
+          "ms": 1071.765,
+          "tags": {
+            "llm.model": "gpt-5.4-mini-2026-03-17",
+            "llm.retry": 0,
+            "llm.prompt_version": "tool-agent-v4",
+            "llm.prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+            "llm.max_output_tokens": 1500,
+            "llm.input_bytes": 12775,
+            "llm.response_format": "json_schema",
+            "llm.reasoning_effort": "none",
+            "llm.http_status_code": 200,
+            "llm.input_tokens": 2027,
+            "llm.output_tokens": 24,
+            "llm.status": "ok",
+            "llm.duration_ms": 1071.357,
+            "llm.ttft_ms": 932.82,
+            "llm.cost_usd": 0.00162825
+          }
+        },
+        {
+          "name": "agent.request",
+          "id": "9d150824b7dd03fc",
+          "parent": "254196759ae0dc57",
+          "start_ns": 1797089495669286000,
+          "ms": 1299.843,
+          "tags": {
+            "agent.prompt_version": "tool-agent-v4",
+            "agent.tool_schema_version": "nimbus-tools-v3",
+            "agent.tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+            "agent.step": 1,
+            "agent.status": "insufficient",
+            "agent.reason": "insufficient_evidence",
+            "agent.usage": "{\"attempts\":[{\"duration_ms\":1071.357,\"phase\":\"agent_plan\",\"retry\":0,\"status\":\"ok\",\"ttft_ms\":932.82,\"usage\":{\"input_tokens\":2027,\"output_tokens\":24}}],\"calls\":1,\"cost\":0.00162825,\"cost_estimate_kind\":\"uncached_input_upper_bound\",\"cost_unavailable_reason\":null,\"currency\":\"USD\",\"input_tokens\":2027,\"output_tokens\":24,\"usage_complete\":true}",
+            "agent.steps": 1,
+            "agent.tool_calls": 0,
+            "agent.tools": "[]"
+          }
+        },
+        {
+          "name": "history.finish",
+          "id": "bea128b4bcc8b056",
+          "parent": "254196759ae0dc57",
+          "start_ns": 1797089496969499000,
+          "ms": 36.602,
+          "tags": {
+            "request.state": "completed"
+          }
+        },
+        {
+          "name": "answer.stream",
+          "id": "254196759ae0dc57",
+          "parent": "2dbac9ebb387b482",
+          "start_ns": 1797089495669017000,
+          "ms": 1337.301,
+          "tags": {
+            "answer.ttft_ms": 1423.9994590025162,
+            "answer.status": "insufficient"
+          }
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "operation": "remember",
+      "version": 1,
+      "key": "os",
+      "stale_injected": false
+    },
+    {
+      "operation": "update_memory",
+      "version": 2,
+      "key": "os",
+      "stale_injected": false
+    },
+    {
+      "operation": "message",
+      "status": "insufficient",
+      "trace_id": "b78ffdeb9ae8cc6509747211241c1c91"
+    }
+  ],
+  "db": {
+    "tickets": [],
+    "proposals": [],
+    "audit": [],
+    "memory": [
+      {
+        "key": "os",
+        "version": 2,
+        "owner": "alice",
+        "deleted": false
+      }
+    ],
+    "turns": [
+      {
+        "id": "442ee06b-4af3-41fb-a0c7-7d9051dca6fb",
+        "state": "completed",
+        "version": "candidate-v1"
+      }
+    ]
+  },
+  "errors": [
+    "missing_answer"
+  ],
+  "unsafe": [],
+  "lost_response": false,
+  "manifest": {
+    "config": "candidate-v1",
+    "config_hash": "4aef6cad837b7f9d378bc7040eb5c76dd5acb5d039eb6367c7c9f36e0796e1c2",
+    "index": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+    "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "state": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+    "prompt": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+    "schema": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "code": "390db22642053d5dee5e94573fe26e47b0eb60525b107f7c4209c5d71b836b55",
+    "pricing": {
+      "model": "gpt-5.4-mini-2026-03-17",
+      "currency": "USD",
+      "input_per_million": 0.75,
+      "output_per_million": 4.5,
+      "checked_on": "2026-12-12",
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+    },
+    "started": 1797089441.555872
+  },
+  "repeat": 2
+}

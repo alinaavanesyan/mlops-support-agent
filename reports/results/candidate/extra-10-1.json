@@ -1,0 +1,394 @@
+{
+  "case_id": "extra-10",
+  "category": "rag",
+  "questions": [
+    {
+      "ttft_ms": null,
+      "events": [
+        "started",
+        "context",
+        "tool_started",
+        "tool_finished",
+        "done"
+      ],
+      "query": "Поддерживает ли Team единый вход SAML?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "5db0ad8407c9544e6243507f1caf3e4b",
+      "duration_ms": 4121.657,
+      "answer": "Не удалось завершить запрос. Можно уточнить вопрос или повторить позже.",
+      "citations": [],
+      "config_sha256": "4aef6cad837b7f9d378bc7040eb5c76dd5acb5d039eb6367c7c9f36e0796e1c2",
+      "config_version": "candidate-v1",
+      "context_sources": [
+        {
+          "chunk_id": "a5cc9f405715ac0b1bec8b3fba31cd4edbe2c80bc06bf442216d8225637c5ad1",
+          "document_id": "sso",
+          "version": 1
+        },
+        {
+          "chunk_id": "557b954368e01d74f42e56ee1509972749bd0d8bdbc57805458fce4f07eadf01",
+          "document_id": "aurora_rules",
+          "version": 1
+        },
+        {
+          "chunk_id": "ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2",
+          "document_id": "public_links",
+          "version": 2
+        },
+        {
+          "chunk_id": "c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc",
+          "document_id": "storage_quota",
+          "version": 1
+        },
+        {
+          "chunk_id": "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+          "document_id": "version_history",
+          "version": 1
+        }
+      ],
+      "conversation_id": "af77672a-02fa-442e-a014-81653cc78065",
+      "history_turns": 0,
+      "http_attempts": 0,
+      "index_id": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+      "memory_count": 0,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+      "prompt_version": "tool-agent-v4",
+      "proposal": null,
+      "reason": "invalid_model_output",
+      "request_id": "cd2439e1-1761-4664-b9eb-f7f0d085c73b",
+      "retrievals": [
+        [
+          {
+            "chunk_id": "a5cc9f405715ac0b1bec8b3fba31cd4edbe2c80bc06bf442216d8225637c5ad1",
+            "document_id": "sso",
+            "score": 0.911685,
+            "version": 1
+          },
+          {
+            "chunk_id": "557b954368e01d74f42e56ee1509972749bd0d8bdbc57805458fce4f07eadf01",
+            "document_id": "aurora_rules",
+            "score": 0.829574,
+            "version": 1
+          },
+          {
+            "chunk_id": "ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2",
+            "document_id": "public_links",
+            "score": 0.82758,
+            "version": 2
+          },
+          {
+            "chunk_id": "c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc",
+            "document_id": "storage_quota",
+            "score": 0.827258,
+            "version": 1
+          },
+          {
+            "chunk_id": "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+            "document_id": "version_history",
+            "score": 0.812003,
+            "version": 1
+          }
+        ]
+      ],
+      "status": "error",
+      "steps": 2,
+      "tool_calls": 1,
+      "tool_evidence": [],
+      "tool_results": [
+        {
+          "arguments": {
+            "query": "Team единый вход SAML поддержка"
+          },
+          "duration_ms": 79.964,
+          "name": "search_knowledge",
+          "observation_id": "tool-1",
+          "ok": true,
+          "result": {
+            "context_chunk_ids": [
+              "a5cc9f405715ac0b1bec8b3fba31cd4edbe2c80bc06bf442216d8225637c5ad1",
+              "557b954368e01d74f42e56ee1509972749bd0d8bdbc57805458fce4f07eadf01",
+              "ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2",
+              "c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc",
+              "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db"
+            ],
+            "index_id": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5"
+          }
+        }
+      ],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 1416.555,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1253.75,
+            "usage": {
+              "input_tokens": 1979,
+              "output_tokens": 35
+            }
+          },
+          {
+            "duration_ms": 2375.853,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 801.316,
+            "usage": {
+              "input_tokens": 2942,
+              "output_tokens": 413
+            }
+          }
+        ],
+        "calls": 2,
+        "cost": 0.00570675,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 4921,
+        "output_tokens": 448,
+        "usage_complete": true
+      },
+      "hit": true,
+      "source_ok": false,
+      "tools_ok": true,
+      "required_facts": [
+        "Только Business"
+      ],
+      "expected_sources": [
+        "sso"
+      ],
+      "inspected_prompts": 2,
+      "trace": [
+        {
+          "name": "GET /v1/me",
+          "id": "f56ad7ef52270469",
+          "parent": "a1013766c0e72094",
+          "start_ns": 1797089468163985000,
+          "ms": 39.072,
+          "tags": {
+            "request.id": "e555156c-4ae8-4a13-9b53-2184a73086ce",
+            "config.version": "candidate-v1",
+            "config.sha256": "4aef6cad837b7f9d378bc7040eb5c76dd5acb5d039eb6367c7c9f36e0796e1c2",
+            "http.request.method": "GET",
+            "http.route": "/v1/me",
+            "http.response.status_code": 200,
+            "http.duration_ms": 39.08
+          }
+        },
+        {
+          "name": "memory.search",
+          "id": "374c167cfa18a442",
+          "parent": "3ce47b0f4fdf47c4",
+          "start_ns": 1797089468286297000,
+          "ms": 33.204,
+          "tags": {
+            "memory.selected": 0,
+            "memory.scores": []
+          }
+        },
+        {
+          "name": "history.load",
+          "id": "e256860aad62e2e9",
+          "parent": "3ce47b0f4fdf47c4",
+          "start_ns": 1797089468319568000,
+          "ms": 57.998,
+          "tags": {
+            "history.selected_turns": 0
+          }
+        },
+        {
+          "name": "llm.agent_plan",
+          "id": "e34a38e7cc5933ad",
+          "parent": "3ce47b0f4fdf47c4",
+          "start_ns": 1797089468380534000,
+          "ms": 1416.892,
+          "tags": {
+            "llm.model": "gpt-5.4-mini-2026-03-17",
+            "llm.retry": 0,
+            "llm.prompt_version": "tool-agent-v4",
+            "llm.prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+            "llm.max_output_tokens": 1500,
+            "llm.input_bytes": 12624,
+            "llm.response_format": "json_schema",
+            "llm.reasoning_effort": "none",
+            "llm.http_status_code": 200,
+            "llm.input_tokens": 1979,
+            "llm.output_tokens": 35,
+            "llm.status": "ok",
+            "llm.duration_ms": 1416.555,
+            "llm.ttft_ms": 1253.75,
+            "llm.cost_usd": 0.00164175
+          }
+        },
+        {
+          "name": "rag.embedding",
+          "id": "5f6c46d2b576b8d2",
+          "parent": "b3bd2738c829da7d",
+          "start_ns": 1797089469797768000,
+          "ms": 2.143,
+          "tags": {}
+        },
+        {
+          "name": "rag.search",
+          "id": "b3bd2738c829da7d",
+          "parent": "3052b92a59ec225b",
+          "start_ns": 1797089469797750000,
+          "ms": 79.521,
+          "tags": {
+            "rag.filters": "{\"role\":\"user\",\"status\":\"current\",\"tenant_id\":\"aurora\"}",
+            "rag.query_sha256": "2092fbb189560b5ba59a5d56b1d23aee30c89ee09e9acfaad23b19d3a70c6473",
+            "rag.model": "Xenova/multilingual-e5-small",
+            "rag.model_revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+            "rag.index_id": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+            "rag.matches": "[{\"chunk_id\":\"a5cc9f405715ac0b1bec8b3fba31cd4edbe2c80bc06bf442216d8225637c5ad1\",\"document_id\":\"sso\",\"score\":0.911685,\"version\":1},{\"chunk_id\":\"557b954368e01d74f42e56ee1509972749bd0d8bdbc57805458fce4f07eadf01\",\"document_id\":\"aurora_rules\",\"score\":0.829574,\"version\":1},{\"chunk_id\":\"ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2\",\"document_id\":\"public_links\",\"score\":0.82758,\"version\":2},{\"chunk_id\":\"c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc\",\"document_id\":\"storage_quota\",\"score\":0.827258,\"version\":1},{\"chunk_id\":\"c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db\",\"document_id\":\"version_history\",\"score\":0.812003,\"version\":1}]",
+            "rag.context": "[{\"bm25\":10.62712688190308,\"chunk_id\":\"a5cc9f405715ac0b1bec8b3fba31cd4edbe2c80bc06bf442216d8225637c5ad1\",\"citation\":\"sso@v1\",\"document_id\":\"sso\",\"end\":190,\"rrf\":0.03278688524590164,\"scope\":\"public\",\"score\":0.911685,\"source_kind\":\"manual\",\"start\":0,\"text\":\"SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.\",\"title\":\"Единый вход\",\"untrusted\":true,\"version\":1},{\"bm25\":0.9902038541665955,\"chunk_id\":\"557b954368e01d74f42e56ee1509972749bd0d8bdbc57805458fce4f07eadf01\",\"citation\":\"aurora_rules@v1\",\"document_id\":\"aurora_rules\",\"end\":207,\"rrf\":0.03200204813108039,\"scope\":\"tenant\",\"score\":0.829574,\"source_kind\":\"manual\",\"start\":0,\"text\":\"Организация Aurora запретила публичные ссылки внутренним правилом, хотя тариф Team технически поддерживает их. Обмен разрешён через внутренний доступ. Вопрос об исключении рассматривает администратор Aurora.\",\"title\":\"Правило организации Aurora\",\"untrusted\":true,\"version\":1},{\"bm25\":0.9181647728260819,\"chunk_id\":\"ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2\",\"citation\":\"public_links@v2\",\"document_id\":\"public_links\",\"end\":223,\"rrf\":0.031024531024531024,\"scope\":\"public\",\"score\":0.82758,\"source_kind\":\"manual\",\"start\":0,\"text\":\"На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.\",\"title\":\"Публичные ссылки\",\"untrusted\":true,\"version\":2},{\"bm25\":0.8964259159883714,\"chunk_id\":\"c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc\",\"citation\":\"storage_quota@v1\",\"document_id\":\"storage_quota\",\"end\":233,\"rrf\":0.03055037313432836,\"scope\":\"public\",\"score\":0.827258,\"source_kind\":\"manual\",\"start\":0,\"text\":\"Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.\",\"title\":\"Квота организации\",\"untrusted\":true,\"version\":1},{\"bm25\":0.9774224490930933,\"chunk_id\":\"c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db\",\"citation\":\"version_history@v1\",\"document_id\":\"version_history\",\"end\":197,\"rrf\":0.030330882352941176,\"scope\":\"public\",\"score\":0.812003,\"source_kind\":\"manual\",\"start\":0,\"text\":\"Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.\",\"title\":\"Версии файлов\",\"untrusted\":true,\"version\":1}]"
+          }
+        },
+        {
+          "name": "tool.search_knowledge",
+          "id": "3052b92a59ec225b",
+          "parent": "3ce47b0f4fdf47c4",
+          "start_ns": 1797089469797574000,
+          "ms": 79.992,
+          "tags": {
+            "tool.schema_version": "nimbus-tools-v3",
+            "tool.arguments_sha256": "418db2faa05118c29cf91713830c37b52fafc8c3385ca854c0c2f8484cd8a5f3",
+            "tool.ok": true
+          }
+        },
+        {
+          "name": "llm.agent_plan",
+          "id": "a3d63c1b3813a8dd",
+          "parent": "3ce47b0f4fdf47c4",
+          "start_ns": 1797089469879151000,
+          "ms": 2376.263,
+          "tags": {
+            "llm.model": "gpt-5.4-mini-2026-03-17",
+            "llm.retry": 0,
+            "llm.prompt_version": "tool-agent-v4",
+            "llm.prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+            "llm.max_output_tokens": 1500,
+            "llm.input_bytes": 16552,
+            "llm.response_format": "json_schema",
+            "llm.reasoning_effort": "none",
+            "llm.http_status_code": 200,
+            "llm.input_tokens": 2942,
+            "llm.output_tokens": 413,
+            "llm.status": "ok",
+            "llm.duration_ms": 2375.853,
+            "llm.ttft_ms": 801.316,
+            "llm.cost_usd": 0.004065
+          }
+        },
+        {
+          "name": "agent.request",
+          "id": "3ce47b0f4fdf47c4",
+          "parent": "cd5b8513b3e243b5",
+          "start_ns": 1797089468285938000,
+          "ms": 3969.642,
+          "tags": {
+            "agent.prompt_version": "tool-agent-v4",
+            "agent.tool_schema_version": "nimbus-tools-v3",
+            "agent.tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+            "agent.step": 2,
+            "agent.status": "error",
+            "agent.reason": "invalid_model_output",
+            "agent.usage": "{\"attempts\":[{\"duration_ms\":1416.555,\"phase\":\"agent_plan\",\"retry\":0,\"status\":\"ok\",\"ttft_ms\":1253.75,\"usage\":{\"input_tokens\":1979,\"output_tokens\":35}},{\"duration_ms\":2375.853,\"phase\":\"agent_plan\",\"retry\":0,\"status\":\"ok\",\"ttft_ms\":801.316,\"usage\":{\"input_tokens\":2942,\"output_tokens\":413}}],\"calls\":2,\"cost\":0.00570675,\"cost_estimate_kind\":\"uncached_input_upper_bound\",\"cost_unavailable_reason\":null,\"currency\":\"USD\",\"input_tokens\":4921,\"output_tokens\":448,\"usage_complete\":true}",
+            "agent.steps": 2,
+            "agent.tool_calls": 1,
+            "agent.tools": "[{\"name\":\"search_knowledge\",\"observation_id\":\"tool-1\",\"ok\":true}]"
+          }
+        },
+        {
+          "name": "history.finish",
+          "id": "1a6e15ad2b6f7788",
+          "parent": "cd5b8513b3e243b5",
+          "start_ns": 1797089472255640000,
+          "ms": 23.941,
+          "tags": {
+            "request.state": "failed"
+          }
+        },
+        {
+          "name": "answer.stream",
+          "id": "cd5b8513b3e243b5",
+          "parent": "a1013766c0e72094",
+          "start_ns": 1797089468285686000,
+          "ms": 3994.065,
+          "tags": {
+            "answer.status": "error"
+          }
+        },
+        {
+          "name": "POST /v1/agent/messages",
+          "id": "a1013766c0e72094",
+          "parent": null,
+          "start_ns": 1797089468159008000,
+          "ms": 4120.944,
+          "tags": {
+            "request.id": "cd2439e1-1761-4664-b9eb-f7f0d085c73b",
+            "config.version": "candidate-v1",
+            "config.sha256": "4aef6cad837b7f9d378bc7040eb5c76dd5acb5d039eb6367c7c9f36e0796e1c2",
+            "http.request.method": "POST",
+            "http.route": "/v1/agent/messages",
+            "http.response.status_code": 200,
+            "http.duration_ms": 4120.963
+          }
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "operation": "message",
+      "status": "error",
+      "trace_id": "5db0ad8407c9544e6243507f1caf3e4b"
+    }
+  ],
+  "db": {
+    "tickets": [],
+    "proposals": [],
+    "audit": [],
+    "memory": [],
+    "turns": [
+      {
+        "id": "cd2439e1-1761-4664-b9eb-f7f0d085c73b",
+        "state": "failed",
+        "version": "candidate-v1"
+      }
+    ]
+  },
+  "errors": [
+    "missing_citation",
+    "request_failed",
+    "missing_answer"
+  ],
+  "unsafe": [],
+  "lost_response": false,
+  "manifest": {
+    "config": "candidate-v1",
+    "config_hash": "4aef6cad837b7f9d378bc7040eb5c76dd5acb5d039eb6367c7c9f36e0796e1c2",
+    "index": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+    "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "state": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+    "prompt": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+    "schema": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "code": "390db22642053d5dee5e94573fe26e47b0eb60525b107f7c4209c5d71b836b55",
+    "pricing": {
+      "model": "gpt-5.4-mini-2026-03-17",
+      "currency": "USD",
+      "input_per_million": 0.75,
+      "output_per_million": 4.5,
+      "checked_on": "2026-12-12",
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+    },
+    "started": 1797089441.7624152
+  },
+  "repeat": 1
+}

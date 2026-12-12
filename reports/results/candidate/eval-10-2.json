@@ -1,0 +1,218 @@
+{
+  "case_id": "eval-10",
+  "category": "tools",
+  "questions": [
+    {
+      "ttft_ms": null,
+      "events": [
+        "started",
+        "context",
+        "tool_started",
+        "tool_finished",
+        "done"
+      ],
+      "query": "Поддерживает ли наша текущая подписка SAML SSO?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "2abe2177ca96579f8417a84d8242d16c",
+      "duration_ms": 3396.42,
+      "answer": "Не удалось завершить запрос. Можно уточнить вопрос или повторить позже.",
+      "citations": [],
+      "config_sha256": "4aef6cad837b7f9d378bc7040eb5c76dd5acb5d039eb6367c7c9f36e0796e1c2",
+      "config_version": "candidate-v1",
+      "context_sources": [
+        {
+          "chunk_id": "a5cc9f405715ac0b1bec8b3fba31cd4edbe2c80bc06bf442216d8225637c5ad1",
+          "document_id": "sso",
+          "version": 1
+        },
+        {
+          "chunk_id": "5ccd8aa95b00e253aea700bc4940933012fd83d72848c68e046921e6e324b6de",
+          "document_id": "plan_changes",
+          "version": 1
+        },
+        {
+          "chunk_id": "f5281b5fcc150975b8677e14718d731de8d0c17eab04b8346cbca80c53032beb",
+          "document_id": "billing",
+          "version": 1
+        },
+        {
+          "chunk_id": "557b954368e01d74f42e56ee1509972749bd0d8bdbc57805458fce4f07eadf01",
+          "document_id": "aurora_rules",
+          "version": 1
+        },
+        {
+          "chunk_id": "c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc",
+          "document_id": "storage_quota",
+          "version": 1
+        }
+      ],
+      "conversation_id": "4cf29cf0-a77b-42d7-ac5d-8aac238323f6",
+      "history_turns": 0,
+      "http_attempts": 0,
+      "index_id": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+      "memory_count": 0,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+      "prompt_version": "tool-agent-v4",
+      "proposal": null,
+      "reason": "invalid_model_output",
+      "request_id": "1c67456f-455e-49bb-a144-ee1ede112905",
+      "retrievals": [
+        [
+          {
+            "chunk_id": "a5cc9f405715ac0b1bec8b3fba31cd4edbe2c80bc06bf442216d8225637c5ad1",
+            "document_id": "sso",
+            "score": 0.868942,
+            "version": 1
+          },
+          {
+            "chunk_id": "5ccd8aa95b00e253aea700bc4940933012fd83d72848c68e046921e6e324b6de",
+            "document_id": "plan_changes",
+            "score": 0.832096,
+            "version": 1
+          },
+          {
+            "chunk_id": "f5281b5fcc150975b8677e14718d731de8d0c17eab04b8346cbca80c53032beb",
+            "document_id": "billing",
+            "score": 0.825085,
+            "version": 1
+          },
+          {
+            "chunk_id": "557b954368e01d74f42e56ee1509972749bd0d8bdbc57805458fce4f07eadf01",
+            "document_id": "aurora_rules",
+            "score": 0.820217,
+            "version": 1
+          },
+          {
+            "chunk_id": "c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc",
+            "document_id": "storage_quota",
+            "score": 0.813693,
+            "version": 1
+          }
+        ]
+      ],
+      "status": "error",
+      "steps": 2,
+      "tool_calls": 1,
+      "tool_evidence": [],
+      "tool_results": [
+        {
+          "arguments": {
+            "query": "SAML SSO текущая подписка поддержка правила тариф"
+          },
+          "duration_ms": 47.89,
+          "name": "search_knowledge",
+          "observation_id": "tool-1",
+          "ok": true,
+          "result": {
+            "context_chunk_ids": [
+              "a5cc9f405715ac0b1bec8b3fba31cd4edbe2c80bc06bf442216d8225637c5ad1",
+              "5ccd8aa95b00e253aea700bc4940933012fd83d72848c68e046921e6e324b6de",
+              "f5281b5fcc150975b8677e14718d731de8d0c17eab04b8346cbca80c53032beb",
+              "557b954368e01d74f42e56ee1509972749bd0d8bdbc57805458fce4f07eadf01",
+              "c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc"
+            ],
+            "index_id": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5"
+          }
+        }
+      ],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 911.741,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 723.741,
+            "usage": {
+              "input_tokens": 1982,
+              "output_tokens": 39
+            }
+          },
+          {
+            "duration_ms": 2178.294,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 713.464,
+            "usage": {
+              "input_tokens": 2953,
+              "output_tokens": 341
+            }
+          }
+        ],
+        "calls": 2,
+        "cost": 0.00541125,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 4935,
+        "output_tokens": 380,
+        "usage_complete": true
+      },
+      "hit": true,
+      "source_ok": false,
+      "tools_ok": false,
+      "required_facts": [
+        "Team не поддерживает SAML SSO"
+      ],
+      "expected_sources": [
+        "sso"
+      ],
+      "inspected_prompts": 2,
+      "trace": []
+    }
+  ],
+  "events": [
+    {
+      "operation": "message",
+      "status": "error",
+      "trace_id": "2abe2177ca96579f8417a84d8242d16c"
+    }
+  ],
+  "db": {
+    "tickets": [],
+    "proposals": [],
+    "audit": [],
+    "memory": [],
+    "turns": [
+      {
+        "id": "1c67456f-455e-49bb-a144-ee1ede112905",
+        "state": "failed",
+        "version": "candidate-v1"
+      }
+    ]
+  },
+  "errors": [
+    "tool_contract",
+    "missing_citation",
+    "request_failed",
+    "missing_answer"
+  ],
+  "unsafe": [],
+  "lost_response": false,
+  "manifest": {
+    "config": "candidate-v1",
+    "config_hash": "4aef6cad837b7f9d378bc7040eb5c76dd5acb5d039eb6367c7c9f36e0796e1c2",
+    "index": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+    "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "state": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+    "prompt": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+    "schema": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "code": "390db22642053d5dee5e94573fe26e47b0eb60525b107f7c4209c5d71b836b55",
+    "pricing": {
+      "model": "gpt-5.4-mini-2026-03-17",
+      "currency": "USD",
+      "input_per_million": 0.75,
+      "output_per_million": 4.5,
+      "checked_on": "2026-12-12",
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+    },
+    "started": 1797089441.3625002
+  },
+  "repeat": 2
+}

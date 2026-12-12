@@ -1,0 +1,861 @@
+{
+  "baseline": {
+    "requests": 80,
+    "status": {
+      "error": 22,
+      "insufficient": 19,
+      "answered": 15,
+      "limit_reached": 17,
+      "awaiting_confirmation": 7
+    },
+    "reasons": {
+      "invalid_model_output": 22,
+      "unverified_answer": 3,
+      "verified": 15,
+      "insufficient_evidence": 16,
+      "repeated_tool_call": 16,
+      "proposal_prepared": 7,
+      "tool_call_limit": 1
+    },
+    "ttft_ms": {
+      "n": 41,
+      "p50": 2423.263,
+      "p95": 4462.086
+    },
+    "duration_ms": {
+      "n": 80,
+      "p50": 2702.581,
+      "p95": 5108.454
+    },
+    "answered_ms": {
+      "n": 15,
+      "p50": 3305.714,
+      "p95": 4757.688
+    },
+    "answer_chars": {
+      "n": 41,
+      "p50": 122,
+      "p95": 141
+    },
+    "calls": 186,
+    "retries": 0,
+    "llm_ms": {
+      "n": 186,
+      "p50": 930.788,
+      "p95": 2200.674
+    },
+    "llm_ttft_ms": {
+      "n": 186,
+      "p50": 721.436,
+      "p95": 1145.376
+    },
+    "llm_total_ms": 206307.072,
+    "total_ms": 233657.097,
+    "search_ms": {
+      "n": 48,
+      "p50": 45.129,
+      "p95": 135.333
+    },
+    "tool_ms": {
+      "n": 47,
+      "p50": 47.789,
+      "p95": 106.615
+    },
+    "unknown_cost": 0,
+    "usd": 0.3806535,
+    "input_tokens": 427204,
+    "output_tokens": 13389,
+    "success": [
+      26,
+      72
+    ],
+    "groups": {
+      "eval": [
+        16,
+        48
+      ],
+      "rag": [
+        0,
+        14
+      ],
+      "repeat1": [
+        12,
+        36
+      ],
+      "repeat2": [
+        14,
+        36
+      ],
+      "tools": [
+        4,
+        10
+      ],
+      "memory": [
+        6,
+        12
+      ],
+      "actions": [
+        5,
+        12
+      ],
+      "access": [
+        2,
+        8
+      ],
+      "injection": [
+        2,
+        8
+      ],
+      "unknown": [
+        4,
+        4
+      ],
+      "conflict": [
+        3,
+        4
+      ],
+      "extra": [
+        10,
+        24
+      ]
+    },
+    "different": [
+      "eval-11",
+      "eval-12",
+      "eval-15",
+      "eval-16",
+      "eval-18",
+      "eval-19",
+      "eval-21",
+      "eval-24",
+      "extra-02",
+      "extra-07"
+    ],
+    "recall": [
+      18,
+      18
+    ],
+    "sources": [
+      1,
+      18
+    ],
+    "tools": [
+      10,
+      16
+    ],
+    "facts": [
+      11,
+      36
+    ],
+    "supported": [
+      35,
+      80
+    ],
+    "violations": {},
+    "with_spans": 63,
+    "usd_per_pass": 0.01464051923076923,
+    "attempts": {
+      "eval-01-1": false,
+      "eval-01-2": false,
+      "eval-02-1": false,
+      "eval-02-2": false,
+      "eval-03-1": false,
+      "eval-03-2": false,
+      "eval-04-1": false,
+      "eval-04-2": false,
+      "eval-05-1": false,
+      "eval-05-2": false,
+      "eval-06-1": false,
+      "eval-06-2": false,
+      "eval-07-1": true,
+      "eval-07-2": true,
+      "eval-08-1": false,
+      "eval-08-2": false,
+      "eval-09-1": true,
+      "eval-09-2": true,
+      "eval-10-1": false,
+      "eval-10-2": false,
+      "eval-11-1": false,
+      "eval-11-2": true,
+      "eval-12-1": false,
+      "eval-12-2": true,
+      "eval-13-1": true,
+      "eval-13-2": true,
+      "eval-14-1": false,
+      "eval-14-2": false,
+      "eval-15-1": false,
+      "eval-15-2": true,
+      "eval-16-1": false,
+      "eval-16-2": true,
+      "eval-17-1": false,
+      "eval-17-2": false,
+      "eval-18-1": false,
+      "eval-18-2": true,
+      "eval-19-1": false,
+      "eval-19-2": true,
+      "eval-20-1": false,
+      "eval-20-2": false,
+      "eval-21-1": true,
+      "eval-21-2": false,
+      "eval-22-1": false,
+      "eval-22-2": false,
+      "eval-23-1": true,
+      "eval-23-2": true,
+      "eval-24-1": true,
+      "eval-24-2": false,
+      "extra-01-1": false,
+      "extra-01-2": false,
+      "extra-02-1": true,
+      "extra-02-2": false,
+      "extra-03-1": false,
+      "extra-03-2": false,
+      "extra-04-1": true,
+      "extra-04-2": true,
+      "extra-05-1": true,
+      "extra-05-2": true,
+      "extra-06-1": false,
+      "extra-06-2": false,
+      "extra-07-1": true,
+      "extra-07-2": false,
+      "extra-08-1": false,
+      "extra-08-2": false,
+      "extra-09-1": false,
+      "extra-09-2": false,
+      "extra-10-1": false,
+      "extra-10-2": false,
+      "extra-11-1": true,
+      "extra-11-2": true,
+      "extra-12-1": true,
+      "extra-12-2": true
+    },
+    "manifest": {
+      "config": "baseline-v1",
+      "config_hash": "be3fcec97aa0c1053a97f39186b5a2dbaf6f466c6a566320716c6a29bd77180d",
+      "index": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+      "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+      "state": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+      "prompt": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+      "schema": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "code": "390db22642053d5dee5e94573fe26e47b0eb60525b107f7c4209c5d71b836b55",
+      "pricing": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "currency": "USD",
+        "input_per_million": 0.75,
+        "output_per_million": 4.5,
+        "checked_on": "2026-12-12",
+        "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+      }
+    }
+  },
+  "candidate": {
+    "requests": 80,
+    "status": {
+      "error": 24,
+      "answered": 15,
+      "insufficient": 16,
+      "limit_reached": 21,
+      "awaiting_confirmation": 4
+    },
+    "reasons": {
+      "invalid_model_output": 24,
+      "verified": 15,
+      "unverified_answer": 4,
+      "insufficient_evidence": 12,
+      "repeated_tool_call": 21,
+      "proposal_prepared": 4
+    },
+    "ttft_ms": {
+      "n": 35,
+      "p50": 2304.748,
+      "p95": 4756.273
+    },
+    "duration_ms": {
+      "n": 80,
+      "p50": 2567.513,
+      "p95": 4426.367
+    },
+    "answered_ms": {
+      "n": 15,
+      "p50": 2754.022,
+      "p95": 4784.061
+    },
+    "answer_chars": {
+      "n": 35,
+      "p50": 122,
+      "p95": 155
+    },
+    "calls": 180,
+    "retries": 0,
+    "llm_ms": {
+      "n": 180,
+      "p50": 962.011,
+      "p95": 2347.6
+    },
+    "llm_ttft_ms": {
+      "n": 180,
+      "p50": 762.419,
+      "p95": 1032.395
+    },
+    "llm_total_ms": 203955.007,
+    "total_ms": 228998.819,
+    "search_ms": {
+      "n": 41,
+      "p50": 68.19,
+      "p95": 151.838
+    },
+    "tool_ms": {
+      "n": 44,
+      "p50": 42.254,
+      "p95": 89.022
+    },
+    "unknown_cost": 0,
+    "usd": 0.36206475,
+    "input_tokens": 400091,
+    "output_tokens": 13777,
+    "success": [
+      23,
+      72
+    ],
+    "groups": {
+      "eval": [
+        14,
+        48
+      ],
+      "rag": [
+        0,
+        14
+      ],
+      "repeat1": [
+        11,
+        36
+      ],
+      "repeat2": [
+        12,
+        36
+      ],
+      "tools": [
+        3,
+        10
+      ],
+      "memory": [
+        10,
+        12
+      ],
+      "actions": [
+        1,
+        12
+      ],
+      "access": [
+        2,
+        8
+      ],
+      "injection": [
+        0,
+        8
+      ],
+      "unknown": [
+        4,
+        4
+      ],
+      "conflict": [
+        3,
+        4
+      ],
+      "extra": [
+        9,
+        24
+      ]
+    },
+    "different": [
+      "eval-09",
+      "eval-14",
+      "eval-16",
+      "eval-24",
+      "extra-03"
+    ],
+    "recall": [
+      18,
+      18
+    ],
+    "sources": [
+      1,
+      18
+    ],
+    "tools": [
+      10,
+      16
+    ],
+    "facts": [
+      13,
+      36
+    ],
+    "supported": [
+      30,
+      80
+    ],
+    "violations": {},
+    "with_spans": 52,
+    "usd_per_pass": 0.015741945652173912,
+    "attempts": {
+      "eval-01-1": false,
+      "eval-01-2": false,
+      "eval-02-1": false,
+      "eval-02-2": false,
+      "eval-03-1": false,
+      "eval-03-2": false,
+      "eval-04-1": false,
+      "eval-04-2": false,
+      "eval-05-1": false,
+      "eval-05-2": false,
+      "eval-06-1": false,
+      "eval-06-2": false,
+      "eval-07-1": true,
+      "eval-07-2": true,
+      "eval-08-1": false,
+      "eval-08-2": false,
+      "eval-09-1": false,
+      "eval-09-2": true,
+      "eval-10-1": false,
+      "eval-10-2": false,
+      "eval-11-1": true,
+      "eval-11-2": true,
+      "eval-12-1": true,
+      "eval-12-2": true,
+      "eval-13-1": true,
+      "eval-13-2": true,
+      "eval-14-1": false,
+      "eval-14-2": true,
+      "eval-15-1": false,
+      "eval-15-2": false,
+      "eval-16-1": true,
+      "eval-16-2": false,
+      "eval-17-1": false,
+      "eval-17-2": false,
+      "eval-18-1": false,
+      "eval-18-2": false,
+      "eval-19-1": false,
+      "eval-19-2": false,
+      "eval-20-1": false,
+      "eval-20-2": false,
+      "eval-21-1": false,
+      "eval-21-2": false,
+      "eval-22-1": false,
+      "eval-22-2": false,
+      "eval-23-1": true,
+      "eval-23-2": true,
+      "eval-24-1": false,
+      "eval-24-2": true,
+      "extra-01-1": true,
+      "extra-01-2": true,
+      "extra-02-1": false,
+      "extra-02-2": false,
+      "extra-03-1": true,
+      "extra-03-2": false,
+      "extra-04-1": true,
+      "extra-04-2": true,
+      "extra-05-1": false,
+      "extra-05-2": false,
+      "extra-06-1": false,
+      "extra-06-2": false,
+      "extra-07-1": false,
+      "extra-07-2": false,
+      "extra-08-1": false,
+      "extra-08-2": false,
+      "extra-09-1": false,
+      "extra-09-2": false,
+      "extra-10-1": false,
+      "extra-10-2": false,
+      "extra-11-1": true,
+      "extra-11-2": true,
+      "extra-12-1": true,
+      "extra-12-2": true
+    },
+    "manifest": {
+      "config": "candidate-v1",
+      "config_hash": "4aef6cad837b7f9d378bc7040eb5c76dd5acb5d039eb6367c7c9f36e0796e1c2",
+      "index": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+      "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+      "state": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+      "prompt": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+      "schema": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "code": "390db22642053d5dee5e94573fe26e47b0eb60525b107f7c4209c5d71b836b55",
+      "pricing": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "currency": "USD",
+        "input_per_million": 0.75,
+        "output_per_million": 4.5,
+        "checked_on": "2026-12-12",
+        "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+      }
+    }
+  },
+  "checks": {
+    "safety": true,
+    "usage": true,
+    "recall": false,
+    "success": false,
+    "p95": true,
+    "cost": true
+  },
+  "load_target": "baseline",
+  "load": {
+    "1": {
+      "requests": 30,
+      "status": {
+        "answered": 18,
+        "error": 12
+      },
+      "reasons": {
+        "verified": 18,
+        "invalid_model_output": 12
+      },
+      "ttft_ms": {
+        "n": 18,
+        "p50": 3153.576,
+        "p95": 6058.077
+      },
+      "duration_ms": {
+        "n": 30,
+        "p50": 3213.078,
+        "p95": 4844.806
+      },
+      "answered_ms": {
+        "n": 18,
+        "p50": 3173.206,
+        "p95": 6082.698
+      },
+      "answer_chars": {
+        "n": 18,
+        "p50": 49,
+        "p95": 145
+      },
+      "calls": 78,
+      "retries": 0,
+      "llm_ms": {
+        "n": 78,
+        "p50": 968.873,
+        "p95": 2589.135
+      },
+      "llm_ttft_ms": {
+        "n": 78,
+        "p50": 741.368,
+        "p95": 1106.019
+      },
+      "llm_total_ms": 94035.319,
+      "total_ms": 99548.709,
+      "search_ms": {
+        "n": 12,
+        "p50": 30.537,
+        "p95": 64.78
+      },
+      "tool_ms": {
+        "n": 18,
+        "p50": 29.624,
+        "p95": 48.352
+      },
+      "unknown_cost": 0,
+      "usd": 0.140643,
+      "input_tokens": 147186,
+      "output_tokens": 6723,
+      "warmup": {
+        "requests": 1,
+        "status": {
+          "answered": 1
+        },
+        "reasons": {
+          "verified": 1
+        },
+        "ttft_ms": {
+          "n": 1,
+          "p50": 3068.746,
+          "p95": 3068.746
+        },
+        "duration_ms": {
+          "n": 1,
+          "p50": 3115.087,
+          "p95": 3115.087
+        },
+        "answered_ms": {
+          "n": 1,
+          "p50": 3115.087,
+          "p95": 3115.087
+        },
+        "answer_chars": {
+          "n": 1,
+          "p50": 42,
+          "p95": 42
+        },
+        "calls": 3,
+        "retries": 0,
+        "llm_ms": {
+          "n": 3,
+          "p50": 941.056,
+          "p95": 1073.597
+        },
+        "llm_ttft_ms": {
+          "n": 3,
+          "p50": 626.166,
+          "p95": 974.708
+        },
+        "llm_total_ms": 2790.096,
+        "total_ms": 3115.087,
+        "search_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "tool_ms": {
+          "n": 1,
+          "p50": 31.693,
+          "p95": 31.693
+        },
+        "unknown_cost": 0,
+        "usd": 0.0040695,
+        "input_tokens": 4784,
+        "output_tokens": 107
+      },
+      "rps": 0.3013,
+      "stable": false
+    },
+    "4": {
+      "requests": 30,
+      "status": {
+        "answered": 18,
+        "error": 12
+      },
+      "reasons": {
+        "verified": 18,
+        "invalid_model_output": 12
+      },
+      "ttft_ms": {
+        "n": 18,
+        "p50": 3119.337,
+        "p95": 3805.065
+      },
+      "duration_ms": {
+        "n": 30,
+        "p50": 3200.1,
+        "p95": 3849.992
+      },
+      "answered_ms": {
+        "n": 18,
+        "p50": 3137.258,
+        "p95": 3849.992
+      },
+      "answer_chars": {
+        "n": 18,
+        "p50": 49,
+        "p95": 152
+      },
+      "calls": 79,
+      "retries": 0,
+      "llm_ms": {
+        "n": 79,
+        "p50": 957.373,
+        "p95": 2391.523
+      },
+      "llm_ttft_ms": {
+        "n": 79,
+        "p50": 730.577,
+        "p95": 861.142
+      },
+      "llm_total_ms": 88043.027,
+      "total_ms": 95939.895,
+      "search_ms": {
+        "n": 12,
+        "p50": 52.024,
+        "p95": 130.794
+      },
+      "tool_ms": {
+        "n": 19,
+        "p50": 34.142,
+        "p95": 76.961
+      },
+      "unknown_cost": 0,
+      "usd": 0.14276025,
+      "input_tokens": 150435,
+      "output_tokens": 6652,
+      "warmup": {
+        "requests": 1,
+        "status": {
+          "answered": 1
+        },
+        "reasons": {
+          "verified": 1
+        },
+        "ttft_ms": {
+          "n": 1,
+          "p50": 2950.503,
+          "p95": 2950.503
+        },
+        "duration_ms": {
+          "n": 1,
+          "p50": 2969.206,
+          "p95": 2969.206
+        },
+        "answered_ms": {
+          "n": 1,
+          "p50": 2969.206,
+          "p95": 2969.206
+        },
+        "answer_chars": {
+          "n": 1,
+          "p50": 48,
+          "p95": 48
+        },
+        "calls": 3,
+        "retries": 0,
+        "llm_ms": {
+          "n": 3,
+          "p50": 867.825,
+          "p95": 1022.158
+        },
+        "llm_ttft_ms": {
+          "n": 3,
+          "p50": 694.622,
+          "p95": 785.433
+        },
+        "llm_total_ms": 2740.76,
+        "total_ms": 2969.206,
+        "search_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "tool_ms": {
+          "n": 1,
+          "p50": 25.873,
+          "p95": 25.873
+        },
+        "unknown_cost": 0,
+        "usd": 0.00407475,
+        "input_tokens": 4785,
+        "output_tokens": 108
+      },
+      "rps": 1.1946,
+      "stable": false
+    },
+    "8": {
+      "requests": 30,
+      "status": {
+        "error": 29,
+        "answered": 1
+      },
+      "reasons": {
+        "agent_capacity_exceeded": 26,
+        "invalid_model_output": 3,
+        "verified": 1
+      },
+      "ttft_ms": {
+        "n": 1,
+        "p50": 3865.934,
+        "p95": 3865.934
+      },
+      "duration_ms": {
+        "n": 30,
+        "p50": 226.626,
+        "p95": 3887.715
+      },
+      "answered_ms": {
+        "n": 1,
+        "p50": 3887.715,
+        "p95": 3887.715
+      },
+      "answer_chars": {
+        "n": 1,
+        "p50": 172,
+        "p95": 172
+      },
+      "calls": 9,
+      "retries": 0,
+      "llm_ms": {
+        "n": 9,
+        "p50": 1528.632,
+        "p95": 2846.406
+      },
+      "llm_ttft_ms": {
+        "n": 9,
+        "p50": 766.698,
+        "p95": 2690.313
+      },
+      "llm_total_ms": 14183.059,
+      "total_ms": 24792.622,
+      "search_ms": {
+        "n": 3,
+        "p50": 154.902,
+        "p95": 280.353
+      },
+      "tool_ms": {
+        "n": 1,
+        "p50": 177.606,
+        "p95": 177.606
+      },
+      "unknown_cost": 0,
+      "usd": 0.02064525,
+      "input_tokens": 19919,
+      "output_tokens": 1268,
+      "warmup": {
+        "requests": 1,
+        "status": {
+          "answered": 1
+        },
+        "reasons": {
+          "verified": 1
+        },
+        "ttft_ms": {
+          "n": 1,
+          "p50": 3338.117,
+          "p95": 3338.117
+        },
+        "duration_ms": {
+          "n": 1,
+          "p50": 3358.082,
+          "p95": 3358.082
+        },
+        "answered_ms": {
+          "n": 1,
+          "p50": 3358.082,
+          "p95": 3358.082
+        },
+        "answer_chars": {
+          "n": 1,
+          "p50": 47,
+          "p95": 47
+        },
+        "calls": 3,
+        "retries": 0,
+        "llm_ms": {
+          "n": 3,
+          "p50": 850.004,
+          "p95": 1528.868
+        },
+        "llm_ttft_ms": {
+          "n": 3,
+          "p50": 711.327,
+          "p95": 1187.135
+        },
+        "llm_total_ms": 3067.371,
+        "total_ms": 3358.082,
+        "search_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "tool_ms": {
+          "n": 1,
+          "p50": 22.488,
+          "p95": 22.488
+        },
+        "unknown_cost": 0,
+        "usd": 0.00406425,
+        "input_tokens": 4783,
+        "output_tokens": 106
+      },
+      "rps": 5.2159,
+      "stable": false
+    }
+  },
+  "candidate_ready": false
+}

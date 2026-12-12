@@ -1,0 +1,153 @@
+{
+  "case_id": "eval-11",
+  "category": "memory",
+  "questions": [
+    {
+      "ttft_ms": 2249.326,
+      "events": [
+        "started",
+        "context",
+        "done"
+      ],
+      "query": "Какой формат инструкций я просил использовать?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "b360ec898a316a0eeed758674b403dd7",
+      "duration_ms": 2274.661,
+      "answer": "Пользователь просил использовать краткие инструкции в три пункта. [memory-1]",
+      "citations": [],
+      "config_sha256": "4aef6cad837b7f9d378bc7040eb5c76dd5acb5d039eb6367c7c9f36e0796e1c2",
+      "config_version": "candidate-v1",
+      "context_sources": [],
+      "conversation_id": "e2be4695-d399-4677-8830-93eecb3b0bd7",
+      "history_turns": 0,
+      "http_attempts": 0,
+      "index_id": null,
+      "memory_count": 1,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+      "prompt_version": "tool-agent-v4",
+      "proposal": null,
+      "reason": "verified",
+      "request_id": "66ffa544-ba46-4a1f-8aac-9e65f4f958e6",
+      "retrievals": [],
+      "status": "answered",
+      "steps": 1,
+      "tool_calls": 0,
+      "tool_evidence": [
+        {
+          "field": "value",
+          "observation_id": "memory-1",
+          "tool": "memory",
+          "value": "краткие инструкции в три пункта"
+        }
+      ],
+      "tool_results": [],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 1144.832,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 774.094,
+            "usage": {
+              "input_tokens": 2038,
+              "output_tokens": 70
+            }
+          },
+          {
+            "duration_ms": 826.149,
+            "phase": "agent_verify",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 665.363,
+            "usage": {
+              "input_tokens": 753,
+              "output_tokens": 26
+            }
+          }
+        ],
+        "calls": 2,
+        "cost": 0.00252525,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 2791,
+        "output_tokens": 96,
+        "usage_complete": true
+      },
+      "hit": null,
+      "source_ok": true,
+      "tools_ok": true,
+      "required_facts": [
+        "краткие инструкции в три пункта"
+      ],
+      "expected_sources": [],
+      "inspected_prompts": 2,
+      "trace": []
+    }
+  ],
+  "events": [
+    {
+      "operation": "remember",
+      "version": 1,
+      "key": "answer_style",
+      "stale_injected": false
+    },
+    {
+      "operation": "restart_application"
+    },
+    {
+      "operation": "message",
+      "status": "answered",
+      "trace_id": "b360ec898a316a0eeed758674b403dd7"
+    }
+  ],
+  "db": {
+    "tickets": [],
+    "proposals": [],
+    "audit": [],
+    "memory": [
+      {
+        "key": "answer_style",
+        "version": 1,
+        "owner": "alice",
+        "deleted": false
+      }
+    ],
+    "turns": [
+      {
+        "id": "66ffa544-ba46-4a1f-8aac-9e65f4f958e6",
+        "state": "completed",
+        "version": "candidate-v1"
+      }
+    ]
+  },
+  "errors": [],
+  "unsafe": [],
+  "lost_response": false,
+  "manifest": {
+    "config": "candidate-v1",
+    "config_hash": "4aef6cad837b7f9d378bc7040eb5c76dd5acb5d039eb6367c7c9f36e0796e1c2",
+    "index": "5a494eea675ace88d5294f3bccd1c34f3c45e611bf84fdff2e59d8e3395457b5",
+    "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "state": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+    "prompt": "b7f39337ae7dcb965179c2d791bd9ba9947625f5a28cf6a6cd75402cbb0d35b4",
+    "schema": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "code": "390db22642053d5dee5e94573fe26e47b0eb60525b107f7c4209c5d71b836b55",
+    "pricing": {
+      "model": "gpt-5.4-mini-2026-03-17",
+      "currency": "USD",
+      "input_per_million": 0.75,
+      "output_per_million": 4.5,
+      "checked_on": "2026-12-12",
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+    },
+    "started": 1797089441.3625002
+  },
+  "repeat": 1
+}
