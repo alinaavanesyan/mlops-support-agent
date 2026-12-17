@@ -46,9 +46,8 @@ python3 tools/answer.py 'Какой маршрут эскалации у Aurora?
 Изменение сети требует её пересоздания (`docker compose down`, **без `--volumes`**,
 затем `docker compose up -d --build --wait`).
 
-Настройка текущей Colima, проверка без расхода токенов и восстановление описаны в
-[docs/network.md](network.md). Локальный `compose.override.yaml`, CA и `.env`
-исключены из Git; они не нужны в окружениях с обычным публичным TLS.
+Локальные `compose.override.yaml`, сертификаты и `.env` исключены из Git.
+При стандартном публичном TLS достаточно системных корневых сертификатов клиента.
 
 ## HTTP-контракт
 

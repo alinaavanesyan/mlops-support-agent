@@ -79,13 +79,6 @@ switch: check-config
 	CONFIG_PATH=configs/$(CONFIG).toml $(COMPOSE) up -d --no-deps --force-recreate --wait --wait-timeout 600 nimbusdesk app
 	$(MAKE) health
 
-.PHONY: diagnose-rag
-diagnose-rag:
-	mkdir -p artifacts
-	@trap '$(BENCH) down' EXIT INT TERM; \
-	$(BENCH) run --rm --build --user "$$(id -u):$$(id -g)" -e BUDGET="$(BUDGET)" \
-	-e DIAGNOSTICS_DIR="artifacts/$(RUN)" -e CONFIG_PATH=configs/dev.toml bench python tools/diagnose_rag.py
-
 regression:
 	@trap '$(COMPOSE) -f compose.test.yaml down -v' EXIT INT TERM; \
 	$(COMPOSE) -f compose.test.yaml run --build --rm tests pytest -q -p no:cacheprovider \
