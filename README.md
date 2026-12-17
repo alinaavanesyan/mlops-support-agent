@@ -60,7 +60,7 @@ python3 tools/web_token.py alice | pbcopy
 
 Чтобы создать обращение, попросите агента подготовить его, проверьте текст и нажмите **Подтвердить создание**. До этого момента в системе хранится только предложение.
 
-[Исходники интерфейса](src/nimbusdesk/web/) · [CLI](tools/agent.py) · [API агента](http://localhost:8000/docs) · [API NimbusDesk](http://localhost:8001/docs) · [Jaeger](http://localhost:16686)
+[Код интерфейса](src/nimbusdesk/web/) · [CLI](tools/agent.py) · [API агента](http://localhost:8000/docs) · [API NimbusDesk](http://localhost:8001/docs) · [Jaeger](http://localhost:16686)
 
 ## 1. Развёртывание
 
