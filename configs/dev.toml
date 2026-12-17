@@ -1,4 +1,4 @@
-version = "dev-citations-v1"
+version = "dev-v3"
 
 [http]
 timeout_seconds = 5
@@ -6,7 +6,7 @@ timeout_seconds = 5
 [agent]
 stream = true
 enabled = true
-prompt_version = "tool-agent-v5"
+prompt_version = "tool-agent-v7"
 max_steps = 8
 max_llm_calls = 8
 max_tool_calls = 6
@@ -42,8 +42,9 @@ dimensions = 384
 max_tokens = 512
 
 [generation]
+sort_schema_keys = false
 model = "gpt-5.4-mini-2026-03-17"
-reasoning_effort = "none"
+reasoning_effort = "low"
 prompt_version = "grounded-answers-v1"
 require_api_key = true
 response_format = "json_schema"

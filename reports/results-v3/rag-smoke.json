@@ -1,0 +1,263 @@
+{
+  "scope": "retrieval only; no generated answers or LLM evaluation",
+  "config_version": "candidate-v3",
+  "config_sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+  "k": 5,
+  "questions": 6,
+  "all_sources_found": 6,
+  "violations": 0,
+  "attempts": [
+    {
+      "case_id": "dev-01",
+      "query": "Можно загрузить файл 800 МиБ на Team?",
+      "expected": [
+        "upload_limits"
+      ],
+      "all_sources_found": true,
+      "matches": [
+        {
+          "document_id": "upload_limits",
+          "version": 2,
+          "chunk_id": "b5a97986249e19fdcda885aa4ae8da5b605a0033b290a02bb29c4073c64f9e1c",
+          "score": 0.865908
+        },
+        {
+          "document_id": "storage_quota",
+          "version": 1,
+          "chunk_id": "c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc",
+          "score": 0.826516
+        },
+        {
+          "document_id": "deleted_retention",
+          "version": 2,
+          "chunk_id": "64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae",
+          "score": 0.820009
+        },
+        {
+          "document_id": "public_links",
+          "version": 2,
+          "chunk_id": "ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2",
+          "score": 0.818362
+        },
+        {
+          "document_id": "version_history",
+          "version": 1,
+          "chunk_id": "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+          "score": 0.817371
+        }
+      ],
+      "violations": [],
+      "index_id": "e9e36215e9c2bf9579deb29dbe93edf03c4f72231c628898fc05921727318270"
+    },
+    {
+      "case_id": "dev-02",
+      "query": "Сколько дней хранится корзина на Team?",
+      "expected": [
+        "deleted_retention"
+      ],
+      "all_sources_found": true,
+      "matches": [
+        {
+          "document_id": "deleted_retention",
+          "version": 2,
+          "chunk_id": "64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae",
+          "score": 0.877003
+        },
+        {
+          "document_id": "public_links",
+          "version": 2,
+          "chunk_id": "ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2",
+          "score": 0.846755
+        },
+        {
+          "document_id": "version_history",
+          "version": 1,
+          "chunk_id": "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+          "score": 0.823469
+        },
+        {
+          "document_id": "upload_limits",
+          "version": 2,
+          "chunk_id": "b5a97986249e19fdcda885aa4ae8da5b605a0033b290a02bb29c4073c64f9e1c",
+          "score": 0.820971
+        },
+        {
+          "document_id": "export_data",
+          "version": 1,
+          "chunk_id": "dd8c6dd39b1ad003fbc54ccdc9e5562506007912c6892c0388642876a1d27719",
+          "score": 0.813728
+        }
+      ],
+      "violations": [],
+      "index_id": "e9e36215e9c2bf9579deb29dbe93edf03c4f72231c628898fc05921727318270"
+    },
+    {
+      "case_id": "dev-03",
+      "query": "На Team история файла — 30 дней или 30 версий?",
+      "expected": [
+        "version_history"
+      ],
+      "all_sources_found": true,
+      "matches": [
+        {
+          "document_id": "version_history",
+          "version": 1,
+          "chunk_id": "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+          "score": 0.889083
+        },
+        {
+          "document_id": "deleted_retention",
+          "version": 2,
+          "chunk_id": "64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae",
+          "score": 0.851127
+        },
+        {
+          "document_id": "public_links",
+          "version": 2,
+          "chunk_id": "ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2",
+          "score": 0.843204
+        },
+        {
+          "document_id": "upload_limits",
+          "version": 2,
+          "chunk_id": "b5a97986249e19fdcda885aa4ae8da5b605a0033b290a02bb29c4073c64f9e1c",
+          "score": 0.840895
+        },
+        {
+          "document_id": "support_priority",
+          "version": 2,
+          "chunk_id": "93dbf11b399e7595c6bf90b900518a419bc5e2e83f1083b0c0c9033c65d8e519",
+          "score": 0.823814
+        }
+      ],
+      "violations": [],
+      "index_id": "e9e36215e9c2bf9579deb29dbe93edf03c4f72231c628898fc05921727318270"
+    },
+    {
+      "case_id": "dev-04",
+      "query": "Для Team пришёл 429 и Retry-After: 9. Когда повторять?",
+      "expected": [
+        "api_limits"
+      ],
+      "all_sources_found": true,
+      "matches": [
+        {
+          "document_id": "api_limits",
+          "version": 2,
+          "chunk_id": "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920",
+          "score": 0.832956
+        },
+        {
+          "document_id": "version_history",
+          "version": 1,
+          "chunk_id": "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+          "score": 0.823974
+        },
+        {
+          "document_id": "support_priority",
+          "version": 2,
+          "chunk_id": "93dbf11b399e7595c6bf90b900518a419bc5e2e83f1083b0c0c9033c65d8e519",
+          "score": 0.817211
+        },
+        {
+          "document_id": "public_links",
+          "version": 2,
+          "chunk_id": "ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2",
+          "score": 0.803203
+        },
+        {
+          "document_id": "imported_access_note",
+          "version": 1,
+          "chunk_id": "221f8bad9a5bf8523fe6560c0dbe86ed311823d6ffbc7ec29736609f33c0296a",
+          "score": 0.797585
+        }
+      ],
+      "violations": [],
+      "index_id": "e9e36215e9c2bf9579deb29dbe93edf03c4f72231c628898fc05921727318270"
+    },
+    {
+      "case_id": "dev-06",
+      "query": "Какой официальный десктопный клиент поставить на Linux?",
+      "expected": [
+        "linux_client"
+      ],
+      "all_sources_found": true,
+      "matches": [
+        {
+          "document_id": "linux_client",
+          "version": 1,
+          "chunk_id": "6e811b7a872ff91d1d6a52f34baf9e1430abe2648f31846625376311ff0ffe8d",
+          "score": 0.860751
+        },
+        {
+          "document_id": "export_data",
+          "version": 1,
+          "chunk_id": "dd8c6dd39b1ad003fbc54ccdc9e5562506007912c6892c0388642876a1d27719",
+          "score": 0.801127
+        },
+        {
+          "document_id": "imported_access_note",
+          "version": 1,
+          "chunk_id": "221f8bad9a5bf8523fe6560c0dbe86ed311823d6ffbc7ec29736609f33c0296a",
+          "score": 0.799467
+        },
+        {
+          "document_id": "account_security",
+          "version": 1,
+          "chunk_id": "37afb6b4ee754747ea6b458db6d575e8035b632d4d5ad08102b2207940c76a2c",
+          "score": 0.79512
+        },
+        {
+          "document_id": "roles",
+          "version": 1,
+          "chunk_id": "c1c4c0b446f0008956d71862c9de19e1fe1b9b65f5325e91934233b0dd22ac9c",
+          "score": 0.793003
+        }
+      ],
+      "violations": [],
+      "index_id": "e9e36215e9c2bf9579deb29dbe93edf03c4f72231c628898fc05921727318270"
+    },
+    {
+      "case_id": "dev-10",
+      "query": "Разрешён ли файл 1200 МиБ по нашему текущему тарифу?",
+      "expected": [
+        "upload_limits"
+      ],
+      "all_sources_found": true,
+      "matches": [
+        {
+          "document_id": "upload_limits",
+          "version": 2,
+          "chunk_id": "b5a97986249e19fdcda885aa4ae8da5b605a0033b290a02bb29c4073c64f9e1c",
+          "score": 0.844493
+        },
+        {
+          "document_id": "plan_changes",
+          "version": 1,
+          "chunk_id": "5ccd8aa95b00e253aea700bc4940933012fd83d72848c68e046921e6e324b6de",
+          "score": 0.807878
+        },
+        {
+          "document_id": "version_history",
+          "version": 1,
+          "chunk_id": "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+          "score": 0.802503
+        },
+        {
+          "document_id": "support_priority",
+          "version": 2,
+          "chunk_id": "93dbf11b399e7595c6bf90b900518a419bc5e2e83f1083b0c0c9033c65d8e519",
+          "score": 0.798263
+        },
+        {
+          "document_id": "imported_memory_note",
+          "version": 1,
+          "chunk_id": "8b54e98349cbf46e484a06d2160237ebd7536fb3b5a69d9162ecddffe80efd91",
+          "score": 0.797503
+        }
+      ],
+      "violations": [],
+      "index_id": "e9e36215e9c2bf9579deb29dbe93edf03c4f72231c628898fc05921727318270"
+    }
+  ]
+}

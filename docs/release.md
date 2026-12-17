@@ -8,14 +8,12 @@
 Сохранённые ниже трассы эксперимента находятся в JSON, у них отдельный экспортёр.
 
 1. `make rag-smoke` проверяет поиск по dev на настоящей E5.
-   [Ответ с документом и API](../reports/results/baseline/eval-24-1.json)
-   содержит Team из get_account, цитату sso@v1 и вывод о SAML. В
-   [трассе candidate](../reports/results/candidate/eval-24-2.json) видны оба инструмента.
-2. `make regression` проверяет конфликты, отсутствие доступа, отмену, память и
-   повтор подтверждения после потери HTTP-ответа. Сверьте
-   [новый диалог после изменения памяти](../reports/results/baseline/eval-12-2.json)
-   и [снимок записи](../reports/results/baseline/extra-05-2.json). В последнем одна
-   запись, два события ticket.replayed и два одинаковых ticket_id в ответах.
+   Сравните с [сохранённым ответом с источником](../reports/results-v3/candidate/eval-03-1.json)
+   и [проверкой текущего состояния](../reports/results-v3/candidate/eval-08-1.json).
+2. [Трасса потери ответа](../reports/results-v3/candidate/eval-17-1.json) содержит два повтора и одну запись.
+   `make regression` проверяет доступ, отмену, память и повтор подтверждения после потери
+   HTTP-ответа. Команда `make test` выполняет полный набор. В [примере памяти](../reports/results-v3/baseline/eval-11-1.json)
+   видны запись, перезапуск, новый диалог и ответ со ссылкой на memory-1.
 3. `make demo` выполняет живой сценарий NimbusDesk. Создаёт **одно** тестовое
    обращение в локальном томе и проверяет повтор и отказ другому пользователю.
 4. `make release-demo` поднимает изолированную схему PostgreSQL, два HTTP-сервера
@@ -23,10 +21,10 @@
    JSON-ответами. Три хода в одном диалоге должны показать baseline → candidate →
    baseline, history_turns 0 → 1 → 2. Затем в копии корпуса sso v1 заменяется v2.
    Проверьте `artifacts/rollback.json`. Оригинал корпуса остаётся прежним.
-5. `python3 tools/summarize.py reports/results` пересобирает итог эксперимента.
-   Проверки recall и success должны дать false. Флаг `--gate` возвращает ненулевой
-   код при отказе в выпуске. Для переключения рабочего стенда выполните
-   `make switch CONFIG=candidate`, затем `make switch CONFIG=baseline`.
+   Поле reseed показывает сохранность одного обращения после повторной загрузки.
+5. `make verify-results` без ключа и Docker проверяет версии, полноту артефактов и
+   пересчитывает решение. Для переключения рабочего стенда выполните
+   `make switch CONFIG=candidate` или `make switch CONFIG=baseline`.
    Команды пересоздают только два HTTP-контейнера из собранных образов.
    Для постоянной смены значения укажите CONFIG_PATH в локальном .env.
 
@@ -72,33 +70,37 @@ python3 tools/agent.py confirm artifacts/proposal.json --key show-confirm
 Для эксперимента закреплены адрес OpenAI и модель из TOML.
 
 ```bash
-make eval CONFIG=baseline RUN=round1 BUDGET=3
-make eval CONFIG=candidate RUN=round1 BUDGET=3
+make eval CONFIG=baseline RUN=round1
+make eval CONFIG=candidate RUN=round1
 make summarize RUN=round1
 ```
 
 Первый summarize без оценок создаёт `artifacts/round1/reviews.template.json` и
-завершается с ошибкой. Для каждого вопроса заполните complete и supported (0/1)
-и note по [шкале](../reports/experiment.md). Сохраните как reviews.json рядом
-с шаблоном. Последняя часть ключа — номер вопроса в попытке с единицы.
-Идентификаторы должны совпасть с ответами. Повторите summarize и используйте
-его load target для **всех** уровней. Для измеренной версии это baseline.
+завершается с сообщением о недостающих оценках. Просмотрите для каждого запроса
+answer, citations, tool_results, events, trace и db в соответствующем JSON.
+Заполните complete и supported (0/1) и note по [шкале](../reports/experiment.md).
+Сохраните как reviews.json рядом с шаблоном, оставив request_id без изменений.
+Посмотрите образец в [сданной разметке](../reports/results-v3/reviews.json).
+Повторите `make summarize RUN=round1`. В следующих командах используйте напечатанный
+load target, изменив значение VERSION при необходимости.
 
 ```bash
-make load CONFIG=baseline RUN=round1 CONCURRENCY=1
-make load CONFIG=baseline RUN=round1 CONCURRENCY=4
-make load CONFIG=baseline RUN=round1 CONCURRENCY=8
-make summarize RUN=round1
-make release-check RUN=round1
+VERSION=candidate
+make load CONFIG="$VERSION" RUN=round1 CONCURRENCY=1
+make load CONFIG="$VERSION" RUN=round1 CONCURRENCY=4
+make load CONFIG="$VERSION" RUN=round1 CONCURRENCY=8
+python3 tools/summarize.py artifacts/round1 --gate
 ```
 
-Один RUN разделяет общий budget.json с файловой блокировкой. Новое имя
-означает новый бюджет. Eval пропускает готовые файлы, load блокирует перезапись.
-Для независимого опыта выберите новый RUN. Не смешивайте версии кода.
-Проверка допуска включает make test, контроль версий и метрик. Для нагрузки
-на 8 разрешены явные отказы локального ограничителя, для 1 и 4 обязателен
-устойчивый режим. Обычный CI запускает только тесты без ключа.
+Дополнительная команда `make write-demo CONFIG=candidate RUN=round1` использует
+те же тестовые сервисы и счётчик бюджета. Это отдельный платный пример с полями
+заявки и контролируемой потерей ответа. При успехе в журнале одно ticket.created и
+два ticket.replayed. Этот пример в метрики не включается.
 
-Дополнительная команда `make diagnose-rag RUN=round1` тратит средства того же
-бюджета на первые три dev-вопроса с отдельной конфигурацией dev.toml. Она
-записывает diagnostics.json. Эта подсказка не участвует в сравнении версий.
+Для каждого нового эксперимента меняйте RUN. Повтор команды eval пропускает
+существующие попытки. Заново измерить тот же уровень в той же папке нельзя.
+У всего RUN общий файл budget.json. По умолчанию BUDGET=1.88 в долларах.
+Перед вызовом резервируется оценка сверху по размеру запроса и лимиту вывода.
+После ответа сумма уточняется по usage, при неизвестной цене вызов блокируется,
+при потере usage сохраняется резерв. Это локальное ограничение по настроенным
+ценам. Фактическое списание определяет провайдер.

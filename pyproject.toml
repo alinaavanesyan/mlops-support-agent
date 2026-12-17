@@ -16,6 +16,9 @@ optional-dependencies.dev = {file = ["requirements-dev.in"]}
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+nimbusdesk = ["web/*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
@@ -25,7 +28,7 @@ markers = ["postgres: PostgreSQL integration and concurrency checks"]
 [tool.ruff]
 target-version = "py312"
 line-length = 100
-extend-exclude = ["tools/validate_data.py"]
+extend-exclude = ["tools/validate_data.py", "reports/legacy", "reports/results-v2", "mlops-course"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

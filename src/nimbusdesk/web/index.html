@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NimbusDesk · Помощник</title>
+  <link rel="icon" href="/web/logo.svg">
+  <link rel="stylesheet" href="/web/style.css">
+  <script type="module" src="/web/chat.js"></script>
+</head>
+<body>
+  <div id="shell">
+    <button id="veil" aria-label="Закрыть меню" hidden></button>
+    <aside id="sidebar" aria-label="Навигация">
+      <div class="brand"><img src="/web/logo.svg" alt="" width="34" height="34">NimbusDesk
+        <button class="icon mobile" id="closeNav" data-icon="close" aria-label="Закрыть меню"></button>
+      </div>
+      <button id="new" class="primary" data-icon="plus">Новый чат</button>
+      <nav>
+        <button data-panel="tickets" data-icon="ticket">Обращения</button>
+        <button data-panel="memory" data-icon="memory">Память</button>
+        <button data-panel="knowledge" data-icon="book">База знаний</button>
+      </nav>
+      <div class="recents">История чатов<button class="icon" id="searchChats" data-icon="search" aria-label="Искать чаты"></button></div>
+      <input id="filter" type="search" placeholder="Поиск по названию" aria-label="Поиск по названию" hidden>
+      <div id="chats"></div>
+      <button id="profile" data-panel="profile">
+        <span class="avatar" id="avatar" data-icon="user"></span>
+        <span><b id="name">Войти в профиль</b><small id="tenant">Учебный стенд</small></span>
+        <span data-icon="switch"></span>
+      </button>
+    </aside>
+    <main>
+      <header>
+        <button class="icon" data-icon="panel" id="toggle" aria-label="Переключить меню"></button>
+        <span id="title">Новый чат</span>
+        <button id="health" data-panel="health"><i></i><span>Проверка</span></button>
+        <button id="info" class="outline" data-icon="activity" data-panel="details">Детали</button>
+      </header>
+      <div id="scroll">
+        <section id="home">
+          <img class="mascot" src="/web/assistant.svg" alt="">
+          <h1>Чем могу помочь?</h1>
+          <p>Я помогу разобраться с файлами, тарифами и работой NimbusDesk</p>
+          <div id="suggestions">
+            <button data-query="Какой у меня тариф и сколько свободного места осталось?">
+              <span class="tile lilac" data-icon="layers"></span><span>Тариф и лимиты<small>Проверить свободное место</small></span>
+            </button>
+            <button data-query="Есть ли сейчас проблемы с загрузкой файлов в нашем регионе?">
+              <span class="tile mint" data-icon="activity"></span><span>Статус сервисов<small>Узнать о возможных сбоях</small></span>
+            </button>
+            <button data-query="Как восстановить удалённый файл и сколько времени он хранится в корзине?">
+              <span class="tile blue" data-icon="folder"></span><span>Работа с файлами<small>Восстановить удалённый файл</small></span>
+            </button>
+            <button data-query="Подготовь обращение в поддержку. "><span class="tile apricot" data-icon="headset"></span><span>Помощь поддержки<small>Подготовить обращение</small></span></button>
+          </div>
+        </section>
+        <section id="messages" role="log" aria-label="Сообщения" hidden></section>
+      </div>
+      <footer>
+        <form id="composer">
+          <textarea id="query" rows="2" maxlength="500" aria-label="Сообщение" placeholder="Напишите сообщение…"></textarea>
+          <div class="row">
+            <button class="model" type="button" data-panel="health" data-icon="spark"><span id="model">Модель агента</span></button>
+            <small id="count"></small>
+            <button id="send" class="primary icon" data-icon="up" aria-label="Отправить" disabled></button>
+          </div>
+        </form>
+        <small class="hint">Enter — отправить <span>·</span> Shift + Enter — новая строка</small>
+      </footer>
+    </main>
+  </div>
+  <dialog id="drawer" aria-labelledby="heading">
+    <div class="row"><h2 id="heading"></h2><button class="icon" id="dismiss" data-icon="close" aria-label="Закрыть"></button></div>
+    <div id="body"></div>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

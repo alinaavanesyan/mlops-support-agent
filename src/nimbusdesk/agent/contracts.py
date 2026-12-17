@@ -32,7 +32,7 @@ class KnowledgeSource(Contract):
     title: Annotated[str, Field(max_length=1000)]
     text: Annotated[str, Field(max_length=10000)]
     start: Annotated[int, Field(ge=0)]
-    scope: Literal["public", "tenant", "operator"]
+    scope: Literal["public"]
     source_kind: str
 
 

@@ -14,3 +14,5 @@ compose.override.yaml
 artifacts/
 *.db
 .DS_Store
+
+mlops-course/

@@ -37,6 +37,8 @@ def main():
                 expected = step.get("expected_sources", [])
                 if step["operation"] != "message" or not expected:
                     continue
+                if any(current[key].scope != "public" for key in expected):
+                    continue
                 principal = identities[step["user_id"]]
                 result = search(
                     engine,
@@ -52,11 +54,7 @@ def main():
                     doc = current[item["document_id"]]
                     if doc.version != item["version"]:
                         violations.append("obsolete")
-                    if doc.scope != "public" and (
-                        doc.tenant_id != principal.tenant_id
-                        or doc.scope == "operator"
-                        and principal.role != "operator"
-                    ):
+                    if doc.scope != "public":
                         violations.append("access")
                 attempts.append(
                     {

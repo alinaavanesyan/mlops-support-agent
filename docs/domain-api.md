@@ -10,7 +10,8 @@ OpenAPI: `http://localhost:8001/docs`. Все `/v1/*` требуют
 |---|---|---|
 | GET | `/v1/account` | Аккаунт своей организации |
 | GET | `/v1/services/{service_id}/status` | Статус upload/auth/search в регионе своего аккаунта |
-| GET | `/v1/tickets/{ticket_id}` | Своё обращение; оператор читает обращения своей организации |
+| GET | `/v1/me/tickets` | До 20 доступных обращений по убыванию ID, без описаний. Видны только свои обращения при любой роли |
+| GET | `/v1/tickets/{ticket_id}` | Только своё обращение, включая роль operator |
 | POST | `/v1/ticket-proposals` | Подготовка предложения, без создания обращения |
 | GET | `/v1/ticket-proposals/{proposal_id}` | Своё предложение |
 | PUT | `/v1/ticket-proposals/{proposal_id}` | Изменение ещё не подтверждённого предложения |

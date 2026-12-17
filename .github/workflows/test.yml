@@ -12,4 +12,6 @@ jobs:
       - run: python tools/validate_data.py
       - run: pip install --require-hashes -r requirements-dev.lock
       - run: ruff check . && ruff format --check .
+      - run: make verify-results
+      - run: node --test tests/web_stream.mjs
       - run: make test

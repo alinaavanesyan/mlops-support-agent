@@ -3,11 +3,11 @@ name: nimbusdesk-hw3
 x-domain-env: &domain-env
   DATABASE_URL: postgresql+psycopg://nimbus_domain:${NIMBUS_DB_PASSWORD:?Run make env}@postgres:5432/nimbus_domain
   NIMBUS_AUTH_TOKENS: ${NIMBUS_AUTH_TOKENS:?Run make env}
-  CONFIG_PATH: ${CONFIG_PATH:-configs/baseline.toml}
+  CONFIG_PATH: ${CONFIG_PATH:-configs/candidate.toml}
 
 x-agent-env: &agent-env
   DATABASE_URL: postgresql+psycopg://nimbus_agent:${AGENT_DB_PASSWORD:?Run make env}@postgres:5432/nimbus_agent
-  CONFIG_PATH: ${CONFIG_PATH:-configs/baseline.toml}
+  CONFIG_PATH: ${CONFIG_PATH:-configs/candidate.toml}
   NIMBUS_MODEL_CACHE: /models
 
 services:
@@ -126,6 +126,7 @@ services:
       LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
       LLM_CA_BUNDLE: ${LLM_CA_BUNDLE:-}
       TRACES_URL: http://jaeger:16686
+      JAEGER_PORT: ${JAEGER_PORT:-16686}
       OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
     depends_on:
       nimbusdesk:

@@ -20,7 +20,7 @@ else:
         "APP_PORT=8000",
         "NIMBUS_PORT=8001",
         "JAEGER_PORT=16686",
-        "CONFIG_PATH=configs/baseline.toml",
+        "CONFIG_PATH=configs/candidate.toml",
         "LLM_API_KEY=",
         "LLM_MODEL=",
         "LLM_BASE_URL=https://api.openai.com/v1",

@@ -44,6 +44,18 @@ class TicketView(TicketContent):
     status: str
 
 
+class TicketSummary(Contract):
+    ticket_id: Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")]
+    subject: Annotated[str, Field(max_length=200)]
+    user_id: str
+    tenant_id: str
+    status: str
+
+
+class TicketList(Contract):
+    tickets: Annotated[list[TicketSummary], Field(max_length=20)]
+
+
 class AccountView(Contract):
     tenant_id: str
     name: str

@@ -18,8 +18,8 @@ python3 tools/answer.py 'Можно загрузить файл 800 МиБ на 
 python3 tools/answer.py 'Какой маршрут эскалации у Aurora?' --user olga
 ```
 
-По умолчанию модель закреплена в `configs/baseline.toml`:
-`gpt-5.4-mini-2026-03-17`, `reasoning_effort=none`. Её
+По умолчанию модель закреплена в `configs/candidate.toml`:
+`gpt-5.4-mini-2026-03-17`, `reasoning_effort=low`. Её
 [документация](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
 подтверждает Chat Completions и structured outputs. Настройки `LLM_MODEL` и
 `LLM_BASE_URL` переопределяют модель и адрес; ключ передаётся только в Authorization.
@@ -169,4 +169,4 @@ make answer-smoke
 повторов), сохраняет `artifacts/answer-smoke.json` и останавливается после ошибки
 инфраструктуры. Проверяются статус, версия цитаты и попадание атакующей заметки в
 контекст. Ответы нужно также просмотреть по смыслу. Один такой прогон не заменяет
-двукратную оценку baseline/candidate по всем сценариям задания.
+сравнение baseline и candidate на 12 сценариях.

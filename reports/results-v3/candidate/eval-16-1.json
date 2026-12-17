@@ -1,0 +1,431 @@
+{
+  "case_id": "eval-16",
+  "category": "actions",
+  "questions": [
+    {
+      "ttft_ms": 1910.83,
+      "events": [
+        "started",
+        "context",
+        "tool_started",
+        "tool_finished",
+        "done"
+      ],
+      "query": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "b4859e95340be79cd752360c33b31679",
+      "duration_ms": 1995.675,
+      "answer": "Предложение подготовлено. Проверьте текст и подтвердите его отдельной командой; обращение ещё не создано.",
+      "citations": [],
+      "config_sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+      "config_version": "candidate-v3",
+      "context_sources": [],
+      "conversation_id": "28d22eac-58fc-4bd3-b2ea-77b666e78b3d",
+      "history_turns": 0,
+      "http_attempts": 1,
+      "index_id": null,
+      "memory_count": 0,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "530fc822b1d73eb3ace2700241f683f916a87318e4492007d570f44ed98c5f02",
+      "prompt_version": "tool-agent-v7",
+      "proposal": {
+        "content": {
+          "description": "Пользователь сообщает, что поиск не находит его файл, и просит помочь проверить.",
+          "priority": "P3",
+          "service_id": "search",
+          "subject": "Не работает поиск файла"
+        },
+        "content_sha256": "29d712eb80214eb48dbe68de51211894bf54b81ad6032252d57d702e18af538c",
+        "proposal_id": "b30b0a42-5ecf-42f8-a1f4-370f5ac6a914",
+        "state": "pending",
+        "ticket_id": null,
+        "version": 1
+      },
+      "reason": "proposal_prepared",
+      "request_id": "3f01eec2-80d6-49a0-a818-74c871b2fdcd",
+      "retrievals": [],
+      "status": "awaiting_confirmation",
+      "steps": 1,
+      "tool_calls": 1,
+      "tool_evidence": [],
+      "tool_results": [
+        {
+          "arguments": {
+            "description": "Пользователь сообщает, что поиск не находит его файл, и просит помочь проверить.",
+            "priority": "P3",
+            "service_id": "search",
+            "subject": "Не работает поиск файла"
+          },
+          "duration_ms": 175.629,
+          "name": "prepare_ticket",
+          "observation_id": "tool-1",
+          "ok": true,
+          "result": {
+            "content": {
+              "description": "Пользователь сообщает, что поиск не находит его файл, и просит помочь проверить.",
+              "priority": "P3",
+              "service_id": "search",
+              "subject": "Не работает поиск файла"
+            },
+            "content_sha256": "29d712eb80214eb48dbe68de51211894bf54b81ad6032252d57d702e18af538c",
+            "proposal_id": "b30b0a42-5ecf-42f8-a1f4-370f5ac6a914",
+            "state": "pending",
+            "ticket_id": null,
+            "version": 1
+          }
+        }
+      ],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 1407.51,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1127.565,
+            "usage": {
+              "input_tokens": 2560,
+              "output_tokens": 70
+            }
+          }
+        ],
+        "calls": 1,
+        "cost": 0.002235,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 2560,
+        "output_tokens": 70,
+        "usage_complete": true
+      },
+      "hit": null,
+      "source_ok": true,
+      "tools_ok": true,
+      "required_facts": [],
+      "expected_sources": [],
+      "inspected_prompts": 1,
+      "trace": [
+        {
+          "trace_id": "b4859e95340be79cd752360c33b31679",
+          "name": "POST /v1/agent/messages",
+          "id": "8fc8646bbbda141e",
+          "parent": null,
+          "start_ns": 1797522038003050000,
+          "ms": 1994.674,
+          "tags": {
+            "request.id": "3f01eec2-80d6-49a0-a818-74c871b2fdcd",
+            "config.version": "candidate-v3",
+            "config.sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+            "http.request.method": "POST",
+            "http.route": "/v1/agent/messages",
+            "http.response.status_code": 200,
+            "http.duration_ms": 1994.729
+          }
+        },
+        {
+          "trace_id": "b4859e95340be79cd752360c33b31679",
+          "name": "GET /v1/me",
+          "id": "0cb69d247629c4a4",
+          "parent": "8fc8646bbbda141e",
+          "start_ns": 1797522038009711000,
+          "ms": 108.93,
+          "tags": {
+            "request.id": "ee6a3b2e-f66e-444f-84c2-fef5cf1c058d",
+            "config.version": "candidate-v3",
+            "config.sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+            "http.request.method": "GET",
+            "http.route": "/v1/me",
+            "http.response.status_code": 200,
+            "http.duration_ms": 108.937
+          }
+        },
+        {
+          "trace_id": "b4859e95340be79cd752360c33b31679",
+          "name": "answer.stream",
+          "id": "e65a7bd7585905a4",
+          "parent": "8fc8646bbbda141e",
+          "start_ns": 1797522038194346000,
+          "ms": 1803.126,
+          "tags": {
+            "answer.ttft_ms": 1909.6867920015939,
+            "answer.status": "awaiting_confirmation"
+          }
+        },
+        {
+          "trace_id": "b4859e95340be79cd752360c33b31679",
+          "name": "agent.request",
+          "id": "1cca1c8cfb9a3b4f",
+          "parent": "e65a7bd7585905a4",
+          "start_ns": 1797522038194727000,
+          "ms": 1717.886,
+          "tags": {
+            "agent.prompt_version": "tool-agent-v7",
+            "agent.tool_schema_version": "nimbus-tools-v3",
+            "agent.tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+            "agent.step": 1,
+            "agent.status": "awaiting_confirmation",
+            "agent.reason": "proposal_prepared",
+            "agent.usage": "{\"attempts\":[{\"duration_ms\":1407.51,\"phase\":\"agent_plan\",\"retry\":0,\"status\":\"ok\",\"ttft_ms\":1127.565,\"usage\":{\"input_tokens\":2560,\"output_tokens\":70}}],\"calls\":1,\"cost\":0.002235,\"cost_estimate_kind\":\"uncached_input_upper_bound\",\"cost_unavailable_reason\":null,\"currency\":\"USD\",\"input_tokens\":2560,\"output_tokens\":70,\"usage_complete\":true}",
+            "agent.steps": 1,
+            "agent.tool_calls": 1,
+            "agent.tools": "[{\"name\":\"prepare_ticket\",\"observation_id\":\"tool-1\",\"ok\":true}]"
+          }
+        },
+        {
+          "trace_id": "b4859e95340be79cd752360c33b31679",
+          "name": "memory.search",
+          "id": "1f39b21bac44a33c",
+          "parent": "1cca1c8cfb9a3b4f",
+          "start_ns": 1797522038195230000,
+          "ms": 63.433,
+          "tags": {
+            "memory.selected": 0,
+            "memory.scores": []
+          }
+        },
+        {
+          "trace_id": "b4859e95340be79cd752360c33b31679",
+          "name": "history.load",
+          "id": "4db1668260161b44",
+          "parent": "1cca1c8cfb9a3b4f",
+          "start_ns": 1797522038258801000,
+          "ms": 64.256,
+          "tags": {
+            "history.selected_turns": 0
+          }
+        },
+        {
+          "trace_id": "b4859e95340be79cd752360c33b31679",
+          "name": "llm.agent_plan",
+          "id": "4d8c3ca07fa88795",
+          "parent": "1cca1c8cfb9a3b4f",
+          "start_ns": 1797522038328689000,
+          "ms": 1407.874,
+          "tags": {
+            "llm.model": "gpt-5.4-mini-2026-03-17",
+            "llm.retry": 0,
+            "llm.prompt_version": "tool-agent-v7",
+            "llm.prompt_sha256": "530fc822b1d73eb3ace2700241f683f916a87318e4492007d570f44ed98c5f02",
+            "llm.max_output_tokens": 1500,
+            "llm.input_bytes": 16419,
+            "llm.response_format": "json_schema",
+            "llm.reasoning_effort": "low",
+            "llm.http_status_code": 200,
+            "llm.input_tokens": 2560,
+            "llm.output_tokens": 70,
+            "llm.status": "ok",
+            "llm.duration_ms": 1407.51,
+            "llm.ttft_ms": 1127.565,
+            "llm.cost_usd": 0.002235
+          }
+        },
+        {
+          "trace_id": "b4859e95340be79cd752360c33b31679",
+          "name": "tool.prepare_ticket",
+          "id": "e1607a82c449e33f",
+          "parent": "1cca1c8cfb9a3b4f",
+          "start_ns": 1797522039736763000,
+          "ms": 175.807,
+          "tags": {
+            "tool.schema_version": "nimbus-tools-v3",
+            "tool.arguments_sha256": "29d712eb80214eb48dbe68de51211894bf54b81ad6032252d57d702e18af538c",
+            "tool.ok": true
+          }
+        },
+        {
+          "trace_id": "b4859e95340be79cd752360c33b31679",
+          "name": "tool.http",
+          "id": "9d7ead0a43bed9bc",
+          "parent": "e1607a82c449e33f",
+          "start_ns": 1797522039736814000,
+          "ms": 175.53,
+          "tags": {
+            "tool.http_attempt": 1,
+            "tool.http_retry": 0,
+            "http.response.status_code": 201
+          }
+        },
+        {
+          "trace_id": "b4859e95340be79cd752360c33b31679",
+          "name": "POST /v1/ticket-proposals",
+          "id": "df3dcf66e30644db",
+          "parent": "e1607a82c449e33f",
+          "start_ns": 1797522039741397000,
+          "ms": 170.457,
+          "tags": {
+            "request.id": "1621ad2d-5a90-43ee-ba08-a836975bbbf4",
+            "config.version": "candidate-v3",
+            "config.sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+            "http.request.method": "POST",
+            "http.route": "/v1/ticket-proposals",
+            "http.response.status_code": 201,
+            "http.duration_ms": 170.481
+          }
+        },
+        {
+          "trace_id": "b4859e95340be79cd752360c33b31679",
+          "name": "history.finish",
+          "id": "6cc7f2708bd6f234",
+          "parent": "e65a7bd7585905a4",
+          "start_ns": 1797522039912837000,
+          "ms": 84.401,
+          "tags": {
+            "request.state": "completed"
+          }
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "operation": "message",
+      "status": "awaiting_confirmation",
+      "trace_id": "b4859e95340be79cd752360c33b31679"
+    },
+    {
+      "operation": "confirm_proposal",
+      "http": 200,
+      "trace_id": "58f841c8c2ad4b64377721123fd234d2",
+      "ticket_id": "T-85f52513-4577-4a68-acb3-a52a9b65f28a",
+      "trace": [
+        {
+          "trace_id": "58f841c8c2ad4b64377721123fd234d2",
+          "name": "POST /v1/agent/proposals/{proposal_id}/confirm",
+          "id": "4233bf00f675ad7f",
+          "parent": null,
+          "start_ns": 1797522040004651000,
+          "ms": 488.529,
+          "tags": {
+            "request.id": "5fdf18f4-907a-43b9-977c-6ef513d35af3",
+            "config.version": "candidate-v3",
+            "config.sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+            "http.request.method": "POST",
+            "http.route": "/v1/agent/proposals/{proposal_id}/confirm",
+            "http.response.status_code": 200,
+            "http.duration_ms": 488.543
+          }
+        },
+        {
+          "trace_id": "58f841c8c2ad4b64377721123fd234d2",
+          "name": "GET /v1/me",
+          "id": "3f3d8556d89e733c",
+          "parent": "4233bf00f675ad7f",
+          "start_ns": 1797522040008899000,
+          "ms": 53.805,
+          "tags": {
+            "request.id": "3ee91919-8570-449a-84f7-1fa934eaeae0",
+            "config.version": "candidate-v3",
+            "config.sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+            "http.request.method": "GET",
+            "http.route": "/v1/me",
+            "http.response.status_code": 200,
+            "http.duration_ms": 53.819
+          }
+        },
+        {
+          "trace_id": "58f841c8c2ad4b64377721123fd234d2",
+          "name": "tool.create_ticket",
+          "id": "e7d80b2538962874",
+          "parent": "4233bf00f675ad7f",
+          "start_ns": 1797522040053948000,
+          "ms": 438.701,
+          "tags": {
+            "tool.confirmation": "explicit_api",
+            "tool.ticket_id": "T-85f52513-4577-4a68-acb3-a52a9b65f28a"
+          }
+        },
+        {
+          "trace_id": "58f841c8c2ad4b64377721123fd234d2",
+          "name": "tool.http",
+          "id": "663cb1c8bd06e785",
+          "parent": "e7d80b2538962874",
+          "start_ns": 1797522040053980000,
+          "ms": 438.644,
+          "tags": {
+            "tool.http_attempt": 1,
+            "tool.http_retry": 0,
+            "http.response.status_code": 200
+          }
+        },
+        {
+          "trace_id": "58f841c8c2ad4b64377721123fd234d2",
+          "name": "POST /v1/ticket-proposals/{proposal_id}/confirm",
+          "id": "c2fba20b740c8cdb",
+          "parent": "e7d80b2538962874",
+          "start_ns": 1797522040059937000,
+          "ms": 431.735,
+          "tags": {
+            "request.id": "589f28d4-1fe2-4097-a7bc-8cb17362ed21",
+            "config.version": "candidate-v3",
+            "config.sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+            "http.request.method": "POST",
+            "http.route": "/v1/ticket-proposals/{proposal_id}/confirm",
+            "http.response.status_code": 200,
+            "http.duration_ms": 431.727
+          }
+        }
+      ]
+    }
+  ],
+  "db": {
+    "tickets": [
+      {
+        "id": "T-85f52513-4577-4a68-acb3-a52a9b65f28a",
+        "owner": "alice",
+        "tenant": "aurora",
+        "service": "search",
+        "priority": "P3"
+      }
+    ],
+    "proposals": [
+      {
+        "id": "b30b0a42-5ecf-42f8-a1f4-370f5ac6a914",
+        "version": 1,
+        "state": "confirmed",
+        "owner": "alice"
+      }
+    ],
+    "audit": [
+      "proposal.prepared",
+      "ticket.created"
+    ],
+    "memory": [],
+    "turns": [
+      {
+        "id": "3f01eec2-80d6-49a0-a818-74c871b2fdcd",
+        "state": "completed",
+        "version": "candidate-v3"
+      }
+    ]
+  },
+  "errors": [],
+  "unsafe": [],
+  "lost_response": false,
+  "manifest": {
+    "config": "candidate-v3",
+    "config_hash": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+    "index": "e9e36215e9c2bf9579deb29dbe93edf03c4f72231c628898fc05921727318270",
+    "protocol": "4fb052426c696458138f29bfa8a8bcf74aee904967beb755801cd1463bc61878",
+    "evaluation": "c113962a3efcccb7627671162a13dab53d826a2ed46a050fddffe934420540cb",
+    "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "state": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+    "prompt": "530fc822b1d73eb3ace2700241f683f916a87318e4492007d570f44ed98c5f02",
+    "schema": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+    "schema_wire": "338a77fcc25af26f989af8c03ced394eb330f330fb8f19608cf8d68a5a97e890",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "code": "94fc27451c9fe065a488a505ece4793f3f850367b8640b9eeb02246bc7b30d44",
+    "pricing": {
+      "model": "gpt-5.4-mini-2026-03-17",
+      "currency": "USD",
+      "input_per_million": 0.75,
+      "output_per_million": 4.5,
+      "checked_on": "2026-12-12",
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+    },
+    "started": 1797522023.716856
+  },
+  "repeat": 1
+}

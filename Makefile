@@ -1,9 +1,9 @@
 PYTHON ?= python3
 COMPOSE ?= docker compose
-CONFIG ?= baseline
+CONFIG ?= candidate
 CONCURRENCY ?= 4
-RUN ?= experiment
-BUDGET ?= 3
+RUN ?= experiment-v3
+BUDGET ?= 1.88
 BENCH = $(COMPOSE) -p nimbusdesk-hw3-bench -f compose.test.yaml -f compose.bench.yaml $(if $(BENCH_CA_FILE),-f compose.bench-ca.yaml)
 
 .PHONY: env up health seed index rag-smoke answer-smoke agent-smoke test test-local lint down clean eval load demo
@@ -61,12 +61,19 @@ clean:
 check-config:
 	@case "$(CONFIG)" in baseline|candidate) ;; *) echo "Use baseline or candidate"; exit 2;; esac
 
+.PHONY: write-demo
+write-demo: check-config
+	mkdir -p artifacts
+	@trap '$(BENCH) down' EXIT INT TERM; \
+	$(BENCH) run --rm --build --user "$$(id -u):$$(id -g)" bench \
+	python tools/write_demo.py --config "$(CONFIG)" --out "artifacts/$(RUN)" --budget "$(BUDGET)"
+
 eval load: check-config
 	mkdir -p artifacts
 	@trap '$(BENCH) down' EXIT INT TERM; \
 	$(BENCH) run --rm --build --user "$$(id -u):$$(id -g)" bench \
 	python -m nimbusdesk.bench.run $@ --config "$(CONFIG)" --level "$(CONCURRENCY)" \
-	--out "artifacts/$(RUN)" --budget "$(BUDGET)" --workers 4
+	--out "artifacts/$(RUN)" --budget "$(BUDGET)" --workers 3
 
 switch: check-config
 	CONFIG_PATH=configs/$(CONFIG).toml $(COMPOSE) up -d --no-deps --force-recreate --wait --wait-timeout 600 nimbusdesk app
@@ -82,7 +89,7 @@ diagnose-rag:
 regression:
 	@trap '$(COMPOSE) -f compose.test.yaml down -v' EXIT INT TERM; \
 	$(COMPOSE) -f compose.test.yaml run --build --rm tests pytest -q -p no:cacheprovider \
-	tests/test_stream.py tests/test_memory.py tests/test_agent.py tests/test_bench.py \
+	tests/test_stream.py tests/test_memory.py tests/test_agent.py tests/test_bench.py tests/test_domain.py tests/test_rag.py tests/test_web.py \
 	-k 'stream or memory or confirmation or scope or access or bench'
 
 summarize:
@@ -93,5 +100,8 @@ release-demo:
 	@trap '$(BENCH) down' EXIT INT TERM; \
 	$(BENCH) run --rm --build --user "$$(id -u):$$(id -g)" -e LLM_API_KEY= bench python tools/release_demo.py
 
-release-check: test
-	$(PYTHON) tools/summarize.py artifacts/$(RUN) --gate
+release-check: test verify-results
+
+.PHONY: verify-results
+verify-results:
+	$(PYTHON) tools/summarize.py reports/results-v3 --gate

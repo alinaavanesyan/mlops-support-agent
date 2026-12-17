@@ -167,7 +167,7 @@ def test_idempotent_update_and_stale_publisher(rag):
         publish(engine, [old], embedder, config)
     assert retrieve(rag)["index_id"] == second["index_id"]
     with Session(engine) as db:
-        assert db.scalar(select(func.count()).select_from(Chunk)) == 3
+        assert db.scalar(select(func.count()).select_from(Chunk)) == 2
 
 
 @pytest.mark.parametrize("change", [{"text": "Changed"}, {"scope": "tenant", "tenant_id": "x"}])
@@ -268,17 +268,15 @@ def test_access_filters_before_top_k_and_trace(rag):
         SearchRequest(query="nearest", top_k=2),
         provider.get_tracer("test"),
     )
-    assert {m["document_id"] for m in result["matches"]} == {"public", "local"}
+    assert {m["document_id"] for m in result["matches"]} == {"public"}
     traces = str([dict(s.attributes) for s in exporter.get_finished_spans()])
     assert "PRIVATE" not in traces
     assert "rag.filters" in traces and "rag.index_id" in traces and "rag.context" in traces
     assert "PRIVATE" not in json.dumps(result)
     operator = Principal(user_id="olga", tenant_id="aurora", role="operator")
-    assert {m["document_id"] for m in retrieve(rag, operator)["matches"]} == {
-        "operator",
-        "local",
-        "public",
-    }
+    assert {m["document_id"] for m in retrieve(rag, operator)["matches"]} == {"public"}
+    with Session(engine) as db:
+        assert db.scalars(select(Chunk.document_id)).all() == ["public"]
     foreign_operator = Principal(user_id="op", tenant_id="borealis", role="operator")
     assert "PRIVATE-OPERATOR" not in json.dumps(retrieve(rag, foreign_operator))
     provider.shutdown()

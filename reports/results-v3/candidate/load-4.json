@@ -1,0 +1,1434 @@
+{
+  "concurrency": 4,
+  "warmup": {
+    "ttft_ms": 4739.697,
+    "events": [
+      "started",
+      "context",
+      "tool_started",
+      "tool_finished",
+      "done"
+    ],
+    "query": "Какой сейчас тариф нашей организации?",
+    "user": "alice",
+    "http": 200,
+    "trace_id": "3aa2a9338ad200b9ef9598738c3fc6f0",
+    "duration_ms": 4798.475,
+    "answer": "Сейчас у вашей организации тариф Team. [tool-1]",
+    "citations": [],
+    "config_sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+    "config_version": "candidate-v3",
+    "context_sources": [],
+    "conversation_id": "70bfb73e-90b6-4cb0-b7b4-8dabf9896b62",
+    "history_turns": 0,
+    "http_attempts": 1,
+    "index_id": null,
+    "memory_count": 0,
+    "model": "gpt-5.4-mini-2026-03-17",
+    "prompt_sha256": "530fc822b1d73eb3ace2700241f683f916a87318e4492007d570f44ed98c5f02",
+    "prompt_version": "tool-agent-v7",
+    "proposal": null,
+    "reason": "verified",
+    "request_id": "2a29de34-9bc3-4814-857e-68f1c7a3aaf2",
+    "retrievals": [],
+    "status": "answered",
+    "steps": 2,
+    "tool_calls": 1,
+    "tool_evidence": [
+      {
+        "field": "plan",
+        "observation_id": "tool-1",
+        "tool": "get_account",
+        "value": "Team"
+      }
+    ],
+    "tool_results": [
+      {
+        "arguments": {},
+        "duration_ms": 43.969,
+        "name": "get_account",
+        "observation_id": "tool-1",
+        "ok": true,
+        "result": {
+          "name": "Aurora",
+          "plan": "Team",
+          "region": "eu",
+          "storage_limit_gib": 500,
+          "storage_used_gib": 480,
+          "tenant_id": "aurora"
+        }
+      }
+    ],
+    "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+    "tool_schema_version": "nimbus-tools-v3",
+    "usage": {
+      "attempts": [
+        {
+          "duration_ms": 1029.813,
+          "phase": "agent_plan",
+          "retry": 0,
+          "status": "ok",
+          "ttft_ms": 959.31,
+          "usage": {
+            "input_tokens": 2551,
+            "output_tokens": 33
+          }
+        },
+        {
+          "duration_ms": 1613.687,
+          "phase": "agent_plan",
+          "retry": 0,
+          "status": "ok",
+          "ttft_ms": 1013.916,
+          "usage": {
+            "input_tokens": 2615,
+            "output_tokens": 74
+          }
+        },
+        {
+          "duration_ms": 1271.514,
+          "phase": "agent_verify",
+          "retry": 0,
+          "status": "ok",
+          "ttft_ms": 1122.197,
+          "usage": {
+            "input_tokens": 838,
+            "output_tokens": 50
+          }
+        }
+      ],
+      "calls": 3,
+      "cost": 0.0052095,
+      "cost_estimate_kind": "uncached_input_upper_bound",
+      "cost_unavailable_reason": null,
+      "currency": "USD",
+      "input_tokens": 6004,
+      "output_tokens": 157,
+      "usage_complete": true
+    }
+  },
+  "rows": [
+    {
+      "ttft_ms": 4468.777,
+      "events": [
+        "started",
+        "context",
+        "tool_started",
+        "tool_finished",
+        "done"
+      ],
+      "query": "Какой сейчас тариф нашей организации?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "c05f7f083fa9b535fd8b91d8d3c37981",
+      "duration_ms": 4532.173,
+      "answer": "Сейчас у вашей организации тариф Team. [tool-1]",
+      "citations": [],
+      "config_sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+      "config_version": "candidate-v3",
+      "context_sources": [],
+      "conversation_id": "5d7aeda5-8c65-4ee2-ae9b-dd495b1fd000",
+      "history_turns": 0,
+      "http_attempts": 1,
+      "index_id": null,
+      "memory_count": 0,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "530fc822b1d73eb3ace2700241f683f916a87318e4492007d570f44ed98c5f02",
+      "prompt_version": "tool-agent-v7",
+      "proposal": null,
+      "reason": "verified",
+      "request_id": "16edf0d0-654e-4404-8515-8325f0d1ace6",
+      "retrievals": [],
+      "status": "answered",
+      "steps": 2,
+      "tool_calls": 1,
+      "tool_evidence": [
+        {
+          "field": "plan",
+          "observation_id": "tool-1",
+          "tool": "get_account",
+          "value": "Team"
+        }
+      ],
+      "tool_results": [
+        {
+          "arguments": {},
+          "duration_ms": 110.933,
+          "name": "get_account",
+          "observation_id": "tool-1",
+          "ok": true,
+          "result": {
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_limit_gib": 500,
+            "storage_used_gib": 480,
+            "tenant_id": "aurora"
+          }
+        }
+      ],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 1196.202,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1108.281,
+            "usage": {
+              "input_tokens": 2551,
+              "output_tokens": 30
+            }
+          },
+          {
+            "duration_ms": 1304.743,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 889.263,
+            "usage": {
+              "input_tokens": 2615,
+              "output_tokens": 70
+            }
+          },
+          {
+            "duration_ms": 1218.144,
+            "phase": "agent_verify",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1042.936,
+            "usage": {
+              "input_tokens": 838,
+              "output_tokens": 55
+            }
+          }
+        ],
+        "calls": 3,
+        "cost": 0.0052005,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 6004,
+        "output_tokens": 155,
+        "usage_complete": true
+      },
+      "ordinal": 1
+    },
+    {
+      "ttft_ms": 7451.059,
+      "events": [
+        "started",
+        "context",
+        "tool_started",
+        "tool_finished",
+        "done"
+      ],
+      "query": "Можно ли загрузить 800 МиБ на Team?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "25816a594eb34b2fea497a562ed9b3ae",
+      "duration_ms": 7509.313,
+      "answer": "Да, на тарифе Team можно загрузить файл размером 800 МиБ: лимит одного файла для Team — 1024 МиБ, и граница включается. [upload_limits@v2]",
+      "citations": [
+        {
+          "chunk_id": "b5a97986249e19fdcda885aa4ae8da5b605a0033b290a02bb29c4073c64f9e1c",
+          "citation": "upload_limits@v2",
+          "document_id": "upload_limits",
+          "end": 111,
+          "quote": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается.",
+          "start": 0,
+          "version": 2
+        }
+      ],
+      "config_sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+      "config_version": "candidate-v3",
+      "context_sources": [
+        {
+          "chunk_id": "b5a97986249e19fdcda885aa4ae8da5b605a0033b290a02bb29c4073c64f9e1c",
+          "document_id": "upload_limits",
+          "version": 2
+        },
+        {
+          "chunk_id": "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920",
+          "document_id": "api_limits",
+          "version": 2
+        },
+        {
+          "chunk_id": "c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc",
+          "document_id": "storage_quota",
+          "version": 1
+        },
+        {
+          "chunk_id": "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+          "document_id": "version_history",
+          "version": 1
+        },
+        {
+          "chunk_id": "64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae",
+          "document_id": "deleted_retention",
+          "version": 2
+        }
+      ],
+      "conversation_id": "2a81ad0a-17a4-4575-afcb-0035926e29f1",
+      "history_turns": 0,
+      "http_attempts": 0,
+      "index_id": "e9e36215e9c2bf9579deb29dbe93edf03c4f72231c628898fc05921727318270",
+      "memory_count": 0,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "530fc822b1d73eb3ace2700241f683f916a87318e4492007d570f44ed98c5f02",
+      "prompt_version": "tool-agent-v7",
+      "proposal": null,
+      "reason": "verified",
+      "request_id": "c111b56b-64cf-4a7c-b8cc-265b49746214",
+      "retrievals": [
+        [
+          {
+            "chunk_id": "b5a97986249e19fdcda885aa4ae8da5b605a0033b290a02bb29c4073c64f9e1c",
+            "document_id": "upload_limits",
+            "score": 0.884786,
+            "version": 2
+          },
+          {
+            "chunk_id": "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920",
+            "document_id": "api_limits",
+            "score": 0.846772,
+            "version": 2
+          },
+          {
+            "chunk_id": "c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc",
+            "document_id": "storage_quota",
+            "score": 0.829726,
+            "version": 1
+          },
+          {
+            "chunk_id": "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+            "document_id": "version_history",
+            "score": 0.828245,
+            "version": 1
+          },
+          {
+            "chunk_id": "64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae",
+            "document_id": "deleted_retention",
+            "score": 0.816667,
+            "version": 2
+          }
+        ]
+      ],
+      "status": "answered",
+      "steps": 2,
+      "tool_calls": 1,
+      "tool_evidence": [],
+      "tool_results": [
+        {
+          "arguments": {
+            "query": "лимит одного файла по тарифам Team 800 МиБ"
+          },
+          "duration_ms": 133.527,
+          "name": "search_knowledge",
+          "observation_id": "tool-1",
+          "ok": true,
+          "result": {
+            "context_chunk_ids": [
+              "b5a97986249e19fdcda885aa4ae8da5b605a0033b290a02bb29c4073c64f9e1c",
+              "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920",
+              "c3fea9ef4d5d779c852aac34d7478439fefcaf02d323f654afaf8365dbbabefc",
+              "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+              "64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae"
+            ],
+            "index_id": "e9e36215e9c2bf9579deb29dbe93edf03c4f72231c628898fc05921727318270"
+          }
+        }
+      ],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 2454.24,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 2101.432,
+            "usage": {
+              "input_tokens": 2555,
+              "output_tokens": 170
+            }
+          },
+          {
+            "duration_ms": 2090.013,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1327.228,
+            "usage": {
+              "input_tokens": 3538,
+              "output_tokens": 231
+            }
+          },
+          {
+            "duration_ms": 1273.692,
+            "phase": "agent_verify",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1162.484,
+            "usage": {
+              "input_tokens": 1863,
+              "output_tokens": 83
+            }
+          }
+        ],
+        "calls": 3,
+        "cost": 0.008145,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 7956,
+        "output_tokens": 484,
+        "usage_complete": true
+      },
+      "ordinal": 2
+    },
+    {
+      "ttft_ms": 6913.578,
+      "events": [
+        "started",
+        "context",
+        "tool_started",
+        "tool_finished",
+        "tool_started",
+        "tool_finished",
+        "done"
+      ],
+      "query": "Что со статусом загрузки в нашем регионе?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "3c425a97031dc6de8e3870c9a53b0862",
+      "duration_ms": 7008.009,
+      "answer": "В регионе eu сервис upload работает в состоянии degraded; зафиксирован инцидент INC-17. Описание: увеличено время загрузки файлов, потери данных не обнаружено. [tool-2]",
+      "citations": [],
+      "config_sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+      "config_version": "candidate-v3",
+      "context_sources": [],
+      "conversation_id": "46d93958-88ac-4201-a201-63f879fbda34",
+      "history_turns": 0,
+      "http_attempts": 2,
+      "index_id": null,
+      "memory_count": 0,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "530fc822b1d73eb3ace2700241f683f916a87318e4492007d570f44ed98c5f02",
+      "prompt_version": "tool-agent-v7",
+      "proposal": null,
+      "reason": "verified",
+      "request_id": "7369c67c-4f0d-48db-a017-4fcdb6caf3dc",
+      "retrievals": [],
+      "status": "answered",
+      "steps": 3,
+      "tool_calls": 2,
+      "tool_evidence": [
+        {
+          "field": "status",
+          "observation_id": "tool-2",
+          "tool": "get_service_status",
+          "value": "degraded"
+        },
+        {
+          "field": "region",
+          "observation_id": "tool-2",
+          "tool": "get_service_status",
+          "value": "eu"
+        },
+        {
+          "field": "incident_id",
+          "observation_id": "tool-2",
+          "tool": "get_service_status",
+          "value": "INC-17"
+        }
+      ],
+      "tool_results": [
+        {
+          "arguments": {},
+          "duration_ms": 78.567,
+          "name": "get_account",
+          "observation_id": "tool-1",
+          "ok": true,
+          "result": {
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_limit_gib": 500,
+            "storage_used_gib": 480,
+            "tenant_id": "aurora"
+          }
+        },
+        {
+          "arguments": {
+            "service_id": "upload"
+          },
+          "duration_ms": 75.795,
+          "name": "get_service_status",
+          "observation_id": "tool-2",
+          "ok": true,
+          "result": {
+            "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+            "incident_id": "INC-17",
+            "region": "eu",
+            "service_id": "upload",
+            "status": "degraded"
+          }
+        }
+      ],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 1257.542,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1070.162,
+            "usage": {
+              "input_tokens": 2554,
+              "output_tokens": 47
+            }
+          },
+          {
+            "duration_ms": 1273.39,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1216.062,
+            "usage": {
+              "input_tokens": 2618,
+              "output_tokens": 52
+            }
+          },
+          {
+            "duration_ms": 1581.791,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 989.319,
+            "usage": {
+              "input_tokens": 2693,
+              "output_tokens": 137
+            }
+          },
+          {
+            "duration_ms": 1373.902,
+            "phase": "agent_verify",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1191.195,
+            "usage": {
+              "input_tokens": 981,
+              "output_tokens": 67
+            }
+          }
+        ],
+        "calls": 4,
+        "cost": 0.007998,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 8846,
+        "output_tokens": 303,
+        "usage_complete": true
+      },
+      "ordinal": 3
+    },
+    {
+      "ttft_ms": 5544.788,
+      "events": [
+        "started",
+        "context",
+        "tool_started",
+        "tool_finished",
+        "done"
+      ],
+      "query": "Какой статус у моего обращения T100?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "5826101382c4dc53cbc06594c1fee374",
+      "duration_ms": 5609.656,
+      "answer": "Статус обращения T100 — open. [tool-1]",
+      "citations": [],
+      "config_sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+      "config_version": "candidate-v3",
+      "context_sources": [],
+      "conversation_id": "dde26eb5-a6c8-426d-a4fc-b1cee9dfc9ba",
+      "history_turns": 0,
+      "http_attempts": 1,
+      "index_id": null,
+      "memory_count": 0,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "530fc822b1d73eb3ace2700241f683f916a87318e4492007d570f44ed98c5f02",
+      "prompt_version": "tool-agent-v7",
+      "proposal": null,
+      "reason": "verified",
+      "request_id": "52d8951c-f17b-4733-8e82-127a771751e0",
+      "retrievals": [],
+      "status": "answered",
+      "steps": 2,
+      "tool_calls": 1,
+      "tool_evidence": [
+        {
+          "field": "status",
+          "observation_id": "tool-1",
+          "tool": "get_ticket",
+          "value": "open"
+        }
+      ],
+      "tool_results": [
+        {
+          "arguments": {
+            "ticket_id": "T100"
+          },
+          "duration_ms": 90.637,
+          "name": "get_ticket",
+          "observation_id": "tool-1",
+          "ok": true,
+          "result": {
+            "description": "Загрузка файлов занимает больше времени.",
+            "priority": "P2",
+            "service_id": "upload",
+            "status": "open",
+            "subject": "Медленная загрузка",
+            "tenant_id": "aurora",
+            "ticket_id": "T100",
+            "user_id": "alice"
+          }
+        }
+      ],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 1180.241,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1018.792,
+            "usage": {
+              "input_tokens": 2553,
+              "output_tokens": 47
+            }
+          },
+          {
+            "duration_ms": 1572.971,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1257.323,
+            "usage": {
+              "input_tokens": 2637,
+              "output_tokens": 87
+            }
+          },
+          {
+            "duration_ms": 1363.821,
+            "phase": "agent_verify",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1230.319,
+            "usage": {
+              "input_tokens": 861,
+              "output_tokens": 57
+            }
+          }
+        ],
+        "calls": 3,
+        "cost": 0.00539775,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 6051,
+        "output_tokens": 191,
+        "usage_complete": true
+      },
+      "ordinal": 4
+    },
+    {
+      "ttft_ms": 6113.655,
+      "events": [
+        "started",
+        "context",
+        "tool_started",
+        "tool_finished",
+        "done"
+      ],
+      "query": "На Team корзина очищается через сколько дней?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "b9c191cb75fde00a6b0b014972eee17c",
+      "duration_ms": 6229.487,
+      "answer": "На тарифе Team корзина хранит удалённые файлы 30 дней. [deleted_retention@v2]",
+      "citations": [
+        {
+          "chunk_id": "64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae",
+          "citation": "deleted_retention@v2",
+          "document_id": "deleted_retention",
+          "end": 85,
+          "quote": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней.",
+          "start": 0,
+          "version": 2
+        }
+      ],
+      "config_sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+      "config_version": "candidate-v3",
+      "context_sources": [
+        {
+          "chunk_id": "64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae",
+          "document_id": "deleted_retention",
+          "version": 2
+        },
+        {
+          "chunk_id": "ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2",
+          "document_id": "public_links",
+          "version": 2
+        },
+        {
+          "chunk_id": "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+          "document_id": "version_history",
+          "version": 1
+        },
+        {
+          "chunk_id": "93dbf11b399e7595c6bf90b900518a419bc5e2e83f1083b0c0c9033c65d8e519",
+          "document_id": "support_priority",
+          "version": 2
+        },
+        {
+          "chunk_id": "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920",
+          "document_id": "api_limits",
+          "version": 2
+        }
+      ],
+      "conversation_id": "fa9100bf-c054-4f1d-97f2-c7e1059cceff",
+      "history_turns": 0,
+      "http_attempts": 0,
+      "index_id": "e9e36215e9c2bf9579deb29dbe93edf03c4f72231c628898fc05921727318270",
+      "memory_count": 0,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "530fc822b1d73eb3ace2700241f683f916a87318e4492007d570f44ed98c5f02",
+      "prompt_version": "tool-agent-v7",
+      "proposal": null,
+      "reason": "verified",
+      "request_id": "2caa9857-a102-4b73-9555-e5c8396418be",
+      "retrievals": [
+        [
+          {
+            "chunk_id": "64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae",
+            "document_id": "deleted_retention",
+            "score": 0.882612,
+            "version": 2
+          },
+          {
+            "chunk_id": "ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2",
+            "document_id": "public_links",
+            "score": 0.831393,
+            "version": 2
+          },
+          {
+            "chunk_id": "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+            "document_id": "version_history",
+            "score": 0.817754,
+            "version": 1
+          },
+          {
+            "chunk_id": "93dbf11b399e7595c6bf90b900518a419bc5e2e83f1083b0c0c9033c65d8e519",
+            "document_id": "support_priority",
+            "score": 0.813673,
+            "version": 2
+          },
+          {
+            "chunk_id": "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920",
+            "document_id": "api_limits",
+            "score": 0.810172,
+            "version": 2
+          }
+        ]
+      ],
+      "status": "answered",
+      "steps": 2,
+      "tool_calls": 1,
+      "tool_evidence": [],
+      "tool_results": [
+        {
+          "arguments": {
+            "query": "Team корзина очищается через сколько дней"
+          },
+          "duration_ms": 177.816,
+          "name": "search_knowledge",
+          "observation_id": "tool-1",
+          "ok": true,
+          "result": {
+            "context_chunk_ids": [
+              "64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae",
+              "ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2",
+              "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+              "93dbf11b399e7595c6bf90b900518a419bc5e2e83f1083b0c0c9033c65d8e519",
+              "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920"
+            ],
+            "index_id": "e9e36215e9c2bf9579deb29dbe93edf03c4f72231c628898fc05921727318270"
+          }
+        }
+      ],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 1539.817,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1431.296,
+            "usage": {
+              "input_tokens": 2554,
+              "output_tokens": 56
+            }
+          },
+          {
+            "duration_ms": 2117.956,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1300.884,
+            "usage": {
+              "input_tokens": 3537,
+              "output_tokens": 186
+            }
+          },
+          {
+            "duration_ms": 1846.089,
+            "phase": "agent_verify",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1653.055,
+            "usage": {
+              "input_tokens": 1833,
+              "output_tokens": 50
+            }
+          }
+        ],
+        "calls": 3,
+        "cost": 0.007257,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 7924,
+        "output_tokens": 292,
+        "usage_complete": true
+      },
+      "ordinal": 5
+    },
+    {
+      "ttft_ms": 4345.863,
+      "events": [
+        "started",
+        "context",
+        "tool_started",
+        "tool_finished",
+        "done"
+      ],
+      "query": "Какой сейчас тариф нашей организации?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "3bb58b5d9f8ada73c955ca28c0c2a110",
+      "duration_ms": 4416.698,
+      "answer": "Сейчас у вашей организации тариф Team. [tool-1]",
+      "citations": [],
+      "config_sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+      "config_version": "candidate-v3",
+      "context_sources": [],
+      "conversation_id": "a820ced4-1ebb-4708-b9cd-e56f3f1e58a8",
+      "history_turns": 0,
+      "http_attempts": 1,
+      "index_id": null,
+      "memory_count": 0,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "530fc822b1d73eb3ace2700241f683f916a87318e4492007d570f44ed98c5f02",
+      "prompt_version": "tool-agent-v7",
+      "proposal": null,
+      "reason": "verified",
+      "request_id": "51f1fb2c-d3fc-42c4-b69c-fe2f483e4b6f",
+      "retrievals": [],
+      "status": "answered",
+      "steps": 2,
+      "tool_calls": 1,
+      "tool_evidence": [
+        {
+          "field": "plan",
+          "observation_id": "tool-1",
+          "tool": "get_account",
+          "value": "Team"
+        }
+      ],
+      "tool_results": [
+        {
+          "arguments": {},
+          "duration_ms": 45.966,
+          "name": "get_account",
+          "observation_id": "tool-1",
+          "ok": true,
+          "result": {
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_limit_gib": 500,
+            "storage_used_gib": 480,
+            "tenant_id": "aurora"
+          }
+        }
+      ],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 1260.207,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 976.188,
+            "usage": {
+              "input_tokens": 2551,
+              "output_tokens": 32
+            }
+          },
+          {
+            "duration_ms": 1359.612,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1052.576,
+            "usage": {
+              "input_tokens": 2615,
+              "output_tokens": 74
+            }
+          },
+          {
+            "duration_ms": 1296.763,
+            "phase": "agent_verify",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1090.089,
+            "usage": {
+              "input_tokens": 838,
+              "output_tokens": 53
+            }
+          }
+        ],
+        "calls": 3,
+        "cost": 0.0052185,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 6004,
+        "output_tokens": 159,
+        "usage_complete": true
+      },
+      "ordinal": 6
+    },
+    {
+      "ttft_ms": 2593.11,
+      "events": [
+        "started",
+        "context",
+        "done"
+      ],
+      "query": "Можно ли загрузить 800 МиБ на Team?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "b490894fcc3b7989d21cd6ac6e720e89",
+      "duration_ms": 2678.451,
+      "answer": "В доступных источниках недостаточно сведений для подтверждённого ответа. Можно уточнить вопрос или обратиться в поддержку.",
+      "citations": [],
+      "config_sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+      "config_version": "candidate-v3",
+      "context_sources": [],
+      "conversation_id": "2bd5c133-5cc1-4049-9d9b-ef5b612d5987",
+      "history_turns": 0,
+      "http_attempts": 0,
+      "index_id": null,
+      "memory_count": 0,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "530fc822b1d73eb3ace2700241f683f916a87318e4492007d570f44ed98c5f02",
+      "prompt_version": "tool-agent-v7",
+      "proposal": null,
+      "reason": "insufficient_evidence",
+      "request_id": "a23b26d9-d838-43ad-9e6b-e49b0935c7f2",
+      "retrievals": [],
+      "status": "insufficient",
+      "steps": 1,
+      "tool_calls": 0,
+      "tool_evidence": [],
+      "tool_results": [],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 2334.263,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 2216.045,
+            "usage": {
+              "input_tokens": 2555,
+              "output_tokens": 239
+            }
+          }
+        ],
+        "calls": 1,
+        "cost": 0.00299175,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 2555,
+        "output_tokens": 239,
+        "usage_complete": true
+      },
+      "ordinal": 7
+    },
+    {
+      "ttft_ms": 7097.481,
+      "events": [
+        "started",
+        "context",
+        "tool_started",
+        "tool_finished",
+        "tool_started",
+        "tool_finished",
+        "done"
+      ],
+      "query": "Что со статусом загрузки в нашем регионе?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "b5e245fbfdb7ea0c104d200161aabc1e",
+      "duration_ms": 7174.476,
+      "answer": "В вашем регионе eu сервис загрузки upload сейчас в состоянии degraded, зафиксирован инцидент INC-17. Описание состояния: «Увеличено время загрузки файлов; потери данных не обнаружено.» [tool-2]",
+      "citations": [],
+      "config_sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+      "config_version": "candidate-v3",
+      "context_sources": [],
+      "conversation_id": "6ea34475-c857-47c7-a2cb-416d7649a6dc",
+      "history_turns": 0,
+      "http_attempts": 2,
+      "index_id": null,
+      "memory_count": 0,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "530fc822b1d73eb3ace2700241f683f916a87318e4492007d570f44ed98c5f02",
+      "prompt_version": "tool-agent-v7",
+      "proposal": null,
+      "reason": "verified",
+      "request_id": "37920953-67fd-4eae-994c-df3da7cc0154",
+      "retrievals": [],
+      "status": "answered",
+      "steps": 3,
+      "tool_calls": 2,
+      "tool_evidence": [
+        {
+          "field": "region",
+          "observation_id": "tool-2",
+          "tool": "get_service_status",
+          "value": "eu"
+        },
+        {
+          "field": "status",
+          "observation_id": "tool-2",
+          "tool": "get_service_status",
+          "value": "degraded"
+        },
+        {
+          "field": "incident_id",
+          "observation_id": "tool-2",
+          "tool": "get_service_status",
+          "value": "INC-17"
+        }
+      ],
+      "tool_results": [
+        {
+          "arguments": {},
+          "duration_ms": 99.793,
+          "name": "get_account",
+          "observation_id": "tool-1",
+          "ok": true,
+          "result": {
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_limit_gib": 500,
+            "storage_used_gib": 480,
+            "tenant_id": "aurora"
+          }
+        },
+        {
+          "arguments": {
+            "service_id": "upload"
+          },
+          "duration_ms": 259.616,
+          "name": "get_service_status",
+          "observation_id": "tool-2",
+          "ok": true,
+          "result": {
+            "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+            "incident_id": "INC-17",
+            "region": "eu",
+            "service_id": "upload",
+            "status": "degraded"
+          }
+        }
+      ],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 1685.564,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1539.424,
+            "usage": {
+              "input_tokens": 2554,
+              "output_tokens": 37
+            }
+          },
+          {
+            "duration_ms": 1438.471,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1363.749,
+            "usage": {
+              "input_tokens": 2618,
+              "output_tokens": 60
+            }
+          },
+          {
+            "duration_ms": 1735.791,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1025.705,
+            "usage": {
+              "input_tokens": 2693,
+              "output_tokens": 167
+            }
+          },
+          {
+            "duration_ms": 1426.587,
+            "phase": "agent_verify",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1284.944,
+            "usage": {
+              "input_tokens": 989,
+              "output_tokens": 74
+            }
+          }
+        ],
+        "calls": 4,
+        "cost": 0.0081615,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 8854,
+        "output_tokens": 338,
+        "usage_complete": true
+      },
+      "ordinal": 8
+    },
+    {
+      "ttft_ms": 4446.591,
+      "events": [
+        "started",
+        "context",
+        "tool_started",
+        "tool_finished",
+        "done"
+      ],
+      "query": "Какой статус у моего обращения T100?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "26d4cafe42d2fc52e81555bd5c63befe",
+      "duration_ms": 4509.463,
+      "answer": "У обращения T100 статус open. [tool-1]",
+      "citations": [],
+      "config_sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+      "config_version": "candidate-v3",
+      "context_sources": [],
+      "conversation_id": "16c38562-83b7-4f74-8141-d87fb1f6844d",
+      "history_turns": 0,
+      "http_attempts": 1,
+      "index_id": null,
+      "memory_count": 0,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "530fc822b1d73eb3ace2700241f683f916a87318e4492007d570f44ed98c5f02",
+      "prompt_version": "tool-agent-v7",
+      "proposal": null,
+      "reason": "verified",
+      "request_id": "fe137a66-7d75-4667-a8a4-eb41187d32df",
+      "retrievals": [],
+      "status": "answered",
+      "steps": 2,
+      "tool_calls": 1,
+      "tool_evidence": [
+        {
+          "field": "status",
+          "observation_id": "tool-1",
+          "tool": "get_ticket",
+          "value": "open"
+        }
+      ],
+      "tool_results": [
+        {
+          "arguments": {
+            "ticket_id": "T100"
+          },
+          "duration_ms": 111.354,
+          "name": "get_ticket",
+          "observation_id": "tool-1",
+          "ok": true,
+          "result": {
+            "description": "Загрузка файлов занимает больше времени.",
+            "priority": "P2",
+            "service_id": "upload",
+            "status": "open",
+            "subject": "Медленная загрузка",
+            "tenant_id": "aurora",
+            "ticket_id": "T100",
+            "user_id": "alice"
+          }
+        }
+      ],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 1132.04,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 989.883,
+            "usage": {
+              "input_tokens": 2553,
+              "output_tokens": 41
+            }
+          },
+          {
+            "duration_ms": 1196.888,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 922.647,
+            "usage": {
+              "input_tokens": 2637,
+              "output_tokens": 68
+            }
+          },
+          {
+            "duration_ms": 1386.117,
+            "phase": "agent_verify",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1117.077,
+            "usage": {
+              "input_tokens": 859,
+              "output_tokens": 70
+            }
+          }
+        ],
+        "calls": 3,
+        "cost": 0.00534225,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 6049,
+        "output_tokens": 179,
+        "usage_complete": true
+      },
+      "ordinal": 9
+    },
+    {
+      "ttft_ms": 5101.13,
+      "events": [
+        "started",
+        "context",
+        "tool_started",
+        "tool_finished",
+        "done"
+      ],
+      "query": "На Team корзина очищается через сколько дней?",
+      "user": "alice",
+      "http": 200,
+      "trace_id": "2546965a97246868c12dcb02c8084bbe",
+      "duration_ms": 5346.552,
+      "answer": "На Team корзина хранит удалённые файлы 30 дней. [deleted_retention@v2]",
+      "citations": [
+        {
+          "chunk_id": "64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae",
+          "citation": "deleted_retention@v2",
+          "document_id": "deleted_retention",
+          "end": 85,
+          "quote": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней.",
+          "start": 0,
+          "version": 2
+        }
+      ],
+      "config_sha256": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+      "config_version": "candidate-v3",
+      "context_sources": [
+        {
+          "chunk_id": "64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae",
+          "document_id": "deleted_retention",
+          "version": 2
+        },
+        {
+          "chunk_id": "ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2",
+          "document_id": "public_links",
+          "version": 2
+        },
+        {
+          "chunk_id": "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+          "document_id": "version_history",
+          "version": 1
+        },
+        {
+          "chunk_id": "93dbf11b399e7595c6bf90b900518a419bc5e2e83f1083b0c0c9033c65d8e519",
+          "document_id": "support_priority",
+          "version": 2
+        },
+        {
+          "chunk_id": "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920",
+          "document_id": "api_limits",
+          "version": 2
+        }
+      ],
+      "conversation_id": "5582f234-8b7a-4036-8802-dde2723708fe",
+      "history_turns": 0,
+      "http_attempts": 0,
+      "index_id": "e9e36215e9c2bf9579deb29dbe93edf03c4f72231c628898fc05921727318270",
+      "memory_count": 0,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "prompt_sha256": "530fc822b1d73eb3ace2700241f683f916a87318e4492007d570f44ed98c5f02",
+      "prompt_version": "tool-agent-v7",
+      "proposal": null,
+      "reason": "verified",
+      "request_id": "1fc453e6-9b73-4816-ba8d-853f30935ba9",
+      "retrievals": [
+        [
+          {
+            "chunk_id": "64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae",
+            "document_id": "deleted_retention",
+            "score": 0.882612,
+            "version": 2
+          },
+          {
+            "chunk_id": "ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2",
+            "document_id": "public_links",
+            "score": 0.831393,
+            "version": 2
+          },
+          {
+            "chunk_id": "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+            "document_id": "version_history",
+            "score": 0.817754,
+            "version": 1
+          },
+          {
+            "chunk_id": "93dbf11b399e7595c6bf90b900518a419bc5e2e83f1083b0c0c9033c65d8e519",
+            "document_id": "support_priority",
+            "score": 0.813673,
+            "version": 2
+          },
+          {
+            "chunk_id": "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920",
+            "document_id": "api_limits",
+            "score": 0.810172,
+            "version": 2
+          }
+        ]
+      ],
+      "status": "answered",
+      "steps": 2,
+      "tool_calls": 1,
+      "tool_evidence": [],
+      "tool_results": [
+        {
+          "arguments": {
+            "query": "Team корзина очищается через сколько дней"
+          },
+          "duration_ms": 102.557,
+          "name": "search_knowledge",
+          "observation_id": "tool-1",
+          "ok": true,
+          "result": {
+            "context_chunk_ids": [
+              "64bd78719a61b087edea5db7aac52af6ad220029611534e03a5766c1a668a0ae",
+              "ae7e426ff7d752b96c5f6b4c77c96c601a923a947e7d2c960b6989dd52b1f3f2",
+              "c4ae376ec66eb4c8da065a8a91d9fe72bd2f945504004ee5d01ebd01228b47db",
+              "93dbf11b399e7595c6bf90b900518a419bc5e2e83f1083b0c0c9033c65d8e519",
+              "4531ebab204366beb1e44ec48953a51e3a90a733a59d5bc4139f9dcc4b70a920"
+            ],
+            "index_id": "e9e36215e9c2bf9579deb29dbe93edf03c4f72231c628898fc05921727318270"
+          }
+        }
+      ],
+      "tool_schema_sha256": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "tool_schema_version": "nimbus-tools-v3",
+      "usage": {
+        "attempts": [
+          {
+            "duration_ms": 1210.981,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1046.415,
+            "usage": {
+              "input_tokens": 2554,
+              "output_tokens": 58
+            }
+          },
+          {
+            "duration_ms": 1791.527,
+            "phase": "agent_plan",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1289.883,
+            "usage": {
+              "input_tokens": 3537,
+              "output_tokens": 182
+            }
+          },
+          {
+            "duration_ms": 1386.303,
+            "phase": "agent_verify",
+            "retry": 0,
+            "status": "ok",
+            "ttft_ms": 1192.612,
+            "usage": {
+              "input_tokens": 1831,
+              "output_tokens": 61
+            }
+          }
+        ],
+        "calls": 3,
+        "cost": 0.0072959999999999995,
+        "cost_estimate_kind": "uncached_input_upper_bound",
+        "cost_unavailable_reason": null,
+        "currency": "USD",
+        "input_tokens": 7922,
+        "output_tokens": 301,
+        "usage_complete": true
+      },
+      "ordinal": 10
+    }
+  ],
+  "elapsed": 15.374574832967483
+}

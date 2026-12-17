@@ -7,7 +7,7 @@ from typing import Annotated
 import numpy as np
 from opentelemetry import trace
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import and_, or_, select
+from sqlalchemy import and_, select
 from sqlalchemy.orm import Session
 
 from nimbusdesk.identity import Principal
@@ -76,29 +76,26 @@ def search(
         raise IndexUnavailable("Retrieval disabled")
     expected_pipeline = digest(pipeline(config))
     with safe_span(tracer, "rag.search") as span:
-        filters = {"status": "current", "tenant_id": principal.tenant_id, "role": principal.role}
+        filters = {
+            "scope": "public",
+            "status": "current",
+            "tenant_id": principal.tenant_id,
+            "role": principal.role,
+        }
         span.set_attribute("rag.filters", canonical(filters))
         span.set_attribute("rag.query_sha256", digest(request.query))
         span.set_attribute("rag.model", config["model"])
         span.set_attribute("rag.model_revision", config["model_revision"])
         with safe_span(tracer, "rag.embedding"):
             query = vectors(embedder.embed([request.query], query=True), 1, config["dimensions"])[0]
-        allowed = or_(
-            Chunk.scope == "public",
-            and_(
-                Chunk.tenant_id == principal.tenant_id,
-                Chunk.scope.in_(
-                    ["tenant", "operator"] if principal.role == "operator" else ["tenant"]
-                ),
-            ),
-        )
         with Session(engine) as db:
             # One statement supplies both head and results: publication cannot mix generations.
             # An OUTER JOIN preserves head metadata even when no documents are accessible.
             conditions = and_(
                 Chunk.index_id == Generation.index_id,
                 Chunk.status == "current",
-                allowed,
+                Chunk.scope == "public",
+                Chunk.tenant_id.is_(None),
             )
             statement = (
                 select(Generation.index_id, Generation.pipeline_sha256, Chunk)

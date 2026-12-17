@@ -1,10 +1,12 @@
 import asyncio
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import httpx
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select, text
 
 from nimbusdesk.agent import prompts as agent_prompts
@@ -64,6 +66,23 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(router)
     app.include_router(answers_router)
     app.include_router(agent_router)
+
+    web = Path(__file__).with_name("web")
+    app.mount("/web", StaticFiles(directory=web), name="web")
+
+    @app.get("/", include_in_schema=False)
+    def chat():
+        return FileResponse(
+            web / "index.html",
+            headers={
+                "Cache-Control": "no-store",
+                "Referrer-Policy": "no-referrer",
+                "Content-Security-Policy": (
+                    "default-src 'self'; object-src 'none'; frame-ancestors 'none'; "
+                    "base-uri 'none'; form-action 'self'; connect-src 'self'"
+                ),
+            },
+        )
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request, exc):

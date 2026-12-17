@@ -56,7 +56,7 @@ def main():
     account = call("GET", "/v1/account")
     status = call("GET", "/v1/services/upload/status")
     denied = call("GET", "/v1/tickets/T200", expected=404)
-    operator = call("GET", "/v1/tickets/T101", user="olga")
+    operator = call("GET", "/v1/tickets/T101", user="olga", expected=404)
     proposal = call(
         "POST",
         "/v1/ticket-proposals",
@@ -79,7 +79,7 @@ def main():
         "account": account,
         "status": status,
         "denied": denied,
-        "operator_ticket": operator["ticket_id"],
+        "operator_denied": operator,
         "proposal": proposal,
         "ticket": created,
         "same_result_on_both_retries": True,

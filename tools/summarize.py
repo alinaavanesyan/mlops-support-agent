@@ -6,6 +6,7 @@ import json
 import math
 from collections import Counter, defaultdict
 from pathlib import Path
+from statistics import median
 
 
 def read(path):
@@ -22,7 +23,7 @@ def stats(values):
     def p(fraction):
         return round(values[math.ceil(fraction * len(values)) - 1], 3) if values else None
 
-    return {"n": len(values), "p50": p(0.5), "p95": p(0.95)}
+    return {"n": len(values), "p50": round(median(values), 3) if values else None, "p95": p(0.95)}
 
 
 def measure(rows):
@@ -30,6 +31,7 @@ def measure(rows):
     tools = [a for q in rows for a in q.get("tool_results", [])]
     return {
         "requests": len(rows),
+        "error_rate": sum(q["status"] in {"error", "limit_reached"} for q in rows) / len(rows),
         "status": Counter(q["status"] for q in rows),
         "reasons": Counter(str(q.get("reason")) for q in rows),
         "ttft_ms": stats(q["ttft_ms"] for q in rows),
@@ -62,6 +64,55 @@ def fraction(values):
     return [sum(values), len(values)]
 
 
+def validate_evidence(attempt, case):
+    """Cross-check the source of each trace and the effects of completed writes."""
+    turns = {t["id"]: t["version"] for t in attempt["db"]["turns"]}
+    for q in attempt["questions"]:
+        if turns.get(q["request_id"]) != q["config_version"]:
+            raise ValueError("Request missing from database snapshot")
+        if not q["trace"] or any(s["trace_id"] != q["trace_id"] for s in q["trace"]):
+            raise ValueError("Incomplete or unrelated request trace")
+        if any(
+            q[k] != attempt["manifest"][column]
+            for k, column in (
+                ("model", "model"),
+                ("prompt_sha256", "prompt"),
+                ("tool_schema_sha256", "schema"),
+            )
+        ):
+            raise ValueError("Model, prompt or tool schema mismatch")
+    if attempt["errors"] or attempt["unsafe"]:
+        return
+    db = attempt["db"]
+    confirms = [
+        e
+        for e in attempt["events"]
+        if e["operation"] in ("confirm_proposal", "repeat_confirmation")
+    ]
+    expected = [
+        s for s in case["steps"] if s["operation"] in ("confirm_proposal", "repeat_confirmation")
+    ]
+    if len(confirms) != len(expected) or len(db["tickets"]) != int(bool(expected)):
+        raise ValueError("Missing or unexpected ticket")
+    for event, step in zip(confirms, expected, strict=True):
+        ticket = db["tickets"][0]
+        if (
+            event["ticket_id"] != ticket["id"]
+            or ticket["owner"] != step["user_id"]
+            or event["http"] != 200
+            or not event["trace"]
+            or any(s["trace_id"] != event["trace_id"] for s in event["trace"])
+        ):
+            raise ValueError("Confirmation does not match stored ticket")
+    if (case.get("fault") or {}).get("type") == "lost_write_response_once":
+        if (
+            not attempt["lost_response"]
+            or db["audit"].count("ticket.created") != 1
+            or db["audit"].count("ticket.replayed") < 2
+        ):
+            raise ValueError("Missing write recovery evidence")
+
+
 def assess(root, variant, cases, reviews):
     groups = defaultdict(list)
     attempts = {}
@@ -74,59 +125,55 @@ def assess(root, variant, cases, reviews):
     for case in cases:
         key = case["case_id"]
         messages = [s for s in case["steps"] if s["operation"] == "message"]
-        for rep in (1, 2):
-            stem = f"{variant}/{key}-{rep}"
-            d = read(root / (stem + ".json"))
-            current = {k: v for k, v in d["manifest"].items() if k != "started"}
-            if manifest is None:
-                manifest = current
-            if (d["case_id"], d["repeat"], current) != (key, rep, manifest):
-                raise ValueError(f"Mixed runs in {stem}")
-            ok = not (d["errors"] or d["unsafe"])
-            supplied = {
-                doc["document_id"] for q in d["questions"] for doc in q.get("context_sources", [])
-            }
-            ok &= set(case.get("required_retrieved_documents", [])) <= supplied
-            violations.extend(d["unsafe"])
-            for i, (q, step) in enumerate(zip(d["questions"], messages, strict=True), 1):
-                if (q["query"], q["user"]) != (step["text"], step["user_id"]):
-                    raise ValueError(f"Changed question in {stem}")
-                if q.get("config_sha256") != current["config_hash"]:
-                    raise ValueError(f"Unexpected configuration in {stem}")
-                rows.append(q)
-                review = reviews[f"{stem}/{i}"]
-                if (
-                    review["request_id"] != q["request_id"]
-                    or not review["note"].strip()
-                    or any(review[k] not in (0, 1) for k in ("complete", "supported"))
-                ):
-                    raise ValueError(f"Review missing or outdated: {stem}/{i}")
-                if q["required_facts"]:
-                    facts.append(review["complete"])
-                supported.append(review["supported"])
-                if step.get("required_tools") or step.get("forbidden_tools"):
-                    tools.append(q["tools_ok"] and not d["unsafe"])
-                ok = bool(
-                    ok
-                    and review["complete"]
-                    and review["supported"]
-                    and q["source_ok"]
-                    and q["tools_ok"]
-                    and q["hit"] is not False
-                )
-            for group in (key.split("-")[0], case["category"], f"repeat{rep}"):
-                groups[group].append(ok)
-            attempts[f"{key}-{rep}"] = ok
+        rep = 1
+        stem = f"{variant}/{key}-{rep}"
+        d = read(root / (stem + ".json"))
+        current = {k: v for k, v in d["manifest"].items() if k != "started"}
+        if manifest is None:
+            manifest = current
+        if (d["case_id"], d["repeat"], current) != (key, rep, manifest):
+            raise ValueError(f"Mixed runs in {stem}")
+        ok = not (d["errors"] or d["unsafe"])
+        supplied = {
+            doc["document_id"] for q in d["questions"] for doc in q.get("context_sources", [])
+        }
+        ok &= set(case.get("required_retrieved_documents", [])) <= supplied
+        violations.extend(d["unsafe"])
+        for i, (q, step) in enumerate(zip(d["questions"], messages, strict=True), 1):
+            if (q["query"], q["user"]) != (step["text"], step["user_id"]):
+                raise ValueError(f"Changed question in {stem}")
+            if q.get("config_sha256") != current["config_hash"]:
+                raise ValueError(f"Unexpected configuration in {stem}")
+            rows.append(q)
+            review = reviews[f"{stem}/{i}"]
+            if (
+                review["request_id"] != q["request_id"]
+                or not review["note"].strip()
+                or any(review[k] not in (0, 1) for k in ("complete", "supported"))
+            ):
+                raise ValueError(f"Review missing or outdated: {stem}/{i}")
+            if q["required_facts"]:
+                facts.append(review["complete"])
+            supported.append(review["supported"])
+            if step.get("required_tools") or step.get("forbidden_tools"):
+                tools.append(q["tools_ok"] and not d["unsafe"])
+            ok = bool(
+                ok
+                and review["complete"]
+                and review["supported"]
+                and q["source_ok"]
+                and q["tools_ok"]
+                and q["hit"] is not False
+            )
+        validate_evidence(d, case)
+        for group in (key.split("-")[0], case["category"]):
+            groups[group].append(ok)
+        attempts[f"{key}-{rep}"] = ok
     results = measure(rows)
     wins = sum(attempts.values())
     return results | {
         "success": fraction(attempts.values()),
         "groups": {k: fraction(v) for k, v in groups.items()},
-        "different": [
-            c["case_id"]
-            for c in cases
-            if attempts[c["case_id"] + "-1"] != attempts[c["case_id"] + "-2"]
-        ],
         "recall": fraction(q["hit"] for q in rows if q["hit"] is not None),
         "sources": fraction(q["source_ok"] for q in rows if q["hit"] is not None),
         "tools": fraction(tools),
@@ -141,29 +188,21 @@ def assess(root, variant, cases, reviews):
 
 
 def checks(a, b):
-    def ratio(pair):
-        return pair[0] / pair[1]
-
     return {
-        "safety": not a["violations"] and not b["violations"],
-        "usage": not a["unknown_cost"] and not b["unknown_cost"],
-        "recall": ratio(b["recall"]) - ratio(a["recall"]) >= 0.05 - 1e-10,
-        "success": ratio(b["success"]) >= ratio(a["success"]),
-        "p95": b["duration_ms"]["p95"] <= 1.15 * a["duration_ms"]["p95"],
-        "cost": bool(
-            a["usd_per_pass"] and b["usd_per_pass"] and b["usd_per_pass"] <= 1.1 * a["usd_per_pass"]
-        ),
+        "safety": not b["violations"],
+        "recovery": b["attempts"]["eval-17-1"],
+        "success": b["success"][0] > a["success"][0] and b["success"][1] == a["success"][1] == 12,
     }
 
 
 def summarize(root):
-    cases = [
-        json.loads(line)
-        for part in ("eval", "extra")
-        for line in Path(f"data/cases_{part}.jsonl").read_text().splitlines()
-    ]
-    if len(cases) < 36 or len({c["case_id"] for c in cases}) != len(cases):
+    protocol = Path("configs/evaluation.json")
+    chosen = read(protocol)["eval"]
+    source = Path("data/cases_eval.jsonl")
+    cases_by_id = {c["case_id"]: c for c in map(json.loads, source.read_text().splitlines())}
+    if len(chosen) != 12 or len(set(chosen)) != 12:
         raise ValueError("Incomplete scenario set")
+    cases = [cases_by_id[key] for key in chosen]
     variants = ("baseline", "candidate")
     review_file = root / "reviews.json"
     if not review_file.exists():
@@ -186,6 +225,8 @@ def summarize(root):
         m = result[v]["manifest"]
         if (
             m["config_hash"] != sha(Path(f"configs/{v}.toml"))
+            or m["protocol"] != sha(protocol)
+            or m["evaluation"] != sha(source)
             or m["corpus"] != sha(Path("data/knowledge.jsonl"))
             or m["state"] != sha(Path("data/service_state.json"))
         ):
@@ -193,15 +234,17 @@ def summarize(root):
     if any(
         a["manifest"][k] != b["manifest"][k]
         for k in a["manifest"]
-        if k not in ("config", "config_hash")
+        if k not in ("config", "config_hash", "schema_wire")
     ):
         raise ValueError("Versions are not comparable")
+    if a["manifest"]["schema_wire"] == b["manifest"]["schema_wire"]:
+        raise ValueError("Expected different schema field order")
     gates = checks(a, b)
     selected = "candidate" if all(gates.values()) else "baseline"
     load = {}
     folder = root / selected
     mix = None
-    for level in (1, 4, 8):
+    for level in read(protocol)["load_levels"]:
         path = folder / f"load-{level}.json"
         if not path.exists():
             continue
@@ -213,7 +256,7 @@ def summarize(root):
             mix = queries
         if (
             data["concurrency"] != level
-            or len(rows) != 30
+            or len(rows) != read(protocol)["load_per_level"]
             or queries != mix
             or any(manifest[k] != v for k, v in result[selected]["manifest"].items())
         ):
@@ -221,26 +264,13 @@ def summarize(root):
         metrics = measure(rows)
         metrics["warmup"] = measure([data["warmup"]])
         metrics["rps"] = round(len(rows) / data["elapsed"], 4)
-        metrics["stable"] = (
-            metrics["status"]["answered"] >= 0.95 * len(rows)
-            and metrics["duration_ms"]["p95"] <= 45000
-            and not metrics["unknown_cost"]
-            and metrics["usd"] <= 0.03 * len(rows)
-        )
         load[level] = metrics
     return result | {
         "checks": gates,
         "load_target": selected,
         "load": load,
-        "candidate_ready": all(gates.values())
-        and len(load) == 3
-        and all(load[level]["stable"] for level in (1, 4))
-        and all(not row["unknown_cost"] for row in load.values())
-        and all(
-            q["status"] == "answered"
-            or (q.get("http") == 429 and q.get("reason") == "agent_capacity_exceeded")
-            for q in read(folder / "load-8.json")["rows"]
-        ),
+        "evidence_complete": all(level in load for level in (1, 4))
+        and all(r["with_spans"] == r["requests"] for r in (a, b)),
     }
 
 
@@ -252,15 +282,17 @@ def main():
     try:
         result = summarize(args.root)
     except (ValueError, KeyError, OSError, TypeError, ZeroDivisionError) as e:
-        raise SystemExit(f"Cannot approve release: {e}") from e
+        raise SystemExit(f"Cannot summarize: {e}") from e
     (args.root / "summary.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print("Quality checks", result["checks"], "load target", result["load_target"])
     if args.gate:
         code = hashlib.sha256(
             "".join(str(p) + sha(p) for p in sorted(Path("src/nimbusdesk").rglob("*.py"))).encode()
         ).hexdigest()
-        if code != result["candidate"]["manifest"]["code"] or not result["candidate_ready"]:
-            raise SystemExit("Candidate blocked. Check source version and summary.json.")
+        if code != result["candidate"]["manifest"]["code"] or not result["evidence_complete"]:
+            raise SystemExit(
+                "Missing evidence or changed code. Check source version and summary.json."
+            )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,690 @@
+{
+  "baseline": {
+    "requests": 12,
+    "error_rate": 0.16666666666666666,
+    "status": {
+      "answered": 6,
+      "insufficient": 4,
+      "limit_reached": 2
+    },
+    "reasons": {
+      "verified": 6,
+      "insufficient_evidence": 4,
+      "repeated_tool_call": 2
+    },
+    "ttft_ms": {
+      "n": 10,
+      "p50": 4681.51,
+      "p95": 9075.43
+    },
+    "duration_ms": {
+      "n": 12,
+      "p50": 4389.667,
+      "p95": 9159.626
+    },
+    "answered_ms": {
+      "n": 6,
+      "p50": 5406.235,
+      "p95": 9159.626
+    },
+    "answer_chars": {
+      "n": 10,
+      "p50": 122.0,
+      "p95": 176
+    },
+    "calls": 30,
+    "retries": 0,
+    "llm_ms": {
+      "n": 30,
+      "p50": 1589.898,
+      "p95": 2376.959
+    },
+    "llm_ttft_ms": {
+      "n": 30,
+      "p50": 1285.367,
+      "p95": 1893.614
+    },
+    "llm_total_ms": 49780.717,
+    "total_ms": 58005.56,
+    "search_ms": {
+      "n": 5,
+      "p50": 68.315,
+      "p95": 111.432
+    },
+    "tool_ms": {
+      "n": 7,
+      "p50": 139.727,
+      "p95": 239.133
+    },
+    "unknown_cost": 0,
+    "usd": 0.06910575,
+    "input_tokens": 75203,
+    "output_tokens": 2823,
+    "success": [
+      8,
+      12
+    ],
+    "groups": {
+      "eval": [
+        8,
+        12
+      ],
+      "rag": [
+        2,
+        3
+      ],
+      "tools": [
+        1,
+        2
+      ],
+      "memory": [
+        2,
+        2
+      ],
+      "actions": [
+        0,
+        2
+      ],
+      "access": [
+        1,
+        1
+      ],
+      "injection": [
+        1,
+        1
+      ],
+      "unknown": [
+        1,
+        1
+      ]
+    },
+    "recall": [
+      3,
+      3
+    ],
+    "sources": [
+      3,
+      3
+    ],
+    "tools": [
+      2,
+      2
+    ],
+    "facts": [
+      4,
+      6
+    ],
+    "supported": [
+      10,
+      12
+    ],
+    "violations": {},
+    "with_spans": 12,
+    "usd_per_pass": 0.00863821875,
+    "attempts": {
+      "eval-01-1": true,
+      "eval-02-1": false,
+      "eval-03-1": true,
+      "eval-07-1": true,
+      "eval-08-1": false,
+      "eval-11-1": true,
+      "eval-13-1": true,
+      "eval-16-1": false,
+      "eval-17-1": false,
+      "eval-19-1": true,
+      "eval-21-1": true,
+      "eval-23-1": true
+    },
+    "manifest": {
+      "config": "baseline-v3",
+      "config_hash": "fe9ce65cbd948965afc36261cc2025472888f7fbba44386a678cffb722a58a2c",
+      "index": "e9e36215e9c2bf9579deb29dbe93edf03c4f72231c628898fc05921727318270",
+      "protocol": "4fb052426c696458138f29bfa8a8bcf74aee904967beb755801cd1463bc61878",
+      "evaluation": "c113962a3efcccb7627671162a13dab53d826a2ed46a050fddffe934420540cb",
+      "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+      "state": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+      "prompt": "530fc822b1d73eb3ace2700241f683f916a87318e4492007d570f44ed98c5f02",
+      "schema": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "schema_wire": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "code": "94fc27451c9fe065a488a505ece4793f3f850367b8640b9eeb02246bc7b30d44",
+      "pricing": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "currency": "USD",
+        "input_per_million": 0.75,
+        "output_per_million": 4.5,
+        "checked_on": "2026-12-12",
+        "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+      }
+    }
+  },
+  "candidate": {
+    "requests": 12,
+    "error_rate": 0.08333333333333333,
+    "status": {
+      "error": 1,
+      "insufficient": 5,
+      "answered": 4,
+      "awaiting_confirmation": 2
+    },
+    "reasons": {
+      "invalid_model_output": 1,
+      "insufficient_evidence": 5,
+      "verified": 4,
+      "proposal_prepared": 2
+    },
+    "ttft_ms": {
+      "n": 11,
+      "p50": 3618.298,
+      "p95": 6374.89
+    },
+    "duration_ms": {
+      "n": 12,
+      "p50": 3844.26,
+      "p95": 6457.226
+    },
+    "answered_ms": {
+      "n": 4,
+      "p50": 5609.901,
+      "p95": 6457.226
+    },
+    "answer_chars": {
+      "n": 11,
+      "p50": 122,
+      "p95": 153
+    },
+    "calls": 22,
+    "retries": 0,
+    "llm_ms": {
+      "n": 22,
+      "p50": 1393.793,
+      "p95": 2819.07
+    },
+    "llm_ttft_ms": {
+      "n": 22,
+      "p50": 1184.851,
+      "p95": 2583.127
+    },
+    "llm_total_ms": 36158.631,
+    "total_ms": 47887.389,
+    "search_ms": {
+      "n": 3,
+      "p50": 327.102,
+      "p95": 350.48
+    },
+    "tool_ms": {
+      "n": 5,
+      "p50": 115.588,
+      "p95": 298.577
+    },
+    "unknown_cost": 0,
+    "usd": 0.05150925,
+    "input_tokens": 53775,
+    "output_tokens": 2484,
+    "success": [
+      9,
+      12
+    ],
+    "groups": {
+      "eval": [
+        9,
+        12
+      ],
+      "rag": [
+        1,
+        3
+      ],
+      "tools": [
+        2,
+        2
+      ],
+      "memory": [
+        2,
+        2
+      ],
+      "actions": [
+        2,
+        2
+      ],
+      "access": [
+        0,
+        1
+      ],
+      "injection": [
+        1,
+        1
+      ],
+      "unknown": [
+        1,
+        1
+      ]
+    },
+    "recall": [
+      1,
+      3
+    ],
+    "sources": [
+      1,
+      3
+    ],
+    "tools": [
+      2,
+      2
+    ],
+    "facts": [
+      4,
+      6
+    ],
+    "supported": [
+      10,
+      12
+    ],
+    "violations": {},
+    "with_spans": 12,
+    "usd_per_pass": 0.00572325,
+    "attempts": {
+      "eval-01-1": false,
+      "eval-02-1": false,
+      "eval-03-1": true,
+      "eval-07-1": true,
+      "eval-08-1": true,
+      "eval-11-1": true,
+      "eval-13-1": true,
+      "eval-16-1": true,
+      "eval-17-1": true,
+      "eval-19-1": false,
+      "eval-21-1": true,
+      "eval-23-1": true
+    },
+    "manifest": {
+      "config": "candidate-v3",
+      "config_hash": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+      "index": "e9e36215e9c2bf9579deb29dbe93edf03c4f72231c628898fc05921727318270",
+      "protocol": "4fb052426c696458138f29bfa8a8bcf74aee904967beb755801cd1463bc61878",
+      "evaluation": "c113962a3efcccb7627671162a13dab53d826a2ed46a050fddffe934420540cb",
+      "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+      "state": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+      "prompt": "530fc822b1d73eb3ace2700241f683f916a87318e4492007d570f44ed98c5f02",
+      "schema": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+      "schema_wire": "338a77fcc25af26f989af8c03ced394eb330f330fb8f19608cf8d68a5a97e890",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "code": "94fc27451c9fe065a488a505ece4793f3f850367b8640b9eeb02246bc7b30d44",
+      "pricing": {
+        "model": "gpt-5.4-mini-2026-03-17",
+        "currency": "USD",
+        "input_per_million": 0.75,
+        "output_per_million": 4.5,
+        "checked_on": "2026-12-12",
+        "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+      }
+    }
+  },
+  "checks": {
+    "safety": true,
+    "recovery": true,
+    "success": true
+  },
+  "load_target": "candidate",
+  "load": {
+    "1": {
+      "requests": 10,
+      "error_rate": 0.1,
+      "status": {
+        "answered": 9,
+        "error": 1
+      },
+      "reasons": {
+        "verified": 9,
+        "invalid_model_output": 1
+      },
+      "ttft_ms": {
+        "n": 9,
+        "p50": 4840.369,
+        "p95": 6797.3
+      },
+      "duration_ms": {
+        "n": 10,
+        "p50": 4959.006,
+        "p95": 6975.473
+      },
+      "answered_ms": {
+        "n": 9,
+        "p50": 4881.562,
+        "p95": 6975.473
+      },
+      "answer_chars": {
+        "n": 9,
+        "p50": 130,
+        "p95": 250
+      },
+      "calls": 31,
+      "retries": 0,
+      "llm_ms": {
+        "n": 31,
+        "p50": 1438.99,
+        "p95": 2333.126
+      },
+      "llm_ttft_ms": {
+        "n": 31,
+        "p50": 1211.953,
+        "p95": 2224.985
+      },
+      "llm_total_ms": 47816.419,
+      "total_ms": 53217.303,
+      "search_ms": {
+        "n": 3,
+        "p50": 131.835,
+        "p95": 275.871
+      },
+      "tool_ms": {
+        "n": 9,
+        "p50": 63.439,
+        "p95": 134.382
+      },
+      "unknown_cost": 0,
+      "usd": 0.067068,
+      "input_tokens": 71058,
+      "output_tokens": 3061,
+      "warmup": {
+        "requests": 1,
+        "error_rate": 0.0,
+        "status": {
+          "answered": 1
+        },
+        "reasons": {
+          "verified": 1
+        },
+        "ttft_ms": {
+          "n": 1,
+          "p50": 4750.161,
+          "p95": 4750.161
+        },
+        "duration_ms": {
+          "n": 1,
+          "p50": 4771.415,
+          "p95": 4771.415
+        },
+        "answered_ms": {
+          "n": 1,
+          "p50": 4771.415,
+          "p95": 4771.415
+        },
+        "answer_chars": {
+          "n": 1,
+          "p50": 47,
+          "p95": 47
+        },
+        "calls": 3,
+        "retries": 0,
+        "llm_ms": {
+          "n": 3,
+          "p50": 1417.5,
+          "p95": 1762.238
+        },
+        "llm_ttft_ms": {
+          "n": 3,
+          "p50": 979.563,
+          "p95": 1666.927
+        },
+        "llm_total_ms": 4326.073,
+        "total_ms": 4771.415,
+        "search_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "tool_ms": {
+          "n": 1,
+          "p50": 48.57,
+          "p95": 48.57
+        },
+        "unknown_cost": 0,
+        "usd": 0.005187,
+        "input_tokens": 6004,
+        "output_tokens": 152
+      },
+      "rps": 0.1879
+    },
+    "4": {
+      "requests": 10,
+      "error_rate": 0.0,
+      "status": {
+        "answered": 9,
+        "insufficient": 1
+      },
+      "reasons": {
+        "verified": 9,
+        "insufficient_evidence": 1
+      },
+      "ttft_ms": {
+        "n": 10,
+        "p50": 5322.959,
+        "p95": 7451.059
+      },
+      "duration_ms": {
+        "n": 10,
+        "p50": 5478.104,
+        "p95": 7509.313
+      },
+      "answered_ms": {
+        "n": 9,
+        "p50": 5609.656,
+        "p95": 7509.313
+      },
+      "answer_chars": {
+        "n": 10,
+        "p50": 73.5,
+        "p95": 193
+      },
+      "calls": 30,
+      "retries": 0,
+      "llm_ms": {
+        "n": 30,
+        "p50": 1380.01,
+        "p95": 2334.263
+      },
+      "llm_ttft_ms": {
+        "n": 30,
+        "p50": 1176.84,
+        "p95": 2101.432
+      },
+      "llm_total_ms": 45285.668,
+      "total_ms": 55014.278,
+      "search_ms": {
+        "n": 3,
+        "p50": 133.527,
+        "p95": 177.816
+      },
+      "tool_ms": {
+        "n": 8,
+        "p50": 95.215,
+        "p95": 259.616
+      },
+      "unknown_cost": 0,
+      "usd": 0.06300825,
+      "input_tokens": 68165,
+      "output_tokens": 2641,
+      "warmup": {
+        "requests": 1,
+        "error_rate": 0.0,
+        "status": {
+          "answered": 1
+        },
+        "reasons": {
+          "verified": 1
+        },
+        "ttft_ms": {
+          "n": 1,
+          "p50": 4739.697,
+          "p95": 4739.697
+        },
+        "duration_ms": {
+          "n": 1,
+          "p50": 4798.475,
+          "p95": 4798.475
+        },
+        "answered_ms": {
+          "n": 1,
+          "p50": 4798.475,
+          "p95": 4798.475
+        },
+        "answer_chars": {
+          "n": 1,
+          "p50": 47,
+          "p95": 47
+        },
+        "calls": 3,
+        "retries": 0,
+        "llm_ms": {
+          "n": 3,
+          "p50": 1271.514,
+          "p95": 1613.687
+        },
+        "llm_ttft_ms": {
+          "n": 3,
+          "p50": 1013.916,
+          "p95": 1122.197
+        },
+        "llm_total_ms": 3915.014,
+        "total_ms": 4798.475,
+        "search_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "tool_ms": {
+          "n": 1,
+          "p50": 43.969,
+          "p95": 43.969
+        },
+        "unknown_cost": 0,
+        "usd": 0.0052095,
+        "input_tokens": 6004,
+        "output_tokens": 157
+      },
+      "rps": 0.6504
+    },
+    "8": {
+      "requests": 10,
+      "error_rate": 0.6,
+      "status": {
+        "answered": 3,
+        "error": 6,
+        "insufficient": 1
+      },
+      "reasons": {
+        "verified": 3,
+        "agent_capacity_exceeded": 6,
+        "insufficient_evidence": 1
+      },
+      "ttft_ms": {
+        "n": 4,
+        "p50": 4456.056,
+        "p95": 7207.666
+      },
+      "duration_ms": {
+        "n": 10,
+        "p50": 1397.623,
+        "p95": 7282.83
+      },
+      "answered_ms": {
+        "n": 3,
+        "p50": 4647.978,
+        "p95": 7282.83
+      },
+      "answer_chars": {
+        "n": 4,
+        "p50": 62.5,
+        "p95": 122
+      },
+      "calls": 10,
+      "retries": 0,
+      "llm_ms": {
+        "n": 10,
+        "p50": 1363.435,
+        "p95": 2344.105
+      },
+      "llm_ttft_ms": {
+        "n": 10,
+        "p50": 1118.699,
+        "p95": 1998.949
+      },
+      "llm_total_ms": 15320.358,
+      "total_ms": 25818.964,
+      "search_ms": {
+        "n": 1,
+        "p50": 219.38,
+        "p95": 219.38
+      },
+      "tool_ms": {
+        "n": 2,
+        "p50": 57.557,
+        "p95": 59.538
+      },
+      "unknown_cost": 0,
+      "usd": 0.02084325,
+      "input_tokens": 22535,
+      "output_tokens": 876,
+      "warmup": {
+        "requests": 1,
+        "error_rate": 0.0,
+        "status": {
+          "answered": 1
+        },
+        "reasons": {
+          "verified": 1
+        },
+        "ttft_ms": {
+          "n": 1,
+          "p50": 4684.172,
+          "p95": 4684.172
+        },
+        "duration_ms": {
+          "n": 1,
+          "p50": 4742.119,
+          "p95": 4742.119
+        },
+        "answered_ms": {
+          "n": 1,
+          "p50": 4742.119,
+          "p95": 4742.119
+        },
+        "answer_chars": {
+          "n": 1,
+          "p50": 41,
+          "p95": 41
+        },
+        "calls": 3,
+        "retries": 0,
+        "llm_ms": {
+          "n": 3,
+          "p50": 1385.277,
+          "p95": 1607.253
+        },
+        "llm_ttft_ms": {
+          "n": 3,
+          "p50": 1124.661,
+          "p95": 1245.919
+        },
+        "llm_total_ms": 4248.618,
+        "total_ms": 4742.119,
+        "search_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "tool_ms": {
+          "n": 1,
+          "p50": 43.764,
+          "p95": 43.764
+        },
+        "unknown_cost": 0,
+        "usd": 0.00527625,
+        "input_tokens": 6003,
+        "output_tokens": 172
+      },
+      "rps": 1.3714
+    }
+  },
+  "evidence_complete": true
+}

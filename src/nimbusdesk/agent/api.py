@@ -1,4 +1,5 @@
 import asyncio
+import os
 import re
 from time import monotonic
 from typing import Annotated
@@ -7,10 +8,10 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
 
 from nimbusdesk.agent import history, memory
-from nimbusdesk.agent.contracts import Message, SearchArgs
+from nimbusdesk.agent.contracts import Message, SearchArgs, TicketId
 from nimbusdesk.agent.domain import DomainClient, ToolError
 from nimbusdesk.agent.stream import Events
-from nimbusdesk.domain.schemas import Confirmation, ProposalView, UpdateProposal
+from nimbusdesk.domain.schemas import Confirmation, ProposalView, TicketList, UpdateProposal
 from nimbusdesk.identity import Principal
 from nimbusdesk.rag.api import authenticate
 from nimbusdesk.rag.embeddings import InputTooLong
@@ -153,6 +154,7 @@ async def message(body: Message, request: Request, principal: User):
                 domain = domain_client(request, principal)
                 result = await state.agent.run(body, principal, domain, retrieve, dialog, emit)
                 result.update(
+                    trace_id=request.state.trace_id,
                     conversation_id=cid,
                     request_id=request_id,
                     config_version=state.config["version"],
@@ -228,6 +230,29 @@ async def control(request, principal, operation):
                 await domain.close()
         finally:
             state.agent.slots.release()
+
+
+@router.get("/profile")
+def profile(principal: User):
+    return {**principal.model_dump(), "jaeger_port": int(os.environ.get("JAEGER_PORT", "16686"))}
+
+
+@router.get("/tickets")
+async def list_tickets(request: Request, principal: User):
+    return await control(
+        request,
+        principal,
+        lambda domain, deadline: domain.request("GET", "/v1/me/tickets", TicketList, deadline),
+    )
+
+
+@router.get("/tickets/{ticket_id}")
+async def get_ticket(ticket_id: TicketId, request: Request, principal: User):
+    return await control(
+        request,
+        principal,
+        lambda domain, deadline: domain.read("get_ticket", {"ticket_id": ticket_id}, deadline),
+    )
 
 
 @router.get("/proposals/{proposal_id}")

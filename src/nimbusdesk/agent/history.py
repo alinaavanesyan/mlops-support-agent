@@ -140,12 +140,14 @@ def conversations(state, user):
         return [
             {
                 "conversation_id": row.id,
+                "title": question[:100] if question else "",
                 "created_at": row.created_at,
                 "updated_at": row.updated_at,
                 "requests": row.sequence,
             }
-            for row in db.scalars(
-                select(Conversation)
+            for row, question in db.execute(
+                select(Conversation, Turn.question)
+                .outerjoin(Turn, (Turn.conversation_id == Conversation.id) & (Turn.sequence == 1))
                 .where(owned(Conversation, user))
                 .order_by(Conversation.updated_at.desc())
             )
@@ -178,6 +180,27 @@ def history(state, user, cid):
             messages.append(
                 {"request_id": turn.request_id, "role": "user", "content": turn.question}
             )
+            # Never include raw observations, tool arguments or a stale proposal snapshot.
+            if turn.state == "completed" and turn.replay:
+                requests[-1]["details"] = {
+                    k: turn.replay[k]
+                    for k in (
+                        "model",
+                        "trace_id",
+                        "usage",
+                        "citations",
+                        "prompt_version",
+                        "memory_count",
+                        "history_turns",
+                        "steps",
+                        "status",
+                    )
+                    if k in turn.replay
+                }
+                requests[-1]["details"]["tool_results"] = [
+                    {k: t[k] for k in ("name", "ok", "duration_ms") if k in t}
+                    for t in turn.replay.get("tool_results", [])
+                ]
             if turn.state == "completed":
                 messages.append(
                     {"request_id": turn.request_id, "role": "assistant", "content": turn.answer}

@@ -1,0 +1,23 @@
+{
+  "config": "candidate-v3",
+  "config_hash": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+  "index": "e9e36215e9c2bf9579deb29dbe93edf03c4f72231c628898fc05921727318270",
+  "protocol": "4fb052426c696458138f29bfa8a8bcf74aee904967beb755801cd1463bc61878",
+  "evaluation": "c113962a3efcccb7627671162a13dab53d826a2ed46a050fddffe934420540cb",
+  "corpus": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+  "state": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+  "prompt": "530fc822b1d73eb3ace2700241f683f916a87318e4492007d570f44ed98c5f02",
+  "schema": "d0c8f7a99c9ed1a1be8575211ff968dd5e658c1972499296fc04a70d3cec598a",
+  "schema_wire": "338a77fcc25af26f989af8c03ced394eb330f330fb8f19608cf8d68a5a97e890",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "code": "94fc27451c9fe065a488a505ece4793f3f850367b8640b9eeb02246bc7b30d44",
+  "pricing": {
+    "model": "gpt-5.4-mini-2026-03-17",
+    "currency": "USD",
+    "input_per_million": 0.75,
+    "output_per_million": 4.5,
+    "checked_on": "2026-12-12",
+    "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+  },
+  "started": 1797522174.690791
+}

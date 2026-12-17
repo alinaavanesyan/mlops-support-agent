@@ -17,6 +17,13 @@ from nimbusdesk.rag.corpus import canonical
 from nimbusdesk.settings import Settings
 
 
+def provider_schema(schema, config):
+    # Canonical sorting moves arguments ahead of name in every action.
+    # Preserve the declared order for the treatment, independent of hash canonicalization.
+    raw = schema.model_json_schema()
+    return json.loads(canonical(raw)) if config.get("sort_schema_keys", False) else raw
+
+
 class ProviderError(Exception):
     def __init__(self, code: str, status: int = 503):
         super().__init__(code)
@@ -202,7 +209,7 @@ class ChatClient:
             payload["response_format"]["json_schema"] = {
                 "name": schema.__name__.lower(),
                 "strict": True,
-                "schema": schema.model_json_schema(),
+                "schema": provider_schema(schema, self.config),
             }
         else:
             # Compatible servers without strict structured outputs still receive a schema;
@@ -214,7 +221,7 @@ class ChatClient:
                     "content": "JSON schema: " + canonical(schema.model_json_schema()),
                 },
             ]
-        wire = canonical(payload).encode()
+        wire = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()
         if len(wire) > self.config["max_input_bytes"]:
             raise ProviderError("llm_input_budget_exceeded", 413)
         if self.observe_input:

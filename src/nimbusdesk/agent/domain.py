@@ -7,7 +7,14 @@ from opentelemetry import propagate
 from pydantic import ValidationError
 
 from nimbusdesk.answers.client import retry_delay
-from nimbusdesk.domain.schemas import AccountView, ProposalView, StatusView, TicketView
+from nimbusdesk.domain.schemas import (
+    AccountView,
+    ProposalView,
+    StatusView,
+    TicketList,
+    TicketSummary,
+    TicketView,
+)
 
 
 class ToolError(Exception):
@@ -106,11 +113,14 @@ class DomainClient:
         raise ToolError("domain_unavailable")
 
     def validate_scope(self, result):
-        if isinstance(result, (AccountView, TicketView)):
+        if isinstance(result, TicketList):
+            for ticket in result.tickets:
+                self.validate_scope(ticket)
+        if isinstance(result, (AccountView, TicketView, TicketSummary)):
             if result.tenant_id != self.principal.tenant_id:
                 raise ToolError("domain_scope_mismatch", 502)
-        if isinstance(result, TicketView) and (
-            self.principal.role != "operator" and result.user_id != self.principal.user_id
+        if isinstance(result, (TicketView, TicketSummary)) and (
+            result.user_id != self.principal.user_id
         ):
             raise ToolError("domain_scope_mismatch", 502)
 

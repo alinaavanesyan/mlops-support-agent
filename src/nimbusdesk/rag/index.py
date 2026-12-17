@@ -34,6 +34,7 @@ def pipeline(config: dict) -> dict:
                 "chunk_overlap",
             )
         },
+        "visibility": "public-current",
         "algorithm": "unicode-window-v1/e5-quantized-masked-mean-l2-v1/title-newline-text",
     }
 
@@ -42,15 +43,16 @@ def publish(engine, documents: list[Document], embedder: Embedder, config: dict)
     validate_corpus(documents)
     documents = sorted(documents, key=lambda doc: (doc.document_id, doc.version))
     signature = pipeline(config)
-    manifest = [doc.model_dump() for doc in documents]
-    index_id = digest([manifest, signature])
+    eligible = [d for d in documents if d.scope == "public" and d.status == "current"]
+    manifest = [doc.model_dump() for doc in eligible]
+    index_id = digest([manifest, signature, digest([d.model_dump() for d in documents])])
     with Session(engine) as db:
         if db.get(Head, 1) and db.get(Head, 1).index_id == index_id:
             return {"index_id": index_id, "changed": False}
 
     # Expensive computation precedes publication; failures cannot change the active index.
     rows, passages = [], []
-    for doc in documents:
+    for doc in eligible:
         for fragment in chunks(doc, config["chunk_chars"], config["chunk_overlap"]):
             rows.append(
                 Chunk(
@@ -60,7 +62,7 @@ def publish(engine, documents: list[Document], embedder: Embedder, config: dict)
                 )
             )
             passages.append(doc.title + "\n" + fragment["text"])
-    encoded = vectors(embedder.embed(passages), len(rows), config["dimensions"])
+    encoded = vectors(embedder.embed(passages), len(rows), config["dimensions"]) if rows else []
     for row, vector in zip(rows, encoded, strict=True):
         row.embedding = vector.tolist()
 
@@ -107,7 +109,7 @@ def publish(engine, documents: list[Document], embedder: Embedder, config: dict)
             db.add_all(rows)
             db.flush()
         head.index_id = index_id
-    return {"index_id": index_id, "changed": True, "documents": len(documents), "chunks": len(rows)}
+    return {"index_id": index_id, "changed": True, "documents": len(eligible), "chunks": len(rows)}
 
 
 def main():

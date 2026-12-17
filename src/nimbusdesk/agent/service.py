@@ -158,43 +158,6 @@ class AgentService:
             }
 
         def messages(system, draft=None):
-            if draft is None:
-                history = [
-                    {"role": "system", "content": system},
-                    {
-                        "role": "user",
-                        "content": canonical(
-                            {
-                                "question": body.query,
-                                "trusted_context": principal.model_dump(),
-                                "owned_proposal": proposal,
-                                **context.inputs(),
-                            }
-                        ),
-                    },
-                ]
-                for observation in observations:
-                    history.append(
-                        {
-                            "role": "assistant",
-                            "content": canonical(
-                                {
-                                    "action": {
-                                        "name": observation["name"],
-                                        "arguments": observation["arguments"],
-                                    }
-                                }
-                            ),
-                        }
-                    )
-                    data = {"observation": observation}
-                    if observation["name"] == "search_knowledge" and observation["ok"]:
-                        ids = set(observation["result"]["context_chunk_ids"])
-                        data["documents"] = [
-                            source for source in sources if source["chunk_id"] in ids
-                        ]
-                    history.append({"role": "user", "content": canonical(data)})
-                return history
             data = {
                 "question": body.query,
                 "trusted_context": principal.model_dump(),
@@ -418,6 +381,8 @@ class AgentService:
                 span.set_attribute("agent.validation_error", str(error))
                 return finish("error", "invalid_model_output")
             except ProviderError as error:
+                if error.code == "answer_deadline_exceeded":
+                    return finish("error", "agent_deadline_exceeded")
                 limited = error.code in {"llm_call_budget_exceeded", "llm_input_budget_exceeded"}
                 return finish("limit_reached" if limited else "error", error.code)
             except ToolError as error:

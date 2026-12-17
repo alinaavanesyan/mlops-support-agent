@@ -274,7 +274,7 @@ def test_invalid_or_unknown_call_never_executes(domain, bad):
         ("alice", "T100", True),
         ("alice", "T101", False),
         ("alice", "T200", False),
-        ("olga", "T101", True),
+        ("olga", "T101", False),
         ("olga", "T200", False),
     ],
 )

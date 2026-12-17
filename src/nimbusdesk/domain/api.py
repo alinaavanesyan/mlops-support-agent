@@ -23,6 +23,8 @@ from nimbusdesk.domain.schemas import (
     ServiceId,
     StatusView,
     TicketContent,
+    TicketList,
+    TicketSummary,
     TicketView,
     UpdateProposal,
 )
@@ -170,14 +172,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise HTTPException(404, "service_status_not_found")
         return status
 
+    def visible_tickets(user):
+        query = select(TicketRow).where(TicketRow.tenant_id == user.tenant_id)
+        return query.where(TicketRow.user_id == user.user_id)
+
+    @app.get("/v1/me/tickets", response_model=TicketList, **api_options)
+    def list_tickets(db: DB, user: User):
+        query = visible_tickets(user).order_by(TicketRow.ticket_id.desc()).limit(20)
+        return TicketList(tickets=[TicketSummary.model_validate(t) for t in db.scalars(query)])
+
     @app.get("/v1/tickets/{ticket_id}", response_model=TicketView, **api_options)
     def get_ticket(ticket_id: str, db: DB, user: User):
-        query = select(TicketRow).where(
-            TicketRow.ticket_id == ticket_id, TicketRow.tenant_id == user.tenant_id
-        )
-        if user.role != "operator":
-            query = query.where(TicketRow.user_id == user.user_id)
-        ticket = db.scalar(query)
+        ticket = db.scalar(visible_tickets(user).where(TicketRow.ticket_id == ticket_id))
         if ticket is None:
             # Same result for missing and forbidden resources: no existence oracle.
             raise HTTPException(404, "ticket_not_found")

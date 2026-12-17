@@ -7,7 +7,8 @@ from pathlib import Path
 
 import httpx
 
-from nimbusdesk.bench.lab import DOCS, USERS, Lab
+from nimbusdesk.bench.lab import DOCS, STATE, USERS, Lab
+from nimbusdesk.domain.seed import seed
 from nimbusdesk.identity import Principal
 from nimbusdesk.rag.index import publish
 from nimbusdesk.rag.search import SearchRequest, search
@@ -58,6 +59,43 @@ def account_script():
     return httpx.MockTransport(respond)
 
 
+def reseed(lab):
+    headers = lab.headers("alice")
+    with httpx.Client(base_url=lab.settings.domain_url, headers=headers, trust_env=False) as api:
+        proposal = (
+            api.post(
+                "/v1/ticket-proposals",
+                json={
+                    "service_id": "upload",
+                    "priority": "P2",
+                    "subject": "Проверка сохранности",
+                    "description": "Повторная загрузка данных",
+                },
+            )
+            .raise_for_status()
+            .json()
+        )
+
+        def confirm():
+            return (
+                api.post(
+                    f"/v1/ticket-proposals/{proposal['proposal_id']}/confirm",
+                    json={k: proposal[k] for k in ("version", "content_sha256")},
+                    headers={"Idempotency-Key": "reseed-demo"},
+                )
+                .raise_for_status()
+                .json()
+            )
+
+        before = confirm()
+        seed(lab.engine, STATE)
+        after = confirm()
+        tickets = lab.snapshot()["tickets"]
+        if before != after or len(tickets) != 1 or before["ticket_id"] != tickets[0]["id"]:
+            raise RuntimeError("Seed changed the confirmed ticket")
+        return {"before": before["ticket_id"], "after": after["ticket_id"], "tickets": len(tickets)}
+
+
 def demonstrate(lab):
     turns = []
     args = {}
@@ -68,7 +106,7 @@ def demonstrate(lab):
         row = lab.message("alice", "Какой сейчас тариф нашей организации?", **args)
         if row["status"] != "answered" or row["history_turns"] != i:
             raise RuntimeError(f"History check failed: {row.get('reason')}")
-        if row["config_version"] != version + "-v1":
+        if row["config_version"] != version + "-v3":
             raise RuntimeError("Unexpected configuration")
         args.setdefault("conversation_id", row["conversation_id"])
         if args["conversation_id"] != row["conversation_id"]:
@@ -133,6 +171,7 @@ def demonstrate(lab):
         raise RuntimeError("Document replacement failed")
     return {
         "provider": "scripted",
+        "reseed": reseed(lab),
         "turns": turns,
         "database": snapshot,
         "sso": {"before": before, "after": after},

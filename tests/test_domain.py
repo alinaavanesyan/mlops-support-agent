@@ -76,7 +76,7 @@ def test_account_and_status_come_from_identity(domain, user, plan, region, statu
         ("alice", "T100", 200),
         ("alice", "T101", 404),
         ("alice", "T200", 404),
-        ("olga", "T101", 200),
+        ("olga", "T101", 404),
         ("olga", "T200", 404),
         ("boris", "T200", 200),
         ("boris", "T100", 404),
