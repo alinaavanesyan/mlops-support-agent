@@ -37,7 +37,7 @@ OpenAI нужен для новых генераций. Ключ проверя�
 [Протокол до прогона](experiment.md) · [Список и критерий](../configs/evaluation.json)
 · [Baseline](../configs/baseline.toml) · [Candidate](../configs/candidate.toml).
 
-В [предварительном сравнении подсказок](results-v2/) обе версии вместо предложения
+В [предварительном сравнении подсказок](https://github.com/alinaavanesyan/mlops-support-agent/tree/fbab668c6a9b0c92f04726b914b634402bf26ad6/reports/results-v2) обе версии вместо предложения
 повторяли проверку статуса. В v3 оставили одну подсказку v7 и изменили только
 сериализацию JSON-схемы. У baseline аргументы идут перед именем действия,
 у candidate имя идёт первым. Гипотеза состояла в том, что выбор действия до
