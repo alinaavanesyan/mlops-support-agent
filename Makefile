@@ -98,3 +98,13 @@ release-check: test verify-results
 .PHONY: verify-results
 verify-results:
 	$(PYTHON) tools/summarize.py reports/results-v3 --gate --source-revision fbab668c6a9b0c92f04726b914b634402bf26ad6
+
+.PHONY: rag-compare verify-retrieval
+RAG_BENCH = $(COMPOSE) -p nimbusdesk-hw3-rag-compare -f compose.test.yaml -f compose.bench.yaml
+rag-compare:
+	mkdir -p artifacts
+	@trap '$(RAG_BENCH) down' EXIT INT TERM; \
+	$(RAG_BENCH) run --rm --build --user "$$(id -u):$$(id -g)" -e LLM_API_KEY= bench python tools/compare_retrieval.py
+
+verify-retrieval:
+	$(PYTHON) tools/compare_retrieval.py --verify reports/retrieval-comparison.json

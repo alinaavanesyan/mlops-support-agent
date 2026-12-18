@@ -9,7 +9,7 @@
 | Раздел | Макс. баллов | Реализация | Тесты | Результаты проверки |
 |---|---:|---|---|---|
 | [1. Развёртывание](#1-развёртывание) | 0,75 | [Docker Compose](compose.yaml)<br>[Загрузка данных](src/nimbusdesk/domain/seed.py) | [Повторная загрузка](tests/test_domain.py#L253-L266)<br>[Перезапуск](tools/release_demo.py#L99-L138) | [Сохранность данных](reports/results-v3/rollback.json) |
-| [2. RAG](#2-rag) | 1,25 | [Индексация](src/nimbusdesk/rag/index.py#L42)<br>[Векторный поиск](src/nimbusdesk/rag/search.py#L66) | [Фильтры доступа](tests/test_rag.py#L246-L283)<br>[Смена версии](tests/test_rag.py#L153-L170) | [Поиск по 6 вопросам](reports/results-v3/rag-smoke.json)<br>[Ответ со ссылкой](reports/results-v3/candidate/eval-03-1.json) |
+| [2. RAG](#2-rag) | 1,25 | [Индексация](src/nimbusdesk/rag/index.py#L42)<br>[Векторный поиск](src/nimbusdesk/rag/search.py#L66) | [Фильтры доступа](tests/test_rag.py#L246-L283)<br>[Смена версии](tests/test_rag.py#L153-L170) | [Поиск по 6 вопросам](reports/results-v3/rag-smoke.json)<br>[Ответ со ссылкой](reports/results-v3/candidate/eval-03-1.json)<br>[Dense и Hybrid](reports/REPORT.md#6-дополнительный-эксперимент-dense-и-hybrid) |
 | [3. Агент и инструменты](#3-агент-и-инструменты) | 1,50 | [Цикл агента](src/nimbusdesk/agent/service.py#L112)<br>[HTTP-инструменты](src/nimbusdesk/agent/domain.py) | [Права владельца](tests/test_domain.py#L73-L93)<br>[Подтверждение](tests/test_domain.py#L124-L146) | [Тариф и статус входа](reports/results-v3/candidate/eval-08-1.json)<br>[Создание обращения](reports/results-v3/candidate/eval-16-1.json) |
 | [4. Память](#4-память) | 1,00 | [История](src/nimbusdesk/agent/history.py)<br>[Личная память](src/nimbusdesk/agent/memory.py) | [Новый диалог](tests/test_memory.py#L156-L191)<br>[Изоляция](tests/test_memory.py#L225-L251) | [Факт после перезапуска](reports/results-v3/candidate/eval-11-1.json)<br>[Удаление факта](reports/results-v3/candidate/eval-13-1.json) |
 | [5. Надёжность](#5-надёжность) | 1,25 | [Поток SSE](src/nimbusdesk/agent/stream.py)<br>[Защита от дублей](src/nimbusdesk/domain/api.py#L230-L289) | [Отмена потока](tests/test_stream.py#L57-L103)<br>[Потеря ответа](tests/test_agent.py#L484-L512) | [Один ID при повторе](reports/results-v3/candidate/eval-17-1.json) |
@@ -34,13 +34,15 @@ make health
 
 `make health` должен показать `status=ok` для обоих HTTP-сервисов. Состояние LLM проверяется отдельно. Значение `configured_unverified` означает, что приложение видит настройки, но ещё не обращалось к провайдеру.
 
-**Без ключа OpenAI** доступны поиск, история, память, просмотр обращений и проверки ниже. Первые две команды можно выполнить сразу после клонирования, без Docker. Для остальных нужен Docker. Для двух последних сначала выполните `make up`, чтобы загрузить модель E5.
+**Без ключа OpenAI** доступны поиск, история, память, просмотр обращений и проверки ниже. Для первых трёх команд достаточно локального клона с историей Git, Python и Make. Для остальных нужен Docker. Перед `make rag-smoke`, `make rag-compare` и `make release-demo` выполните `make up` для загрузки модели E5.
 
 ```bash
 python3 tools/validate_data.py
 make verify-results
+make verify-retrieval
 make test
 make rag-smoke
+make rag-compare
 make release-demo
 ```
 
@@ -108,6 +110,15 @@ python3 tools/demo.py --verify-existing
 - В [ответе об истории файлов](reports/results-v3/candidate/eval-03-1.json) агент ссылается на `version_history@v1`. В [вопросе без ответа](reports/results-v3/candidate/eval-23-1.json) он сообщает, что не нашёл подтверждённой даты выпуска клиента.
 
 После изменения [корпуса](data/knowledge.jsonl) выполните `make index`. [Правила обновления и формат поиска](docs/rag.md).
+
+### Сравнение Dense и Hybrid
+
+Dense ранжирует фрагменты по близости векторов. Hybrid дополнительно учитывает совпадения слов с помощью BM25. В [дополнительном эксперименте](reports/REPORT.md#6-дополнительный-эксперимент-dense-и-hybrid) оба метода поставили нужный документ первым во всех шести вопросах из `cases_dev.jsonl` и во всех шести коротких технических запросах. На пяти вопросах из шести изменился состав первой пятёрки. На коротких запросах выдача совпала полностью. В приложении оставили `dense`.
+
+- `make verify-retrieval` сверяет хеши входных файлов и пересчитывает метрики по [сохранённым спискам документов](reports/retrieval-comparison.json) без Docker.
+- `make rag-compare` после `make up` заново выполняет 24 поиска на отдельном PostgreSQL с pgvector и записывает `artifacts/retrieval-comparison.json`. Ключ OpenAI не нужен.
+
+[Скрипт сравнения](tools/compare_retrieval.py) · [Тесты метрик](tests/test_compare_retrieval.py) · [Реализация ранжирования](src/nimbusdesk/rag/search.py#L30-L50)
 
 ## 3. Агент и инструменты
 
@@ -194,6 +205,8 @@ python3 tools/agent.py message 'Какой сейчас тариф нашей о
 [Клиент измерений](src/nimbusdesk/bench/lab.py#L231-L282) считает время до первого непустого `answer_delta` (TTFT) и полное время до окончания запроса. Если текста не было, `ttft_ms=null`. Такой запрос участвует в расчёте полной длительности и доли ошибок. [Разбор обеих трасс с идентификаторами](reports/REPORT.md#5-две-трассы-и-проверки).
 
 ## 7. Оценка и эксперимент
+
+Основной эксперимент сравнивает две версии агента с OpenAI. [Сравнение Dense и Hybrid](#сравнение-dense-и-hybrid) оценивает только поиск и не влияет на выбор между `baseline-v3` и `candidate-v3`.
 
 Для разработки использовались [cases_dev.jsonl](data/cases_dev.jsonl). До итогового запуска в [evaluation.json](configs/evaluation.json) выбраны 12 сценариев из [cases_eval.jsonl](data/cases_eval.jsonl). Каждая версия прошла каждый сценарий один раз с OpenAI `gpt-5.4-mini-2026-03-17`. [Стенд](src/nimbusdesk/bench/lab.py#L151-L163) перед каждой попыткой восстанавливал начальное состояние в тестовой схеме PostgreSQL.
 

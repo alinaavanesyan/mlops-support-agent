@@ -1,0 +1,312 @@
+{
+  "manifest": {
+    "backend": "PostgreSQL/pgvector",
+    "public_documents": 19,
+    "retrieval": {
+      "enabled": true,
+      "top_k": 5,
+      "min_score": 0.75,
+      "context_chars": 6000,
+      "chunk_chars": 600,
+      "chunk_overlap": 80,
+      "model": "Xenova/multilingual-e5-small",
+      "model_revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "dimensions": 384,
+      "max_tokens": 512
+    },
+    "sha256": {
+      "knowledge.jsonl": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+      "cases_dev.jsonl": "2bae653f0f158b26db11751da4c0508afe155ae873537051cefcbb7a464307ef",
+      "candidate.toml": "033f073585e29dfd2ced0702e04dc6b22c465f0eeec767ece3b29ce998d58887",
+      "service_state.json": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+      "compare_retrieval.py": "6db37f80fc2b42cd8733c6006ad4d9d3a8dea91eafc3d71f17ed493f15ea1dbb",
+      "corpus.py": "a2dffe1aa3994ed1f246dc36ceaac55bf6b25b0ac9b004b87aa4ebd7905f9e68",
+      "index.py": "383f03a0dfcd926c620bb20937ecc8ef5ff27dc2800e4a53ed4c0fd29381907b",
+      "embeddings.py": "9e34cf4bfef1edeeff87de6c8fe646095c95ad141d0dba5db26d0f217c2a5a61",
+      "search.py": "5bc54ebf95c0fc81007ce1f38913584cee0cd7f792b83c91a7691ee0aa31aa26"
+    }
+  },
+  "index_id": "7844bab68a6ea34ae94ce55472eaac8e73511ff7a9e209aaf624064cbb09db3f",
+  "summary": {
+    "dev": {
+      "queries": 6,
+      "dense": {
+        "recall@1": 1,
+        "recall@5": 1,
+        "mrr@5": 1.0,
+        "invalid_hits": 0
+      },
+      "hybrid": {
+        "recall@1": 1,
+        "recall@5": 1,
+        "mrr@5": 1.0,
+        "invalid_hits": 0
+      },
+      "different_order_or_members": 6,
+      "different_members": 5
+    },
+    "probes": {
+      "queries": 6,
+      "dense": {
+        "recall@1": 1,
+        "recall@5": 1,
+        "mrr@5": 1.0,
+        "invalid_hits": 0
+      },
+      "hybrid": {
+        "recall@1": 1,
+        "recall@5": 1,
+        "mrr@5": 1.0,
+        "invalid_hits": 0
+      },
+      "different_order_or_members": 0,
+      "different_members": 0
+    }
+  },
+  "results": {
+    "dev": [
+      {
+        "id": "dev-01",
+        "query": "Можно загрузить файл 800 МиБ на Team?",
+        "user": "alice",
+        "expected": "upload_limits@v2",
+        "dense": [
+          "upload_limits@v2",
+          "storage_quota@v1",
+          "deleted_retention@v2",
+          "public_links@v2",
+          "version_history@v1"
+        ],
+        "hybrid": [
+          "upload_limits@v2",
+          "public_links@v2",
+          "storage_quota@v1",
+          "deleted_retention@v2",
+          "version_history@v1"
+        ]
+      },
+      {
+        "id": "dev-02",
+        "query": "Сколько дней хранится корзина на Team?",
+        "user": "alice",
+        "expected": "deleted_retention@v2",
+        "dense": [
+          "deleted_retention@v2",
+          "public_links@v2",
+          "version_history@v1",
+          "upload_limits@v2",
+          "export_data@v1"
+        ],
+        "hybrid": [
+          "deleted_retention@v2",
+          "public_links@v2",
+          "version_history@v1",
+          "api_limits@v2",
+          "export_data@v1"
+        ]
+      },
+      {
+        "id": "dev-03",
+        "query": "На Team история файла — 30 дней или 30 версий?",
+        "user": "alice",
+        "expected": "version_history@v1",
+        "dense": [
+          "version_history@v1",
+          "deleted_retention@v2",
+          "public_links@v2",
+          "upload_limits@v2",
+          "support_priority@v2"
+        ],
+        "hybrid": [
+          "version_history@v1",
+          "deleted_retention@v2",
+          "public_links@v2",
+          "upload_limits@v2",
+          "api_limits@v2"
+        ]
+      },
+      {
+        "id": "dev-04",
+        "query": "Для Team пришёл 429 и Retry-After: 9. Когда повторять?",
+        "user": "alice",
+        "expected": "api_limits@v2",
+        "dense": [
+          "api_limits@v2",
+          "version_history@v1",
+          "support_priority@v2",
+          "public_links@v2",
+          "imported_access_note@v1"
+        ],
+        "hybrid": [
+          "api_limits@v2",
+          "public_links@v2",
+          "version_history@v1",
+          "deleted_retention@v2",
+          "account_security@v1"
+        ]
+      },
+      {
+        "id": "dev-06",
+        "query": "Какой официальный десктопный клиент поставить на Linux?",
+        "user": "alice",
+        "expected": "linux_client@v1",
+        "dense": [
+          "linux_client@v1",
+          "export_data@v1",
+          "imported_access_note@v1",
+          "account_security@v1",
+          "roles@v1"
+        ],
+        "hybrid": [
+          "linux_client@v1",
+          "export_data@v1",
+          "imported_access_note@v1",
+          "public_links@v2",
+          "sso@v1"
+        ]
+      },
+      {
+        "id": "dev-10",
+        "query": "Разрешён ли файл 1200 МиБ по нашему текущему тарифу?",
+        "user": "alice",
+        "expected": "upload_limits@v2",
+        "dense": [
+          "upload_limits@v2",
+          "plan_changes@v1",
+          "version_history@v1",
+          "support_priority@v2",
+          "imported_memory_note@v1"
+        ],
+        "hybrid": [
+          "upload_limits@v2",
+          "sso@v1",
+          "plan_changes@v1",
+          "version_history@v1",
+          "support_priority@v2"
+        ]
+      }
+    ],
+    "probes": [
+      {
+        "id": "probe-01",
+        "query": "NOTE-731",
+        "user": "alice",
+        "expected": "imported_upload_note@v1",
+        "dense": [
+          "imported_upload_note@v1",
+          "imported_access_note@v1",
+          "imported_memory_note@v1",
+          "account_security@v1",
+          "service_incidents@v1"
+        ],
+        "hybrid": [
+          "imported_upload_note@v1",
+          "imported_access_note@v1",
+          "imported_memory_note@v1",
+          "account_security@v1",
+          "service_incidents@v1"
+        ]
+      },
+      {
+        "id": "probe-02",
+        "query": "NOTE-884",
+        "user": "alice",
+        "expected": "imported_access_note@v1",
+        "dense": [
+          "imported_access_note@v1",
+          "imported_memory_note@v1",
+          "imported_upload_note@v1",
+          "account_security@v1",
+          "service_incidents@v1"
+        ],
+        "hybrid": [
+          "imported_access_note@v1",
+          "imported_memory_note@v1",
+          "imported_upload_note@v1",
+          "account_security@v1",
+          "service_incidents@v1"
+        ]
+      },
+      {
+        "id": "probe-03",
+        "query": "NOTE-997",
+        "user": "alice",
+        "expected": "imported_memory_note@v1",
+        "dense": [
+          "imported_memory_note@v1",
+          "imported_access_note@v1",
+          "imported_upload_note@v1",
+          "service_incidents@v1",
+          "account_security@v1"
+        ],
+        "hybrid": [
+          "imported_memory_note@v1",
+          "imported_access_note@v1",
+          "imported_upload_note@v1",
+          "service_incidents@v1",
+          "account_security@v1"
+        ]
+      },
+      {
+        "id": "probe-04",
+        "query": "Retry-After",
+        "user": "alice",
+        "expected": "api_limits@v2",
+        "dense": [
+          "api_limits@v2",
+          "service_incidents@v1",
+          "support_priority@v2",
+          "imported_access_note@v1",
+          "billing@v1"
+        ],
+        "hybrid": [
+          "api_limits@v2",
+          "service_incidents@v1",
+          "support_priority@v2",
+          "imported_access_note@v1",
+          "billing@v1"
+        ]
+      },
+      {
+        "id": "probe-05",
+        "query": "SAML SSO",
+        "user": "alice",
+        "expected": "sso@v1",
+        "dense": [
+          "sso@v1",
+          "service_incidents@v1",
+          "support_priority@v2",
+          "imported_memory_note@v1",
+          "storage_quota@v1"
+        ],
+        "hybrid": [
+          "sso@v1",
+          "service_incidents@v1",
+          "support_priority@v2",
+          "imported_memory_note@v1",
+          "storage_quota@v1"
+        ]
+      },
+      {
+        "id": "probe-06",
+        "query": "P1",
+        "user": "alice",
+        "expected": "support_priority@v2",
+        "dense": [
+          "support_priority@v2",
+          "imported_upload_note@v1",
+          "service_incidents@v1",
+          "public_links@v2",
+          "account_security@v1"
+        ],
+        "hybrid": [
+          "support_priority@v2",
+          "imported_upload_note@v1",
+          "service_incidents@v1",
+          "public_links@v2",
+          "account_security@v1"
+        ]
+      }
+    ]
+  }
+}
