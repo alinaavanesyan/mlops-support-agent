@@ -6,6 +6,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # verify-results reads the commit used for the published run
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

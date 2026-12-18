@@ -21,7 +21,7 @@ from nimbusdesk.db import build_engine
 from nimbusdesk.rag.api import authenticate
 from nimbusdesk.rag.corpus import Document, chunks, load_corpus, validate_corpus
 from nimbusdesk.rag.embeddings import InputTooLong, LocalEmbedder, vectors
-from nimbusdesk.rag.index import publish
+from nimbusdesk.rag.index import pipeline, publish
 from nimbusdesk.rag.models import Base, Chunk, Head
 from nimbusdesk.rag.search import IndexUnavailable, Principal, SearchRequest, search
 from nimbusdesk.settings import Settings
@@ -452,3 +452,18 @@ def test_offline_cache_never_imports_hub_sdk(tmp_path, monkeypatch):
         path.write_bytes(b"cache existence fixture")
     assert embedder.available()
     assert len(embedder.files()) == 2
+
+
+def test_algorithm_rename_requires_reindex(rag, monkeypatch):
+    engine, embedder, config = rag
+    docs = [document("a")]
+    assert pipeline(config)["algorithm"] == "rag-v1"
+    with monkeypatch.context() as patch:
+        patch.setattr("nimbusdesk.rag.index.pipeline", lambda c: pipeline(c) | {"algorithm": "old"})
+        previous = publish(engine, docs, embedder, config)
+    with pytest.raises(IndexUnavailable):
+        retrieve(rag)
+    current = publish(engine, docs, embedder, config)
+    assert current["index_id"] != previous["index_id"]
+    assert retrieve(rag)["matches"][0]["document_id"] == "a"
+    assert not publish(engine, docs, embedder, config)["changed"]

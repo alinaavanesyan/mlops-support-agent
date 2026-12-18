@@ -35,7 +35,7 @@ def pipeline(config: dict) -> dict:
             )
         },
         "visibility": "public-current",
-        "algorithm": "unicode-window-v1/e5-quantized-masked-mean-l2-v1/title-newline-text",
+        "algorithm": "rag-v1",
     }
 
 
