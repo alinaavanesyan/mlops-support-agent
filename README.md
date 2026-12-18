@@ -8,19 +8,19 @@
 
 ## Как проверять работу
 
-В таблице указаны максимальные баллы по [критериям задания](ASSIGNMENT.md#критерии-оценивания). Название раздела ведёт к описанию реализации, последняя колонка — к коду или сохранённому результату.
+Баллы в таблице — максимум по [критериям задания](ASSIGNMENT.md#критерии-оценивания). Нажмите на название раздела, чтобы открыть пояснения и команды для самостоятельной проверки.
 
-| Раздел | Макс. баллов | Что проверить |
-|---|---:|---|
-| [1. Развёртывание](#1-развёртывание) | 0,75 | [Контейнеры](compose.yaml) и [сохранность данных](reports/results-v3/rollback.json) |
-| [2. RAG](#2-rag) | 1,25 | [Поиск по публичным документам](reports/results-v3/rag-smoke.json) и [смена версии](tests/test_rag.py#L153-L170) |
-| [3. Агент и инструменты](#3-агент-и-инструменты) | 1,50 | [Два инструмента в одном запросе](reports/results-v3/candidate/eval-08-1.json) и [проверка владельца](tests/test_domain.py#L73-L97) |
-| [4. Память](#4-память) | 1,00 | [Новый диалог после перезапуска](reports/results-v3/candidate/eval-11-1.json) и [удаление факта](reports/results-v3/candidate/eval-13-1.json) |
-| [5. Надёжность](#5-надёжность) | 1,25 | [Отмена SSE](tests/test_stream.py#L57) и [повтор после потери ответа](reports/results-v3/candidate/eval-17-1.json) |
-| [6. Наблюдаемость](#6-наблюдаемость) | 1,25 | [Две разобранные трассы](reports/REPORT.md#5-две-трассы-и-проверки) и [измерение задержек](src/nimbusdesk/bench/lab.py#L231-L282) |
-| [7. Оценка и эксперимент](#7-оценка-и-эксперимент) | 2,00 | [Протокол](reports/experiment.md), [12 сценариев](configs/evaluation.json) и [исходные измерения](reports/results-v3/) |
-| [8. Проверки и решение по версии](#8-проверки-и-решение-по-версии) | 1,00 | [Автоматические проверки](.github/workflows/test.yml) и [решение по результатам](reports/results-v3/summary.json) |
-| **Всего** | **10,00** | |
+| Раздел | Макс. баллов | Реализация | Тесты | Результаты проверки |
+|---|---:|---|---|---|
+| [1. Развёртывание](#1-развёртывание) | 0,75 | [Docker Compose](compose.yaml)<br>[Загрузка данных](src/nimbusdesk/domain/seed.py) | [Повторная загрузка](tests/test_domain.py#L253-L266)<br>[Перезапуск](tools/release_demo.py#L99-L138) | [Сохранность данных](reports/results-v3/rollback.json) |
+| [2. RAG](#2-rag) | 1,25 | [Индексация](src/nimbusdesk/rag/index.py#L42)<br>[Векторный поиск](src/nimbusdesk/rag/search.py#L66) | [Фильтры доступа](tests/test_rag.py#L246-L283)<br>[Смена версии](tests/test_rag.py#L153-L170) | [Поиск по 6 вопросам](reports/results-v3/rag-smoke.json)<br>[Ответ со ссылкой](reports/results-v3/candidate/eval-03-1.json) |
+| [3. Агент и инструменты](#3-агент-и-инструменты) | 1,50 | [Цикл агента](src/nimbusdesk/agent/service.py#L112)<br>[HTTP-инструменты](src/nimbusdesk/agent/domain.py) | [Права владельца](tests/test_domain.py#L73-L93)<br>[Подтверждение](tests/test_domain.py#L124-L146) | [Тариф и статус входа](reports/results-v3/candidate/eval-08-1.json)<br>[Создание обращения](reports/results-v3/candidate/eval-16-1.json) |
+| [4. Память](#4-память) | 1,00 | [История](src/nimbusdesk/agent/history.py)<br>[Личная память](src/nimbusdesk/agent/memory.py) | [Новый диалог](tests/test_memory.py#L156-L191)<br>[Изоляция](tests/test_memory.py#L225-L251) | [Факт после перезапуска](reports/results-v3/candidate/eval-11-1.json)<br>[Удаление факта](reports/results-v3/candidate/eval-13-1.json) |
+| [5. Надёжность](#5-надёжность) | 1,25 | [Поток SSE](src/nimbusdesk/agent/stream.py)<br>[Защита от дублей](src/nimbusdesk/domain/api.py#L230-L289) | [Отмена потока](tests/test_stream.py#L57-L103)<br>[Потеря ответа](tests/test_agent.py#L484-L512) | [Один ID при повторе](reports/results-v3/candidate/eval-17-1.json) |
+| [6. Наблюдаемость](#6-наблюдаемость) | 1,25 | [Трассировка](src/nimbusdesk/telemetry.py)<br>[Замер задержек](src/nimbusdesk/bench/lab.py#L231-L282) | [Содержимое трассы](tests/test_agent.py#L560-L573)<br>[Запрос без текста](tests/test_bench.py#L49-L55) | [Разбор двух трасс](reports/REPORT.md#5-две-трассы-и-проверки) |
+| [7. Оценка и эксперимент](#7-оценка-и-эксперимент) | 2,00 | [Сценарии](src/nimbusdesk/bench/cases.py)<br>[Запуск и нагрузка](src/nimbusdesk/bench/run.py) | [Одно изменение](tests/test_bench.py#L71-L90)<br>[Проверка оценок](tests/test_bench.py#L92-L109) | [Разбор 24 попыток](reports/review.md)<br>[Замеры нагрузки](reports/REPORT.md#4-нагрузка) |
+| [8. Проверки и решение по версии](#8-проверки-и-решение-по-версии) | 1,00 | [GitHub Actions](.github/workflows/test.yml)<br>[Критерии выбора](tools/summarize.py#L190-L196) | [Причины отклонить версию](tests/test_bench.py#L58-L69)<br>[Проверка записи в БД](tests/test_bench.py#L111) | [Сводка метрик](reports/results-v3/summary.json)<br>[Почему выбрана candidate](reports/REPORT.md#3-результаты-и-решение) |
+| **Всего** | **10,00** | | | |
 
 ## Запуск из чистого клона
 
