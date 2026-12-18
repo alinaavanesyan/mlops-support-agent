@@ -4,7 +4,10 @@ import argparse
 import hashlib
 import json
 import math
+import subprocess
+import tarfile
 from collections import Counter, defaultdict
+from io import BytesIO
 from pathlib import Path
 from statistics import median
 
@@ -274,10 +277,25 @@ def summarize(root):
     }
 
 
+def source_hash(revision=None):
+    if revision is None:
+        files = {str(p): sha(p) for p in Path("src/nimbusdesk").rglob("*.py")}
+    else:
+        archive = subprocess.check_output(["git", "archive", "--", revision, "src/nimbusdesk"])
+        with tarfile.open(fileobj=BytesIO(archive)) as source:
+            files = {
+                entry.name: hashlib.sha256(source.extractfile(entry).read()).hexdigest()
+                for entry in source
+                if entry.isfile() and entry.name.endswith(".py")
+            }
+    return hashlib.sha256("".join(p + files[p] for p in sorted(files)).encode()).hexdigest()
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
     parser.add_argument("--gate", action="store_true")
+    parser.add_argument("--source-revision", help="Git commit used for an archived run")
     args = parser.parse_args()
     try:
         result = summarize(args.root)
@@ -286,9 +304,9 @@ def main():
     (args.root / "summary.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print("Quality checks", result["checks"], "load target", result["load_target"])
     if args.gate:
-        code = hashlib.sha256(
-            "".join(str(p) + sha(p) for p in sorted(Path("src/nimbusdesk").rglob("*.py"))).encode()
-        ).hexdigest()
+        if args.source_revision:
+            print("Verifying archived source at", args.source_revision)
+        code = source_hash(args.source_revision)
         if code != result["candidate"]["manifest"]["code"] or not result["evidence_complete"]:
             raise SystemExit(
                 "Missing evidence or changed code. Check source version and summary.json."

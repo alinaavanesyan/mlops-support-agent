@@ -15,7 +15,7 @@
 | [5. Надёжность](#5-надёжность) | 1,25 | [Поток SSE](src/nimbusdesk/agent/stream.py)<br>[Защита от дублей](src/nimbusdesk/domain/api.py#L230-L289) | [Отмена потока](tests/test_stream.py#L57-L103)<br>[Потеря ответа](tests/test_agent.py#L484-L512) | [Один ID при повторе](reports/results-v3/candidate/eval-17-1.json) |
 | [6. Наблюдаемость](#6-наблюдаемость) | 1,25 | [Трассировка](src/nimbusdesk/telemetry.py)<br>[Замер задержек](src/nimbusdesk/bench/lab.py#L231-L282) | [Содержимое трассы](tests/test_agent.py#L560-L573)<br>[Запрос без текста](tests/test_bench.py#L49-L55) | [Разбор двух трасс](reports/REPORT.md#5-две-трассы-и-проверки) |
 | [7. Оценка и эксперимент](#7-оценка-и-эксперимент) | 2,00 | [Сценарии](src/nimbusdesk/bench/cases.py)<br>[Запуск и нагрузка](src/nimbusdesk/bench/run.py) | [Одно изменение](tests/test_bench.py#L71-L90)<br>[Проверка оценок](tests/test_bench.py#L92-L109) | [Разбор 24 попыток](reports/review.md)<br>[Замеры нагрузки](reports/REPORT.md#4-нагрузка) |
-| [8. Проверки и решение по версии](#8-проверки-и-решение-по-версии) | 1,00 | [GitHub Actions](.github/workflows/test.yml)<br>[Критерии выбора](tools/summarize.py#L190-L196) | [Причины отклонить версию](tests/test_bench.py#L58-L69)<br>[Проверка записи в БД](tests/test_bench.py#L111) | [Сводка метрик](reports/results-v3/summary.json)<br>[Почему выбрана candidate](reports/REPORT.md#3-результаты-и-решение) |
+| [8. Проверки и решение по версии](#8-проверки-и-решение-по-версии) | 1,00 | [GitHub Actions](.github/workflows/test.yml)<br>[Критерии выбора](tools/summarize.py#L193-L199) | [Причины отклонить версию](tests/test_bench.py#L58-L69)<br>[Проверка записи в БД](tests/test_bench.py#L111) | [Сводка метрик](reports/results-v3/summary.json)<br>[Почему выбрана candidate](reports/REPORT.md#3-результаты-и-решение) |
 | **Всего** | **10,00** | | | |
 
 ## Запуск из чистого клона
@@ -213,7 +213,7 @@ python3 tools/agent.py message 'Какой сейчас тариф нашей о
 
 При одном клиенте один запрос завершился ошибкой структуры ответа. При четырёх один раз агент сообщил о нехватке данных. Такой отказ не входит в технические ошибки. При восьми клиентах шесть быстрых отказов HTTP 429 из-за ограничения параллелизма снизили медиану полной длительности.
 
-**Повтор эксперимента.** `make verify-results` проверяет опубликованные данные без вызовов модели. Для нового платного прогона на [отдельном стенде](compose.bench.yaml) настройте ключ, выполните `make up` и выберите новое имя `RUN`. Используйте одно имя для обеих версий.
+**Повтор эксперимента.** `make verify-results` проверяет опубликованные данные по коду из [коммита эксперимента](https://github.com/alinaavanesyan/mlops-support-agent/commit/fbab668c6a9b0c92f04726b914b634402bf26ad6) без вызовов модели. Нужен клон с историей Git. Для нового платного прогона на [отдельном стенде](compose.bench.yaml) настройте ключ, выполните `make up` и выберите новое имя `RUN`. Используйте одно имя для обеих версий.
 
 ```bash
 make eval CONFIG=baseline RUN=round1

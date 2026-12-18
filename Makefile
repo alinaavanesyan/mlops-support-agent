@@ -97,4 +97,4 @@ release-check: test verify-results
 
 .PHONY: verify-results
 verify-results:
-	$(PYTHON) tools/summarize.py reports/results-v3 --gate
+	$(PYTHON) tools/summarize.py reports/results-v3 --gate --source-revision fbab668c6a9b0c92f04726b914b634402bf26ad6
