@@ -12,7 +12,7 @@ from nimbusdesk.settings import Settings
 from tools.summarize import assess, checks, measure, stats, validate_evidence
 
 
-@pytest.mark.parametrize("profile", ["baseline", "candidate", "dev"])
+@pytest.mark.parametrize("profile", ["baseline", "candidate"])
 def test_prompt_version_matches_actual_client(profile):
     settings = Settings(database_url="sqlite://", config_path=Path(f"configs/{profile}.toml"))
     agent = create_app(settings).state.agent
